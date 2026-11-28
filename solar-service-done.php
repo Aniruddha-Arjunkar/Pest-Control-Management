@@ -112,21 +112,21 @@ include 'header.php';
      MAIN CONTENT
 ========================================= -->
 
-<section id="main-content">
+<section id="solar-main-content">
 
-    <section class="wrapper">
+    <section class="outer-wrapper">
 
-        <div class="reg-w3">
+        <div class="solar-reg-w3">
 
             <!-- DESIGN CARD -->
-            <div class="refollowup-card">
+            <div class="solar-form-card">
 
                 <!-- HEADER -->
-                <div class="refollowup-header">
+                <div class="form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-card-title">
 
-                        <span class="phone-icon">☀️</span>
+                        <span class="form-header-icon">☀️</span>
 
                         <div>
 
@@ -147,7 +147,7 @@ include 'header.php';
                 <form
                     action="solar-service-done-code.php"
                     method="POST"
-                    class="refollowup-form"
+                    class="actual-form"
                 >
 
                     <input
@@ -164,18 +164,14 @@ include 'header.php';
 
 
                     <!-- CUSTOMER DETAILS -->
-                    <hr>
-
-                    <h5 class="text-primary">Customer Details</h5>
-
-                    <hr>
-
+                    <div class="text-heading">
+                    <h3>Customer Details</h3>
+                    </div>
+                    
 
                     <!-- CUSTOMER NAME -->
-                    <div class="form-group">
-
+                    <div class="actual-form-group">
                         <label>Name</label>
-
                         <input
                             type="text"
                             value="<?= e($data['name']); ?>"
@@ -186,9 +182,9 @@ include 'header.php';
 
 
                     <!-- PHONE + EMAIL -->
-                    <div class="form-row">
+                    <div class="actual-form-row">
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Phone</label>
 
@@ -201,7 +197,7 @@ include 'header.php';
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Email</label>
 
@@ -217,7 +213,7 @@ include 'header.php';
 
 
                     <!-- ADDRESS -->
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Address</label>
 
@@ -232,15 +228,13 @@ include 'header.php';
                              TRADER DETAILS
                         ================================== -->
 
-                        <hr>
-
-                        <h5 class="text-success">Trader Details</h5>
-
-                        <hr>
+                       <div class="text-heading">
+                        <h3>Trader Details</h3>
+                        </div>
 
 
                         <!-- TERMS & CONDITIONS -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Terms &amp; Conditions</label>
 
@@ -254,7 +248,7 @@ include 'header.php';
 
 
                         <!-- DESCRIPTION -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Description</label>
 
@@ -268,7 +262,7 @@ include 'header.php';
 
 
                         <!-- AMOUNT -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Amount (₹)</label>
 
@@ -284,14 +278,12 @@ include 'header.php';
 
 
                         <!-- GST DETAILS -->
-                        <hr>
-
-                        <h5 class="text-warning">GST Details</h5>
-
-                        <hr>
+                        <div class="text-heading">
+                        <h3>GST Details</h3>
+                        </div>
 
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>
                                 <input
@@ -310,9 +302,9 @@ include 'header.php';
 
                         <div id="gst_fields" style="display:none;">
 
-                            <div class="form-row">
+                            <div class="actual-form-row">
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>GST Rate</label>
 
@@ -324,7 +316,7 @@ include 'header.php';
                                 </div>
 
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>GST Type</label>
 
@@ -345,7 +337,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>GST Number</label>
 
@@ -358,7 +350,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Billing Address</label>
 
@@ -367,7 +359,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Shipping Address</label>
 
@@ -384,15 +376,13 @@ include 'header.php';
                              SERVICE DETAILS
                         ================================== -->
 
-                        <hr>
-
-                        <h5 class="text-success">Solar Service Details</h5>
-
-                        <hr>
+                        <div class="text-heading">
+                        <h3>Solar Service Details</h3>
+                        </div>
 
 
                         <!-- SERVICE NAME -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Service Name</label>
 
@@ -406,7 +396,7 @@ include 'header.php';
 
 
                         <!-- SERVICE DATE -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Service Date</label>
 
@@ -420,9 +410,9 @@ include 'header.php';
 
 
                         <!-- CONSUMER NO + SUBDIVISION -->
-                        <div class="form-row">
+                        <div class="actual-form-row">
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Consumer No</label>
 
@@ -434,7 +424,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Subdivision</label>
 
@@ -449,7 +439,7 @@ include 'header.php';
 
 
                         <!-- TECHNICAL NAME -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Technical Name</label>
 
@@ -462,7 +452,7 @@ include 'header.php';
 
 
                         <!-- TERMS & CONDITIONS -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Terms &amp; Conditions</label>
 
@@ -476,7 +466,7 @@ include 'header.php';
 
 
                         <!-- TOTAL AMOUNT -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Total Amount</label>
 
@@ -492,7 +482,7 @@ include 'header.php';
 
 
                         <!-- WARRANTY -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Warranty</label>
 
@@ -506,7 +496,7 @@ include 'header.php';
 
 
                         <!-- SERVICE COVERED -->
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Service Covered</label>
 
@@ -520,14 +510,12 @@ include 'header.php';
 
 
                         <!-- GST DETAILS -->
-                        <hr>
-
-                        <h5 class="text-warning">GST Details</h5>
-
-                        <hr>
+                        <div class="text-heading">
+                        <h3>GST Details</h3>
+                        </div>
 
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>
                                 <input
@@ -546,7 +534,7 @@ include 'header.php';
 
                         <div id="gst_fields" style="display:none;">
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>GST Type</label>
 
@@ -568,7 +556,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Billing Address</label>
 
@@ -580,7 +568,7 @@ include 'header.php';
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="actual-form-group">
 
                                 <label>Shipping Address</label>
 
@@ -599,7 +587,7 @@ include 'header.php';
                     <!-- SUBMIT BUTTON -->
                     <button
                         type="submit"
-                        class="submit-btn"
+                        class="from-submit-btn"
                     >
 
                         <span>☀️</span>

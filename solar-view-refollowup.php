@@ -144,22 +144,22 @@ function e($value) {
      MAIN CONTENT
 ========================================= -->
 
-<section id="main-content">
+<section id="solar-main-content">
 
-    <section class="wrapper">
+    <section class="outer-wrapper">
 
-        <div class="inquiry-page">
+        <div class="solar-view-table-page">
 
             <!-- PAGE HEADER -->
 
-            <div class="inquiry-page-header">
+            <div class="solar-table-header">
 
                 <h1>☀️ Solar Re-Followup</h1>
 
                 <p>
                     Showing all solar re-followup inquiry records
 
-                    <span class="inquiry-count">
+                    <span class="record-count">
                         <?= $total_records; ?> Records
                     </span>
                 </p>
@@ -168,17 +168,17 @@ function e($value) {
 
             <!-- MAIN CARD -->
 
-            <div class="inquiry-card">
+            <div class="solar-table-card">
 
                 <!-- TOP AREA -->
 
-                <div class="followup-top-area">
+                <div class="solar-table-top-section">
 
                     <!-- SEARCH -->
 
-                    <form method="GET" class="inquiry-search-wrapper">
+                    <form method="GET" class="table-search-wrapper">
 
-                        <span class="inquiry-search-icon">
+                        <span class="table-search-icon">
                             🔍
                         </span>
 
@@ -186,7 +186,7 @@ function e($value) {
                             type="text"
                             name="search"
                             id="txt_searchall"
-                            class="inquiry-search"
+                            class="table-record-search"
                             placeholder="Search by name, phone or email..."
                             value="<?= e($search); ?>"
                             autocomplete="off"
@@ -199,12 +199,12 @@ function e($value) {
                 <!-- TABLE -->
 
                 <div
-                    class="inquiry-table-wrapper"
+                    class="actual-table-wrapper"
                     id="scrollable-content"
                 >
 
                     <table
-                        class="inquiry-table"
+                        class="solar-actual-table"
                         id="payments-table"
                     >
 
@@ -245,7 +245,7 @@ function e($value) {
                                     <?= $sr_no++; ?>
                                 </td>
 
-                                <td class="inquiry-name">
+                                <td class="table-name-column">
                                     <?= e($row['name']); ?>
                                 </td>
 
@@ -261,28 +261,28 @@ function e($value) {
                                     <?= e($row['address']); ?>
                                 </td>
 
-                                <td class="inquiry-message">
+                                <td class="table-message-column">
                                     <?= e($row['message']); ?>
                                 </td>
 
-                                <td class="inquiry-date">
+                                <td class="table-date-column">
                                     <?= e($row['re_followup_date']); ?>
                                 </td>
 
                                 <!-- ACTION -->
 
-                                <td class="inquiry-action-cell">
+                                <td class="table-action-cell">
 
                                     <button
                                         type="button"
-                                        class="action-btn"
+                                        class="record-action-btn"
                                         onclick="toggleActions(this)"
                                     >
                                         Action
                                     </button>
 
                                     <div
-                                        class="action-buttons"
+                                        class="action-sub-buttons"
                                         style="display:none;"
                                     >
 
@@ -290,7 +290,7 @@ function e($value) {
 
                                         <button
                                             type="button"
-                                            class="primary1"
+                                            class="action-item primary1"
                                             onclick="window.location.href='solar-update-inquiry.php?id=<?= $id; ?>&type=refollowup'"
                                         >
                                             Re-Followup
@@ -300,7 +300,7 @@ function e($value) {
 
                                         <button
                                             type="button"
-                                            class="primary2"
+                                            class="action-item primary2"
                                             onclick="window.location.href='solar-update-inquiry.php?id=<?= $id; ?>&type=visit'"
                                         >
                                             Visit
@@ -310,7 +310,7 @@ function e($value) {
 
                                         <button
                                             type="button"
-                                            class="primary5"
+                                            class="action-item primary5"
                                             onclick="window.location.href='solar-update-inquiry.php?id=<?= $id; ?>&type=service'"
                                         >
                                             Service
@@ -320,7 +320,7 @@ function e($value) {
 
                                         <button
                                             type="button"
-                                            class="primary4"
+                                            class="action-item primary4"
                                             onclick="window.location.href='solar-update-inquiry.php?id=<?= $id; ?>&type=schedule'"
                                         >
                                             Schedule
@@ -371,42 +371,81 @@ function e($value) {
 
 <script>
 
-function toggleActions(button) {
+ let activeActionMenu = null;
 
-    const container = button.nextElementSibling;
 
-    document.querySelectorAll('.action-buttons').forEach(function(menu) {
+    function toggleActions(button) {
 
-        if (menu !== container) {
-            menu.style.display = 'none';
+        const menu = button.parentElement.querySelector(
+            '.action-sub-buttons'
+        );
+
+        // Close previously opened dropdown
+        if (activeActionMenu) {
+
+            closeActionMenu();
+
+            // Clicking the same button again closes it
+            if (activeActionMenu === menu) {
+                return;
+            }
         }
 
-    });
+        // Remember the original parent
+        menu._originalParent = menu.parentElement;
 
-    document.querySelectorAll('.action-btn').forEach(function(btn) {
+        // Move dropdown outside the table
+        document.body.appendChild(menu);
 
-        if (btn !== button) {
-            btn.textContent = 'Action';
+        menu.style.display = 'flex';
+        menu.style.visibility = 'hidden';
+
+        activeActionMenu = menu;
+
+        // Get button position
+        const rect = button.getBoundingClientRect();
+
+        // Calculate dropdown dimensions
+        const menuWidth = menu.offsetWidth;
+        const menuHeight = menu.offsetHeight;
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Horizontal positioning
+        let left = rect.right - menuWidth;
+
+        if (left < 10) {
+            left = 10;
         }
 
-    });
+        if (left + menuWidth > viewportWidth - 10) {
+            left = viewportWidth - menuWidth - 10;
+        }
 
-    if (
-        container.style.display === 'none' ||
-        container.style.display === ''
-    ) {
+        // Vertical positioning - ALWAYS BELOW BUTTON
 
-        container.style.display = 'flex';
-        button.textContent = 'Actions';
+        const availableHeight = viewportHeight - rect.bottom - 17;
 
-    } else {
+        // Set maximum dropdown height dynamically
+        menu.style.maxHeight = Math.max(100, availableHeight) + 'px';
 
-        container.style.display = 'none';
-        button.textContent = 'Action';
+        // Always position below the button
+        let top = rect.bottom + 7;
 
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
     }
-
-}
 
 
 // CLOSE MENU ON OUTSIDE CLICK
@@ -445,6 +484,67 @@ document.addEventListener('keydown', function(event) {
     }
 
 });
+
+// =========================================
+    // CLOSE DROPDOWN  (Implemented Later)
+    // =========================================
+
+    function closeActionMenu() {
+
+        if (!activeActionMenu) return;
+
+        const menu = activeActionMenu;
+
+        // Restore dropdown to original table cell
+        menu._originalParent.appendChild(menu);
+
+        menu.style.display = 'none';
+        menu.style.visibility = '';
+
+        menu.style.left = '';
+        menu.style.top = '';
+
+        activeActionMenu = null;
+    }
+
+
+    // =========================================
+    // CLOSE ON OUTSIDE CLICK
+    // =========================================
+
+    document.addEventListener('click', function(event) {
+
+        if (!activeActionMenu) return;
+
+        if (
+            !activeActionMenu.contains(event.target) &&
+            !event.target.closest('.record-action-btn')
+        ) {
+            closeActionMenu();
+        }
+
+    });
+
+    // =========================================
+    // CLOSE DROPDOWN WHEN PAGE/TABLE SCROLLS
+    // BUT ALLOW INTERNAL DROPDOWN SCROLLING
+    // =========================================
+
+    window.addEventListener('scroll', function(event) {
+
+        if (!activeActionMenu) return;
+
+        // Don't close when scrolling inside dropdown
+        if (activeActionMenu.contains(event.target)) {
+            return;
+        }
+
+        // Close when scrolling the page or table
+        closeActionMenu();
+
+    }, true);
+
+    window.addEventListener('resize', closeActionMenu);
 
 </script>
 

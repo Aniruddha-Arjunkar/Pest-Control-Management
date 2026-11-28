@@ -55,21 +55,21 @@ include 'header.php';
      MAIN CONTENT
 ========================================= -->
 
-<section id="main-content">
+<section id="solar-main-content">
 
-    <section class="wrapper">
+    <section class="outer-wrapper">
 
-        <div class="reg-w3">
+        <div class="solar-reg-w3">
 
-            <div class="refollowup-card">
+            <div class="solar-form-card">
 
                 <!-- HEADER -->
 
-                <div class="refollowup-header">
+                <div class="form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-card-title">
 
-                        <span class="phone-icon">☀️</span>
+                        <span class="form-header-icon">☀️</span>
 
                         <div>
                             <h2><?= ucfirst($type); ?> Solar Inquiry</h2>
@@ -88,7 +88,7 @@ include 'header.php';
                 <form
                     action="update-solar-inquiry-code.php"
                     method="POST"
-                    class="refollowup-form"
+                    class="actual-form"
                 >
 
                     <input type="hidden" name="id"
@@ -99,9 +99,9 @@ include 'header.php';
 
                     <!-- CUSTOMER DETAILS -->
 
-                    <h3>Customer Details</h3>
+                    <!-- <h3>Customer Details</h3> -->
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Customer Name <span>*</span></label>
 
@@ -115,9 +115,9 @@ include 'header.php';
 
                     </div>
 
-                    <div class="form-row">
+                    <div class="actual-form-row">
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Phone Number <span>*</span></label>
 
@@ -132,7 +132,7 @@ include 'header.php';
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Email Address</label>
 
@@ -147,7 +147,7 @@ include 'header.php';
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Address</label>
 
@@ -166,7 +166,7 @@ include 'header.php';
 
                         <h3>Re-Followup Details</h3>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Re-Followup Remark <span>*</span></label>
 
@@ -179,7 +179,7 @@ include 'header.php';
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Re-Followup Date <span>*</span></label>
 
@@ -195,7 +195,7 @@ include 'header.php';
 
                         <h3>Visit Details</h3>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Visit Remark <span>*</span></label>
 
@@ -208,7 +208,7 @@ include 'header.php';
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Visit Date <span>*</span></label>
 
@@ -224,7 +224,7 @@ include 'header.php';
 
                         <h3>Service Details</h3>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Service Remark <span>*</span></label>
 
@@ -237,7 +237,7 @@ include 'header.php';
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Service Date <span>*</span></label>
 
@@ -253,7 +253,7 @@ include 'header.php';
 
                         <h3>Schedule Details</h3>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Schedule Remark <span>*</span></label>
 
@@ -266,7 +266,7 @@ include 'header.php';
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
 
                             <label>Schedule Date <span>*</span></label>
 
@@ -278,22 +278,22 @@ include 'header.php';
 
                     <!-- BUTTONS -->
 
-                    <div class="form-row">
+                    <div class="actual-form-row">
 
                         <button
                             type="submit"
                             name="submit"
                             value="Submit"
-                            class="submit-btn"
+                            class="from-submit-btn"
                         >
                             ☀️ Update Inquiry
                         </button>
 
-                        <a href="solar-view-inquiry.php"
-                           class="submit-btn"
+                        <button href="solar-view-inquiry.php"
+                           class="form-cancel-btn"
                            style="text-decoration:none; text-align:center;">
                             Cancel
-                        </a>
+                        </button>
 
                     </div>
 
