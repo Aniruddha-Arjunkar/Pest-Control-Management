@@ -199,8 +199,40 @@ $fixed_works = [
 ========================================================= */
 include('header.php');
 ?>
+<style>
+    
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+#uploadPopup {
+    display: none;
+    position: fixed !important;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.7);
+    z-index: 999999 !important;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#uploadPopup.active {
+    display: flex !important;
+}
+
+#uploadPopup .popup-box {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    margin: auto;
+}
+
+
+
+</style>
 
 <section id="main-content">
 <section class="wrapper">
@@ -285,7 +317,8 @@ include('header.php');
                             <?php foreach ($documents as $doc) {
 
                                 $fileName = basename($doc);
-                                $filePath = "uploads/solar_client_docs/" . rawurlencode($fileName);
+
+$filePath = "uploads/client_docs/" . rawurlencode($fileName);
 
                                 $displayName = $fileName;
 
@@ -797,49 +830,63 @@ include('header.php');
 <!-- JAVASCRIPT -->
 <script>
 
-function openUploadPopup() {
-    document.getElementById("uploadPopup").style.display = "flex";
-}
 
-function closeUploadPopup() {
-    document.getElementById("uploadPopup").style.display = "none";
-}
+document.addEventListener("DOMContentLoaded", function () {
 
-/* DOCUMENT TOGGLE */
-const toggleButton = document.getElementById('toggleDocumentsButton');
-const documentsContent = document.getElementById('documentsContent');
-const toggleIcon = document.getElementById('toggleIcon');
+    // UPLOAD POPUP
+    const uploadPopup = document.getElementById("uploadPopup");
 
-if (toggleButton && documentsContent) {
-
-    toggleButton.addEventListener('click', function() {
-
-        if (
-            documentsContent.style.display === 'none' ||
-            documentsContent.style.display === ''
-        ) {
-
-            documentsContent.style.display = 'block';
-
-            if (toggleIcon) {
-                toggleIcon.classList.remove('fa-chevron-down');
-                toggleIcon.classList.add('fa-chevron-up');
-            }
-
-        } else {
-
-            documentsContent.style.display = 'none';
-
-            if (toggleIcon) {
-                toggleIcon.classList.remove('fa-chevron-up');
-                toggleIcon.classList.add('fa-chevron-down');
-            }
-
+    window.openUploadPopup = function () {
+        if (uploadPopup) {
+            uploadPopup.classList.add("active");
         }
+    };
 
+    window.closeUploadPopup = function () {
+        if (uploadPopup) {
+            uploadPopup.classList.remove("active");
+        }
+    };
+
+    // CLOSE POPUP ON OUTSIDE CLICK
+    if (uploadPopup) {
+        uploadPopup.addEventListener("click", function (e) {
+            if (e.target === uploadPopup) {
+                window.closeUploadPopup();
+            }
+        });
+    }
+
+    // CLOSE POPUP WITH ESCAPE
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            window.closeUploadPopup();
+        }
     });
 
-}
+    // DOCUMENT TOGGLE
+    const toggleButton = document.getElementById("toggleDocumentsButton");
+    const documentsContent = document.getElementById("documentsContent");
+    const toggleIcon = document.getElementById("toggleIcon");
+
+    if (toggleButton && documentsContent) {
+
+        toggleButton.addEventListener("click", function () {
+
+            const isHidden = window.getComputedStyle(documentsContent).display === "none";
+
+            documentsContent.style.display = isHidden ? "block" : "none";
+
+            if (toggleIcon) {
+                toggleIcon.classList.toggle("fa-chevron-down", !isHidden);
+                toggleIcon.classList.toggle("fa-chevron-up", isHidden);
+            }
+
+        });
+    }
+
+});
+
 
 </script>
 

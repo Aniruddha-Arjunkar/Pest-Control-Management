@@ -868,7 +868,7 @@ button.primary6 {
 /* Schedule - Rose */
 
 .action-sub-buttons .primary4 {
-    background: #fff1f2;
+    background: #fff1f2 !important;
     color: #be123c !important;
     border-color: #ffe4e6;
 }
