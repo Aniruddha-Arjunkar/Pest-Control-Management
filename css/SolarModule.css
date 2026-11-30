@@ -7,54 +7,89 @@
 /* ============================================================================================== */
 
 
-/* Main Solar Submenu */
+/* MAIN SOLAR SUBMENU */
 .sidebar-menu ul.solar-sub {
-    background: #164B3C !important;
-    /* background: #064E3B !important; */
-    border-radius: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #36A86B,
+        #27965C
+    ) !important;
+
+    border-radius: 10px;
+
     padding: 5px;
+
     margin-top: 5px;
+
+    border: 1px solid rgba(34, 197, 94, 0.18);
+
+    box-shadow: 0 3px 10px rgba(20, 83, 45, 0.08);
+    
 }
 
 
-/* Nested Solar Submenus */
+/* NESTED SOLAR SUBMENUS */
 .sidebar-menu ul.solar-subs-sub {
-    background: #1E5B49 !important;
-    /* background: #047857 !important; */
+
+    background: linear-gradient(
+        135deg,
+        #26945D,
+        #218653
+    ) !important;
+
     border-radius: 8px;
+
     padding: 5px;
+
     margin: 4px 0 6px 8px;
+
+    border: 1px solid rgba(22, 163, 74, 0.12);
 }
 
 
-/* Solar Menu Links */
-.sidebar-menu ul.solar-sub li a,
-.sidebar-menu ul.solar-subs-sub li a {
-    color: #EAF5EF !important;
-    /* color: #EAF5EF !important; */
-    transition: all 0.25s ease;
+/* SOLAR MENU TEXT */
+.sidebar-menu ul.solar-sub li a {
+    color: #fffffF;
     border-radius: 6px;
+    transition: all 0.25s ease;
+
 }
 
+.sidebar-menu ul.solar-subs-sub li a {
+    color:rgb(255, 255, 255) !important;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
 
-/* Hover Effect */
+/* HOVER EFFECT */
 .sidebar-menu ul.solar-sub li a:hover,
 .sidebar-menu ul.solar-subs-sub li a:hover {
-    background: #287A5B !important;
-    /* background: #059669 !important; */
-    color: #FFFFFF !important;
+
+    background: #86D9A5 !important;
+
+    color: #064E3B !important;
+
     padding-left: 18px;
 
 }
 
 
-/* Active Menu Item */
+/* ACTIVE MENU */
 .sidebar-menu ul.solar-sub li.active > a,
 .sidebar-menu ul.solar-subs-sub li.active > a {
-    background: #2E9B68 !important;
-    /* background: #10B981 !important; */
+
+    background: linear-gradient(
+        135deg,
+        #16A34A,
+        #22C55E
+    ) !important;
+
     color: #FFFFFF !important;
+
     font-weight: 600;
+
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
 
 }
 
@@ -328,7 +363,7 @@
     width: 100% !important;
     height: 40px !important;
     margin-top: 4px !important;
-    padding: 0 !important;
+    padding-top: 7px !important;
     /* border: none !important; */
     border-radius: 8px !important;
      /* background: linear-gradient(
@@ -352,13 +387,13 @@
     box-shadow: 0 4px 12px rgba(255, 253, 253, 0.22);
     transition: all 0.2s ease;
     border: 2px solid rgb(187, 187, 187);
+    text-align: center;
 }
 
-.form-cancel-btn span {
-    /* margin-right: 5px; */
+/* .form-cancel-btn span {
     margin-right: 7px;
     font-size: 16px;
-}
+} */
 
 .form-cancel-btn:hover {
     /* transform: translateY(-1px);
@@ -372,7 +407,7 @@
     box-shadow: 0 7px 17px rgba(239, 239, 239, 0.28);
 }
 
-.from-submit-btn:active {
+.form-cancel-btn:active {
     transform: translateY(0);
     box-shadow: 0 2px 6px rgba(247, 247, 247, 0.2);
 }
@@ -396,6 +431,101 @@
 .text-heading h3{
    font-size: medium;
 }
+
+.quotaion-data-input-fields{
+   padding: 10px 10px;
+    background: #ffffff;
+    border: 1px solid #d4e8d3;
+    border-radius: 7px;
+    color: #17284d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+.quotaion-data-input-fields:focus {
+    border-color: #46df55;
+    box-shadow: 0 0 0 2px rgba(70, 86, 223, 0.10);
+}
+
+.add-iten-button {
+    width: 28% !important;
+    height: 30px !important;
+    margin-block: 10px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    /* background: linear-gradient(
+        100deg,
+        #38c13d,
+        #17a623
+    ) !important; */
+     background: linear-gradient(
+        110deg,
+        #15803d,
+        #16a34a,
+        #22c55e
+    ) !important;
+    letter-spacing: 0.3px;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    /* box-shadow: 0 5px 12px rgba(50, 66, 210, 0.22); */
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+    transition: all 0.2s ease;
+}
+
+.add-iten-button span {
+    /* margin-right: 5px; */
+    margin-right: 7px;
+    font-size: 14px;
+}
+
+.add-iten-button:hover {
+    /* transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(50, 66, 210, 0.30); */
+    background: linear-gradient(
+        110deg,
+        #166534,
+        #15803d
+    ) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(22, 163, 74, 0.28);
+}
+
+.add-iten-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
+}
+
+.fabrication-quotaion-remove-row-btn{
+    background-color: rgb(218, 3, 3);
+    color: #FFFFFF;
+    padding: 7px 12px !important;
+    font-size:small;
+    font-weight: 600;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+.fabrication-quotaion-remove-row-btn:hover {
+    /* transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(50, 66, 210, 0.30); */
+    background: linear-gradient(
+        110deg,
+        #c22323,
+        #e52a2a
+    ) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(163, 22, 22, 0.28);
+}
+
+.fabrication-quotaion-remove-row-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(163, 22, 22, 0.2);
+}
+
 
 /* ============================================================================================= */
 /* ============================== VIEW PAGE CSS ================================================ */
@@ -938,3 +1068,5 @@ button.primary6 {
     font-weight: 600;
     text-align: center;
 }
+
+

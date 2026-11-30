@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -20,7 +19,8 @@ mysqli_set_charset($conn, "utf8mb4");
 /* =========================
    ESCAPE FUNCTION
 ========================= */
-function e($value) {
+function e($value)
+{
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
@@ -77,7 +77,6 @@ if (mysqli_num_rows($query) > 0) {
     $lastNo = intval(end($parts));
 
     $newNo = $lastNo + 1;
-
 } else {
 
     $newNo = 29;
@@ -91,14 +90,14 @@ $ref_no = "ME-QTY-" . $newNo;
 include('header.php');
 ?>
 
-<div class="reg-w3">
+<div class="solar-reg-w3">
 
-    <div class="refollowup-card">
+    <div class="solar-form-card">
 
         <!-- ================= HEADER ================= -->
-        <div class="refollowup-header">
+        <div class="form-header">
 
-            <h2 class="refollowup-title">
+            <h2 class="form-card-title">
                 Add Solar Quotation
             </h2>
 
@@ -107,20 +106,21 @@ include('header.php');
         <div class="card-body">
 
             <form action="solar-save-quotation.php"
-                  method="POST"
-                  class="refollowup-form">
+                method="POST"
+                class="actual-form">
 
                 <input type="hidden"
-                       name="inquiry_id"
-                       value="<?= $inquiry_id; ?>">
+                    name="inquiry_id"
+                    value="<?= $inquiry_id; ?>">
 
                 <!-- ================= QUOTATION INFO ================= -->
-                <h4>Quotation Information</h4>
-                <hr>
+                <div class="text-heading">
+                    <h3>Quotation Information</h3>
+                </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Ref No</label>
 
@@ -133,7 +133,7 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Quotation Date <span class="text-danger">*</span></label>
 
@@ -149,12 +149,13 @@ include('header.php');
                 </div>
 
                 <!-- ================= CLIENT DETAILS ================= -->
-                <h4>Client Details</h4>
-                <hr>
+                <div class="text-heading">
+                    <h3>Client Details</h3>
+                </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Client Name</label>
 
@@ -166,7 +167,7 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Phone</label>
 
@@ -180,9 +181,9 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Address</label>
 
@@ -193,7 +194,7 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Phase Type <span class="text-danger">*</span></label>
 
@@ -228,9 +229,9 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Quotation Subject <span class="text-danger">*</span></label>
 
@@ -245,12 +246,13 @@ include('header.php');
                 </div>
 
                 <!-- ================= SUMMARY OF PROPOSAL ================= -->
-                <h4>Summary of Proposal</h4>
-                <hr>
+                <div class="text-heading">
+                    <h3>Summary of Proposal</h3>
+                </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>PV Plant Size (KWp) <span class="text-danger">*</span></label>
 
@@ -265,7 +267,7 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>System Type</label>
 
@@ -280,25 +282,26 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Power Generation / Month (kWh)</label>
 
                         <input
+                            type="number"
                             name="monthly_generation"
                             id="monthly_generation"
                             class="form-control"
                             readonly>
-
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Power Generation / Year (kWh)</label>
 
                         <input
+                            type="number"
                             name="yearly_generation"
                             id="yearly_generation"
                             class="form-control"
@@ -308,13 +311,14 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Min. Annual Saving (INR)</label>
 
                         <input
+                            type="number"
                             name="annual_saving"
                             id="annual_saving"
                             class="form-control"
@@ -322,11 +326,12 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Investment Recovery (Years)</label>
 
                         <input
+                            type="number"
                             name="payback_years"
                             id="payback_years"
                             class="form-control"
@@ -336,9 +341,9 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Total System Cost (INR) <span class="text-danger">*</span></label>
 
@@ -355,12 +360,13 @@ include('header.php');
                 </div>
 
                 <!-- ================= COMPONENT DETAILS ================= -->
-                <h4>Component Details</h4>
-                <hr>
+                <div class="text-heading">
+                    <h3>Component Details</h3>
+                </div>
 
-                <div class="table-responsive">
+                <div class="actual-table-wrapper">
 
-                    <table class="table table-bordered table-striped">
+                    <table class="solar-actual-table">
 
                         <thead class="thead-light">
 
@@ -381,21 +387,22 @@ include('header.php');
 
                                 <td>
                                     <textarea
+                                        type="text"
                                         name="panel_spec"
                                         rows="3"
-                                        class="form-control"></textarea>
+                                        class="quotaion-data-input-fields"></textarea>
                                 </td>
 
                                 <td>
                                     <input
                                         name="panel_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td>
                                     <input
                                         name="panel_qty"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                             </tr>
@@ -408,19 +415,19 @@ include('header.php');
                                     <textarea
                                         name="inverter_spec"
                                         rows="3"
-                                        class="form-control"></textarea>
+                                        class="quotaion-data-input-fields"></textarea>
                                 </td>
 
                                 <td>
                                     <input
                                         name="inverter_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td>
                                     <input
                                         name="inverter_qty"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                             </tr>
@@ -434,7 +441,7 @@ include('header.php');
                                 <td>
                                     <input
                                         name="cable_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td class="text-muted text-center">
@@ -452,7 +459,7 @@ include('header.php');
                                 <td>
                                     <input
                                         name="mounting_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td class="text-muted text-center">
@@ -470,7 +477,7 @@ include('header.php');
                                 <td>
                                     <input
                                         name="dc_jb_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td class="text-muted text-center">
@@ -488,7 +495,7 @@ include('header.php');
                                 <td>
                                     <input
                                         name="acdb_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td class="text-muted text-center">
@@ -506,13 +513,13 @@ include('header.php');
                                 <td>
                                     <input
                                         name="earthing_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td>
                                     <input
                                         name="earthing_qty"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                             </tr>
@@ -526,13 +533,13 @@ include('header.php');
                                 <td>
                                     <input
                                         name="net_meter_make"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                                 <td>
                                     <input
                                         name="net_meter_qty"
-                                        class="form-control">
+                                        class="quotaion-data-input-fields">
                                 </td>
 
                             </tr>
@@ -544,16 +551,18 @@ include('header.php');
                 </div>
 
                 <!-- ================= COMMERCIAL DETAILS ================= -->
-                <h4>Commercial Details</h4>
-                <hr>
+                <div class="text-heading">
+                    <h3>Commercial Details</h3>
+                </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Supply & Installation</label>
 
                         <input
+                            type="number"
                             name="supply_installation_amount"
                             id="supply_amount"
                             class="form-control"
@@ -561,11 +570,12 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>GST @5%</label>
 
                         <input
+                            type="number"
                             name="gst_5_amount"
                             id="gst5_amount"
                             class="form-control"
@@ -575,13 +585,14 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Commercial Total</label>
 
                         <input
+                            type="number"
                             name="commercial_total"
                             id="commercial_total"
                             class="form-control"
@@ -589,11 +600,12 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Govt. Subsidy</label>
 
                         <input
+                            type="number"
                             name="govt_subsidy_amount"
                             id="govt_subsidy"
                             class="form-control"
@@ -603,13 +615,14 @@ include('header.php');
 
                 </div>
 
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Actual Project Cost</label>
 
                         <input
+                            type="number"
                             name="actual_project_cost"
                             id="actual_cost"
                             class="form-control"
@@ -620,20 +633,16 @@ include('header.php');
                 </div>
 
                 <!-- ================= ACTION BUTTONS ================= -->
-                <div class="form-row mt-3">
 
-                    <div class="form-group">
 
-                        <button type="submit" class="submit-btn">
 
-                            <i class="bi bi-save"></i>
-                            Save Quotation
 
-                        </button>
+                <button type="submit" class="from-submit-btn">
 
-                    </div>
+                    <i class="bi bi-save"></i>
+                    Save Quotation
 
-                </div>
+                </button>
 
             </form>
 
@@ -645,96 +654,94 @@ include('header.php');
 
 <!-- ================= CALCULATION SCRIPT ================= -->
 <script>
+    function calculateSummary() {
 
-function calculateSummary() {
+        let kw = parseFloat(
+            document.getElementById('plant_capacity_kw').value
+        ) || 0;
 
-    let kw = parseFloat(
-        document.getElementById('plant_capacity_kw').value
-    ) || 0;
+        let totalCost = parseFloat(
+            document.getElementById('total_amount').value
+        ) || 0;
 
-    let totalCost = parseFloat(
-        document.getElementById('total_amount').value
-    ) || 0;
+        let monthlyGen = kw * 120;
+        let yearlyGen = monthlyGen * 12;
+        let annualSaving = yearlyGen * 13;
 
-    let monthlyGen = kw * 120;
-    let yearlyGen = monthlyGen * 12;
-    let annualSaving = yearlyGen * 13;
+        let payback = annualSaving > 0 ?
+            totalCost / annualSaving :
+            0;
 
-    let payback = annualSaving > 0
-        ? totalCost / annualSaving
-        : 0;
+        document.getElementById('monthly_generation').value =
+            monthlyGen.toFixed(0);
 
-    document.getElementById('monthly_generation').value =
-        monthlyGen.toFixed(0);
+        document.getElementById('yearly_generation').value =
+            yearlyGen.toFixed(0);
 
-    document.getElementById('yearly_generation').value =
-        yearlyGen.toFixed(0);
+        document.getElementById('annual_saving').value =
+            annualSaving.toFixed(0);
 
-    document.getElementById('annual_saving').value =
-        annualSaving.toFixed(0);
+        document.getElementById('payback_years').value =
+            payback.toFixed(1);
 
-    document.getElementById('payback_years').value =
-        payback.toFixed(1);
+        autoCommercialFromTotal();
+    }
 
-    autoCommercialFromTotal();
-}
+    function autoCommercialFromTotal() {
 
-function autoCommercialFromTotal() {
+        let kw = parseFloat(
+            document.getElementById('plant_capacity_kw').value
+        ) || 0;
 
-    let kw = parseFloat(
-        document.getElementById('plant_capacity_kw').value
-    ) || 0;
+        let totalCost = parseFloat(
+            document.getElementById('total_amount').value
+        ) || 0;
 
-    let totalCost = parseFloat(
-        document.getElementById('total_amount').value
-    ) || 0;
+        let propertyType =
+            document.getElementById('property_type').value;
 
-    let propertyType =
-        document.getElementById('property_type').value;
+        let subsidy = 0;
 
-    let subsidy = 0;
+        // SUBSIDY ONLY FOR RESIDENTIAL
+        if (propertyType.includes('Residential')) {
 
-    // SUBSIDY ONLY FOR RESIDENTIAL
-    if (propertyType.includes('Residential')) {
+            if (kw > 0 && kw <= 2) {
 
-        if (kw > 0 && kw <= 2) {
+                subsidy = 68000;
 
-            subsidy = 68000;
+            } else if (kw > 2) {
 
-        } else if (kw > 2) {
+                subsidy = 78000;
 
-            subsidy = 78000;
+            }
 
         }
 
+        let supply = totalCost / 1.05;
+
+        let gst5 = supply * 0.05;
+
+        let commercialTotal = supply + gst5;
+
+        let actualCost = commercialTotal - subsidy;
+
+        document.getElementById('govt_subsidy').value =
+            subsidy.toFixed(2);
+
+        document.getElementById('supply_amount').value =
+            supply.toFixed(2);
+
+        document.getElementById('gst5_amount').value =
+            gst5.toFixed(2);
+
+        document.getElementById('commercial_total').value =
+            commercialTotal.toFixed(2);
+
+        document.getElementById('actual_cost').value =
+            actualCost.toFixed(2);
     }
 
-    let supply = totalCost / 1.05;
-
-    let gst5 = supply * 0.05;
-
-    let commercialTotal = supply + gst5;
-
-    let actualCost = commercialTotal - subsidy;
-
-    document.getElementById('govt_subsidy').value =
-        subsidy.toFixed(2);
-
-    document.getElementById('supply_amount').value =
-        supply.toFixed(2);
-
-    document.getElementById('gst5_amount').value =
-        gst5.toFixed(2);
-
-    document.getElementById('commercial_total').value =
-        commercialTotal.toFixed(2);
-
-    document.getElementById('actual_cost').value =
-        actualCost.toFixed(2);
-}
-
-calculateSummary();
-
+    calculateSummary();
 </script>
 
 <!-- ================= FOOTER SCRIPTS ================= -->
@@ -747,4 +754,5 @@ calculateSummary();
 <script src="js/search.js"></script>
 
 </body>
+
 </html>
