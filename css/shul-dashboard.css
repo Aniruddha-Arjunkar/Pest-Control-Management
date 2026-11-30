@@ -4378,15 +4378,11 @@ font-size: 14px;
 .reg-w3 {
     width: 100%;
     min-height: calc(100vh - 60px);
-
     background: #f2f5fa;
-
     display: flex;
     justify-content: center;
     align-items: flex-start;
-
     padding: 30px 15px 40px;
-
     box-sizing: border-box;
 }
 
