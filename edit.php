@@ -26,7 +26,7 @@ if (isset($_GET['id'])) {
         $password = $row['password'];
         $role = $row['role'];
         $branch = $row['branch'];
-        $access_modules = explode(' , ', $row['access_modules']); // Convert to array
+        $access_modules = array_map('trim', explode(',', $row['access_modules'] ?? ''));
     } else {
         echo "User not found.";
         exit();
@@ -650,6 +650,12 @@ body,
             </label>
 
             <label>
+                <input type="checkbox" name="modules[]" value="consultancy:payment_due"
+                <?= in_array('consultancy:payment_due', $access_modules) ? 'checked' : '' ?>>
+                Payments Due (Consultancy)
+            </label>
+
+            <label>
                 <input type="checkbox" name="modules[]" value="accounts:payments_defaulter"
                 <?= in_array('accounts:payments_defaulter', $access_modules) ? 'checked' : '' ?>>
                 Payments Defaulter
@@ -743,6 +749,8 @@ body,
 
 
 
+
+
 <!-- =====================================================
      INVENTORY
 ====================================================== -->
@@ -764,6 +772,131 @@ body,
 
     </div>
 </div>
+
+
+<!-- =====================================================
+     SOLAR MANAGEMENT
+====================================================== -->
+
+<div class="module-dropdown">
+
+    <button type="button" class="module-dropdown-btn">
+        <span>▼</span> Solar Management
+    </button>
+
+    <div class="module-dropdown-content">
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management"
+            <?= in_array('solar_management', $access_modules) ? 'checked' : '' ?>>
+            All Solar Management
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_add"
+            <?= in_array('solar_management:inquiry_add', $access_modules) ? 'checked' : '' ?>>
+            Add Inquiry
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_view"
+            <?= in_array('solar_management:inquiry_view', $access_modules) ? 'checked' : '' ?>>
+            View Inquiry
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_refollowup"
+            <?= in_array('solar_management:inquiry_refollowup', $access_modules) ? 'checked' : '' ?>>
+            View Re-followup
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_visit"
+            <?= in_array('solar_management:inquiry_visit', $access_modules) ? 'checked' : '' ?>>
+            View Visit
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_service"
+            <?= in_array('solar_management:inquiry_service', $access_modules) ? 'checked' : '' ?>>
+            View Future Services
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:inquiry_schedule"
+            <?= in_array('solar_management:inquiry_schedule', $access_modules) ? 'checked' : '' ?>>
+            View Schedule
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:quotation_view"
+            <?= in_array('solar_management:quotation_view', $access_modules) ? 'checked' : '' ?>>
+            View Quotations
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:client_add"
+            <?= in_array('solar_management:client_add', $access_modules) ? 'checked' : '' ?>>
+            Add Client
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:client_view"
+            <?= in_array('solar_management:client_view', $access_modules) ? 'checked' : '' ?>>
+            View Clients
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:client_view_gst"
+            <?= in_array('solar_management:client_view_gst', $access_modules) ? 'checked' : '' ?>>
+            GST Clients
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:pending_clients"
+            <?= in_array('solar_management:pending_clients', $access_modules) ? 'checked' : '' ?>>
+            View Pending Clients
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:vendor_add"
+            <?= in_array('solar_management:vendor_add', $access_modules) ? 'checked' : '' ?>>
+            Add Vendor
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:vendor_view"
+            <?= in_array('solar_management:vendor_view', $access_modules) ? 'checked' : '' ?>>
+            View Vendor
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:trader_add"
+            <?= in_array('solar_management:trader_add', $access_modules) ? 'checked' : '' ?>>
+            Add Trader
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:trader_view"
+            <?= in_array('solar_management:trader_view', $access_modules) ? 'checked' : '' ?>>
+            View Trader
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:payment_due"
+            <?= in_array('solar_management:payment_due', $access_modules) ? 'checked' : '' ?>>
+            Due Payments
+        </label>
+
+        <label>
+            <input type="checkbox" name="modules[]" value="solar_management:payment_view"
+            <?= in_array('solar_management:payment_view', $access_modules) ? 'checked' : '' ?>>
+            View Payments
+        </label>
+
+    </div>
+</div>
+
 
 
 <div class="refollowup-filter-bar">
