@@ -37,13 +37,10 @@
 /* NESTED SOLAR SUBMENUS */
 .sidebar-menu ul.solar-subs-sub {
     background: linear-gradient(
-        120deg,
-        #22c55e 100%
-        #16a34a 50%,
-        #15803d 0%,
-        
-        
-    );
+        135deg,
+        #15803d,
+        #277d52
+    ) !important;
     border-radius: 8px;
     padding: 5px;
     margin: 4px 0 6px 8px;
@@ -68,7 +65,7 @@
 /* HOVER EFFECT */
 .sidebar-menu ul.solar-sub li a:hover,
 .sidebar-menu ul.solar-subs-sub li a:hover {
-    background: #86D9A5 !important;
+    background: #71b88b !important;
     color: #064E3B !important;
     padding-left: 18px;
 }
@@ -716,94 +713,6 @@
 }
 
 
-/* .action-btn { */
-/* .record-action-btn {
-    border: 0;
-    background: linear-gradient(
-        110deg,
-        #15803d,
-        #16a34a,
-        #22c55e
-    ) !important;
-    color: #fff !important;
-    padding: 8px 15px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(99,102,241,.2);
-} */
-
-/* .action-btn:hover { */
-/* .record-action-btn :hover {
-    background: #56e546 !important;
-} */
-
-/* .action-buttons { */
-/* .action-sub-buttons {
-   position: absolute;
-  top:calc(50% + 25px);
-  right: 0;
-  z-index: 500;
-  min-width: 150px;
-  background: #fff;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-} */
-
-/* .action-buttons button { */
-/* .action-sub-buttons button {
-    width: 100%;
-    border: 0;
-    padding: 7px 4px;
-    border-radius: 6px;
-    font-size: 10px;
-    cursor: pointer;
-} */
-
-/* .action-buttons a { */
-/* .action-sub-buttons a {
-    color: inherit !important;
-    text-decoration: none !important;
-    display: block;
-    font-size: 14px;
-} */
-/* 
-button.primary1 {
-    background: #d1fae5;
-    color: #047857;
-}
-
-button.primary2 {
-    background: #fef3c7;
-    color: #b45309;
-}
-
-button.primary3 {
-    background: #fee2e2;
-    color: #dc2626;
-}
-
-button.primary4 {
-    background: #fecaca;
-    color: #b91c1c;
-}
-
-button.primary5 {
-    background: #e9d5ff;
-    color: #7e22ce;
-}
-
-button.primary6 {
-    background: #dbeafe;
-    color: #1d4ed8;
-} */
-
 /*-------- MAIN ACTION BUTTON ------- */
 
 /* .action-btn { */
@@ -836,27 +745,6 @@ button.primary6 {
 
 
 /* ----------- ACTION DROPDOWN -------------- */
-
-/* .action-buttons { */
-/* .action-sub-buttons {
-    position: fixed;
-    z-index: 99999;
-    width: 185px;
-    min-width: 185px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 13px;
-    padding: 8px;
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    box-shadow:
-        0 10px 25px rgba(15, 23, 42, 0.12),
-        0 3px 8px rgba(15, 23, 42, 0.06);
-    max-height: calc(100vh - 30px);
-    overflow-y: auto;
-    box-sizing: border-box;
-} */
 
 /* .action-buttons { */
 .action-sub-buttons {
@@ -1066,3 +954,48 @@ button.primary6 {
 }
 
 
+/* ==================== PENDING WORK CSS =========================== */
+
+.pending-work-heading{
+    margin-block: 10px;
+    
+}
+
+.pending-work-heading span{
+    padding: 5px 10px;
+    background-color: #9addb2;
+    font-size: medium;
+    border-radius: 8px;
+}
+
+.solar-pending-work-table-wrapper {
+    width: fit-content;
+    overflow-x: auto;
+    border: 1px solid #dcf0dc;
+    border-radius: 11px;
+}
+
+.solar-pending-work-table{
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+}
+
+.update-pending-btn{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid black;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    cursor: pointer;
+}
