@@ -1,4 +1,3 @@
-```php
 <?php
 
 session_start();
@@ -9,7 +8,6 @@ if (!isset($_SESSION['email'])) {
 }
 
 require_once 'db_connect.php';
-include 'header.php';
 
 
 // =========================================================
@@ -55,9 +53,18 @@ $clients = mysqli_query(
      ORDER BY cust_name"
 );
 
+
 $filter_client_id = isset($_GET['client_id'])
     ? intval($_GET['client_id'])
     : 0;
+
+
+// =========================================================
+// DATE FILTER
+// =========================================================
+
+$fromDate = $_POST['fromDate'] ?? '';
+$endDate  = $_POST['endDate'] ?? '';
 
 
 // =========================================================
@@ -66,25 +73,15 @@ $filter_client_id = isset($_GET['client_id'])
 
 $sql = "
 SELECT
-
     sm.client_id,
-
     c.cust_name,
-
     b.name AS branch_name,
-
     m.name AS material_name,
-
     sm.quantity_used,
-
     sm.quantity_unit,
-
     sm.rate_at_time,
-
     m.rate_unit,
-
     c.due_date,
-
     sm.used_date
 
 FROM service_materials sm
@@ -97,382 +94,521 @@ LEFT JOIN branches b
 
 INNER JOIN materials m
     ON sm.material_id = m.id
+
+WHERE 1=1
 ";
 
+
+// =========================================================
+// CLIENT ID FILTER
+// =========================================================
 
 if ($filter_client_id > 0) {
 
     $sql .= "
-        WHERE sm.client_id = $filter_client_id
+        AND sm.client_id = $filter_client_id
     ";
 }
 
 
-$sql .= "
-    ORDER BY sm.used_date DESC
-";
+// =========================================================
+// DATE FILTER
+// =========================================================
 
+if (
+    isset($_POST['but_search']) ||
+    isset($_POST['download_excel'])
+) {
+
+    if (!empty($fromDate) && !empty($endDate)) {
+
+        $fromDateSafe = mysqli_real_escape_string(
+            $conn,
+            $fromDate
+        );
+
+        $endDateSafe = mysqli_real_escape_string(
+            $conn,
+            $endDate
+        );
+
+        $sql .= "
+            AND DATE(sm.used_date)
+            BETWEEN '$fromDateSafe' AND '$endDateSafe'
+        ";
+    }
+}
+
+
+// =========================================================
+// ORDER
+// =========================================================
+
+$sql .= " ORDER BY sm.used_date DESC";
 
 $result = mysqli_query($conn, $sql);
+
+
+if (!$result) {
+    die("Database Error: " . mysqli_error($conn));
+}
 
 
 // =========================================================
 // TOTAL RECORDS
 // =========================================================
 
-$total_records = 0;
+$total_records = mysqli_num_rows($result);
 
-if ($result) {
-    $total_records = mysqli_num_rows($result);
+
+// =========================================================
+// EXCEL EXPORT
+// =========================================================
+
+if (isset($_POST['download_excel'])) {
+
+    if (ob_get_length()) {
+        ob_clean();
+    }
+
+    header("Content-Type: application/vnd.ms-excel");
+    header("Content-Disposition: attachment; filename=materials_used_per_client.xls");
+    header("Pragma: no-cache");
+    header("Expires: 0");
+
+    echo "Sr. No.\tClient Name\tBranch\tMaterial\tQuantity\tRate\tTotal Cost\tUsed On\n";
+
+    $i = 1;
+
+    while ($row = mysqli_fetch_assoc($result)) {
+
+        $converted_qty = convert_to_rate_unit(
+            $row['quantity_used'],
+            $row['quantity_unit'],
+            $row['rate_unit']
+        );
+
+        $total_cost = $converted_qty * $row['rate_at_time'];
+
+        $excelData = [
+
+            $i++,
+
+            $row['cust_name'] ?? '',
+
+            $row['branch_name'] ?? '',
+
+            $row['material_name'] ?? '',
+
+            number_format(
+                $row['quantity_used'],
+                2
+            ) . ' ' . ($row['quantity_unit'] ?? ''),
+
+            'Rs. ' . number_format(
+                $row['rate_at_time'],
+                2
+            ) . ' / ' . ($row['rate_unit'] ?? ''),
+
+            'Rs. ' . number_format(
+                $total_cost,
+                2
+            ),
+
+            $row['used_date'] ?? ''
+
+        ];
+
+        $excelData = array_map(
+            function ($value) {
+
+                return str_replace(
+                    ["\t", "\r", "\n"],
+                    ' ',
+                    (string)$value
+                );
+
+            },
+            $excelData
+        );
+
+        echo implode("\t", $excelData) . "\n";
+    }
+
+    exit();
 }
+
+
+// =========================================================
+// HEADER
+// =========================================================
+
+include 'header.php';
 
 ?>
 
 
-
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
-
 <section id="main-content">
 
-    <section class="wrapper">
+<section class="wrapper">
 
-        <div class="view-clients-page">
+<div class="view-clients-page">
 
 
-            <!-- =================================================
-                 PAGE HEADER
-            ================================================== -->
+<!-- PAGE HEADER -->
 
-            <div class="view-clients-header">
+<div class="view-clients-header">
 
-                <div class="view-clients-title-wrap">
+    <div class="view-clients-title-wrap">
 
-                    <h1 class="view-clients-title">
+        <h1 class="view-clients-title">
 
-                        <span class="view-clients-title-icon">
-                            📦
-                        </span>
+            <span class="view-clients-title-icon">
+                📦
+            </span>
 
-                        Materials Used Per Client
+            Materials Used Per Client
 
-                    </h1>
+        </h1>
 
-                    <p class="view-clients-subtitle">
-                        View material usage and cost details per client
-                    </p>
+        <p class="view-clients-subtitle">
+            View material usage and cost details per client
+        </p>
 
-                </div>
+    </div>
 
 
-                <!-- RECORD COUNT -->
+    <span class="view-clients-count">
 
-                <span class="view-clients-count">
+        <?= $total_records; ?>
 
-                    <?= $total_records; ?>
+        <?= ($total_records == 1)
+            ? 'record'
+            : 'records';
+        ?>
 
-                    <?= ($total_records == 1)
-                        ? 'record'
-                        : 'records';
-                    ?>
+    </span>
 
-                </span>
+</div>
 
-            </div>
 
+<!-- CARD -->
 
-            <!-- =================================================
-                 CARD
-            ================================================== -->
+<div class="view-clients-card">
 
-            <div class="view-clients-card">
 
+<!-- FILTER FORM -->
 
-                <!-- =================================================
-                     SEARCH
-                ================================================== -->
+<form
+    method="post"
+    action=""
+    class="view-clients-filter"
+>
 
-                <div class="view-clients-filter">
 
-                    <div class="view-client-search-wrap">
+    <!-- SEARCH -->
 
-                        <span class="view-client-search-icon">
-                            🔍
-                        </span>
+    <div class="view-client-search-wrap">
 
-                        <input
-                            type="text"
-                            id="txt_searchall"
-                            class="view-client-search"
-                            placeholder="Search client, branch, material..."
-                            autocomplete="off"
-                        >
+        <span class="view-client-search-icon">
+            🔍
+        </span>
 
-                    </div>
+        <input
+            type="text"
+            id="txt_searchall"
+            class="view-client-search"
+            placeholder="Search client, branch, material..."
+            autocomplete="off"
+        >
 
-                </div>
+    </div>
 
 
-                <!-- =================================================
-                     TABLE
-                ================================================== -->
+    <!-- START DATE -->
 
-                <div
-                    class="view-clients-table-wrapper"
-                    id="scrollable-content"
-                >
+    <input
+        type="date"
+        name="fromDate"
+        class="view-client-date"
+        value="<?= htmlspecialchars($fromDate, ENT_QUOTES, 'UTF-8'); ?>"
+    >
 
-                    <table
-                        class="view-clients-table"
-                        id="payments-table"
-                    >
 
-                        <thead>
+    <!-- END DATE -->
 
-                            <tr>
+    <input
+        type="date"
+        name="endDate"
+        class="view-client-date"
+        value="<?= htmlspecialchars($endDate, ENT_QUOTES, 'UTF-8'); ?>"
+    >
 
-                                <th>
-                                    Sr. No.
-                                </th>
 
-                                <th>
-                                    Client Name
-                                </th>
+    <!-- SEARCH BUTTON -->
 
-                                <th>
-                                    Branch
-                                </th>
+    <button
+        type="submit"
+        name="but_search"
+        class="view-client-search-btn"
+    >
+        🔍 Search
+    </button>
 
-                                <th>
-                                    Material
-                                </th>
 
-                                <th>
-                                    Quantity
-                                </th>
+    <!-- EXCEL BUTTON -->
 
-                                <th>
-                                    Rate (₹)
-                                </th>
+    <button
+        type="submit"
+        name="download_excel"
+        class="view-client-excel-btn"
+    >
+        📊 Download Excel
+    </button>
 
-                                <th>
-                                    Total (₹)
-                                </th>
 
-                                <th>
-                                    Used On
-                                </th>
+</form>
 
-                            </tr>
 
-                        </thead>
+<!-- TABLE WRAPPER -->
 
+<div
+    class="view-clients-table-wrapper"
+    id="scrollable-content"
+>
 
-                        <tbody>
+<table
+    class="view-clients-table"
+    id="payments-table"
+>
 
-                        <?php
+<thead>
 
-                        if (
-                            $result &&
-                            mysqli_num_rows($result) > 0
-                        ):
+<tr>
 
-                            $i = 1;
+    <th>Sr. No.</th>
 
-                            while (
-                                $row =
-                                mysqli_fetch_assoc($result)
-                            ):
+    <th>Client Name</th>
 
+    <th>Branch</th>
 
-                                // =================================================
-                                // CONVERT QUANTITY
-                                // =================================================
+    <th>Material</th>
 
-                                $converted_qty =
-                                    convert_to_rate_unit(
-                                        $row['quantity_used'],
-                                        $row['quantity_unit'],
-                                        $row['rate_unit']
-                                    );
+    <th>Quantity</th>
 
+    <th>Rate (₹)</th>
 
-                                // =================================================
-                                // TOTAL COST
-                                // =================================================
+    <th>Total (₹)</th>
 
-                                $total_cost =
-                                    $converted_qty *
-                                    $row['rate_at_time'];
+    <th>Used On</th>
 
-                        ?>
+</tr>
 
-                            <tr>
+</thead>
 
 
-                                <!-- SR NO -->
+<tbody>
 
-                                <td class="view-client-sr">
+<?php
 
-                                    <?= $i++; ?>
+if ($total_records > 0) {
 
-                                </td>
+    $i = 1;
 
+    while ($row = mysqli_fetch_assoc($result)) {
 
-                                <!-- CLIENT -->
+        $converted_qty = convert_to_rate_unit(
+            $row['quantity_used'],
+            $row['quantity_unit'],
+            $row['rate_unit']
+        );
 
-                                <td class="view-client-name">
+        $total_cost =
+            $converted_qty *
+            $row['rate_at_time'];
 
-                                    <?= htmlspecialchars(
-                                        $row['cust_name']
-                                    ); ?>
+?>
 
-                                </td>
+<tr>
 
+    <!-- SR NO -->
 
-                                <!-- BRANCH -->
+    <td class="view-client-sr">
+        <?= $i++; ?>
+    </td>
 
-                                <td>
 
-                                    <?= htmlspecialchars(
-                                        $row['branch_name'] ?? ''
-                                    ); ?>
+    <!-- CLIENT -->
 
-                                </td>
+    <td class="view-client-name">
 
+        <?= htmlspecialchars(
+            $row['cust_name'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
-                                <!-- MATERIAL -->
+    </td>
 
-                                <td class="view-client-material">
 
-                                    <?= htmlspecialchars(
-                                        $row['material_name']
-                                    ); ?>
+    <!-- BRANCH -->
 
-                                </td>
+    <td>
 
+        <?= htmlspecialchars(
+            $row['branch_name'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
-                                <!-- QUANTITY -->
+    </td>
 
-                                <td class="view-client-quantity">
 
-                                    <?= number_format(
-                                        $row['quantity_used'],
-                                        2
-                                    ); ?>
+    <!-- MATERIAL -->
 
-                                    <?= htmlspecialchars(
-                                        $row['quantity_unit']
-                                    ); ?>
+    <td class="view-client-material">
 
-                                </td>
+        <?= htmlspecialchars(
+            $row['material_name'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
+    </td>
 
-                                <!-- RATE -->
 
-                                <td class="view-client-rate">
+    <!-- QUANTITY -->
 
-                                    ₹<?= number_format(
-                                        $row['rate_at_time'],
-                                        2
-                                    ); ?>
+    <td class="view-client-quantity">
 
-                                    /
+        <?= number_format(
+            $row['quantity_used'],
+            2
+        ); ?>
 
-                                    <?= htmlspecialchars(
-                                        $row['rate_unit']
-                                    ); ?>
+        <?= htmlspecialchars(
+            $row['quantity_unit'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
-                                </td>
+    </td>
 
 
-                                <!-- TOTAL -->
+    <!-- RATE -->
 
-                                <td class="view-client-total">
+    <td class="view-client-rate">
 
-                                    ₹<?= number_format(
-                                        $total_cost,
-                                        2
-                                    ); ?>
+        ₹<?= number_format(
+            $row['rate_at_time'],
+            2
+        ); ?>
 
-                                </td>
+        /
 
+        <?= htmlspecialchars(
+            $row['rate_unit'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
-                                <!-- DATE -->
+    </td>
 
-                                <td class="view-client-date-cell">
 
-                                    <?= htmlspecialchars(
-                                        $row['used_date']
-                                    ); ?>
+    <!-- TOTAL -->
 
-                                </td>
+    <td class="view-client-total">
 
+        ₹<?= number_format(
+            $total_cost,
+            2
+        ); ?>
 
-                            </tr>
+    </td>
 
-                        <?php
 
-                            endwhile;
+    <!-- USED DATE -->
 
-                        else:
+    <td class="view-client-date-cell">
 
-                        ?>
+        <?= htmlspecialchars(
+            $row['used_date'] ?? '',
+            ENT_QUOTES,
+            'UTF-8'
+        ); ?>
 
-                            <tr>
+    </td>
 
-                                <td
-                                    colspan="8"
-                                    class="view-client-no-data"
-                                >
+</tr>
 
-                                    No material usage found.
+<?php
 
-                                </td>
+    }
 
-                            </tr>
+} else {
 
-                        <?php endif; ?>
+?>
 
-                        </tbody>
+<tr>
 
-                    </table>
+    <td
+        colspan="8"
+        class="view-client-no-data"
+    >
 
-                </div>
+        No material usage found.
 
+    </td>
 
-                <!-- =================================================
-                     BOTTOM HORIZONTAL SCROLL
-                ================================================== -->
+</tr>
 
-                <div
-                    class="view-client-bottom-scroll"
-                    id="viewClientBottomScroll"
-                >
+<?php
 
-                    <div
-                        class="view-client-bottom-scroll-inner"
-                        id="viewClientBottomScrollInner"
-                    ></div>
+}
 
-                </div>
+?>
 
+</tbody>
 
-            </div>
+</table>
 
-        </div>
+</div>
 
-    </section>
+
+<!-- BOTTOM HORIZONTAL SCROLL -->
+
+<div
+    class="view-client-bottom-scroll"
+    id="viewClientBottomScroll"
+>
+
+    <div
+        class="view-client-bottom-scroll-inner"
+        id="viewClientBottomScrollInner"
+    ></div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
 
 </section>
 
 
 <!-- =========================================================
-     SEARCH JAVASCRIPT
+     JAVASCRIPT
 ========================================================= -->
 
 <script>
+
+
+// =========================================================
+// SEARCH CLIENTS
+// =========================================================
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -489,10 +625,7 @@ document.addEventListener(
             );
 
 
-        if (
-            !searchInput ||
-            !table
-        ) {
+        if (!searchInput || !table) {
             return;
         }
 
@@ -506,67 +639,52 @@ document.addEventListener(
                         .toLowerCase()
                         .trim();
 
-
                 const rows =
                     table.querySelectorAll(
                         "tbody tr"
                     );
 
-
                 let serial = 1;
 
 
-                rows.forEach(
-                    function (row) {
+                rows.forEach(function (row) {
 
-                        const noData =
+                    const noData =
+                        row.querySelector(
+                            ".view-client-no-data"
+                        );
+
+                    if (noData) {
+                        return;
+                    }
+
+                    const rowText =
+                        row.textContent.toLowerCase();
+
+
+                    if (
+                        searchValue === "" ||
+                        rowText.includes(searchValue)
+                    ) {
+
+                        row.style.display = "";
+
+                        const sr =
                             row.querySelector(
-                                ".view-client-no-data"
+                                ".view-client-sr"
                             );
 
-
-                        if (noData) {
-                            return;
+                        if (sr) {
+                            sr.textContent = serial++;
                         }
 
+                    } else {
 
-                        const rowText =
-                            row.textContent
-                                .toLowerCase();
-
-
-                        if (
-                            searchValue === "" ||
-                            rowText.includes(
-                                searchValue
-                            )
-                        ) {
-
-                            row.style.display = "";
-
-
-                            const sr =
-                                row.querySelector(
-                                    ".view-client-sr"
-                                );
-
-
-                            if (sr) {
-
-                                sr.textContent =
-                                    serial++;
-
-                            }
-
-                        } else {
-
-                            row.style.display =
-                                "none";
-
-                        }
+                        row.style.display = "none";
 
                     }
-                );
+
+                });
 
             }
         );
@@ -575,9 +693,9 @@ document.addEventListener(
 );
 
 
-/* =========================================================
-   BOTTOM SCROLLBAR SYNC
-========================================================= */
+// =========================================================
+// BOTTOM SCROLLBAR SYNC
+// =========================================================
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -608,6 +726,8 @@ document.addEventListener(
         }
 
 
+        // UPDATE WIDTH
+
         function updateScrollWidth() {
 
             bottomInner.style.width =
@@ -625,6 +745,8 @@ document.addEventListener(
         );
 
 
+        // BOTTOM TO TABLE
+
         bottomScroll.addEventListener(
             "scroll",
             function () {
@@ -635,6 +757,8 @@ document.addEventListener(
             }
         );
 
+
+        // TABLE TO BOTTOM
 
         tableWrapper.addEventListener(
             "scroll",
@@ -652,16 +776,25 @@ document.addEventListener(
 </script>
 
 
-<!-- EXISTING JS -->
+<!-- =========================================================
+     EXISTING JS
+========================================================= -->
 
 <script src="js/bootstrap.js"></script>
+
 <script src="js/jquery.dcjqaccordion.2.7.js"></script>
+
 <script src="js/scripts.js"></script>
+
 <script src="js/jquery.slimscroll.js"></script>
+
 <script src="js/jquery.nicescroll.js"></script>
+
 <script src="js/jquery.scrollTo.js"></script>
+
 <script src="js/search.js"></script>
 
+
 </body>
+
 </html>
-```

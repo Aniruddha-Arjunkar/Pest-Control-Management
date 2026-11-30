@@ -69,7 +69,7 @@ if ($duplicateResult && mysqli_num_rows($duplicateResult) > 0) {
 
     mysqli_stmt_close($stmt);
 
-    header("Location: solar-view-inquiry.php?id=" . $id);
+    header("Location: solar-view-client.php?id=" . $id);
     exit();
 }
 
@@ -128,7 +128,7 @@ if ($total_amount <= 0) {
 
     $_SESSION['status'] = "Please enter a valid amount!";
 
-    header("Location: ssolar-view-inquiry.php?id=$id&type=$client_type");
+    header("Location: solar-view-client.php?id=$id&type=$client_type");
     exit();
 }
 
@@ -136,7 +136,7 @@ if ($is_trader && $service_covered === '') {
 
     $_SESSION['status'] = "Please enter the trader description!";
 
-    header("Location: solar-view-inquiry.php?id=$id&type=trader");
+    header("Location: solar-view-client.php?id=$id&type=trader");
     exit();
 }
 
@@ -241,7 +241,7 @@ if (!$stmt) {
 
     $_SESSION['status'] = "Client query error: " . mysqli_error($conn);
 
-    header("Location: solar-view-inquiry.php?id=$id&type=$client_type");
+    header("Location: solar-view-client.php?id=$id&type=$client_type");
     exit();
 }
 

@@ -1558,7 +1558,8 @@ class="shul-sidebar-scroll"
     hasAccess('solar_management','trader_view')||
     hasAccess('solar_management','payment_due') ||
     hasAccess('solar_management','payment_view')||
-    hasAccess('solar_management','quotation_view')
+    hasAccess('solar_management','quotation_view')||
+    hasAccess('solar_management','invoice_view')
 ): ?>
 
 <li class="sub-menu solar-module-class">
@@ -1838,6 +1839,18 @@ class="shul-sidebar-scroll"
         <li>
             <a href="solar-view-payment.php">
                 View Payments
+            </a>
+        </li>
+
+        <?php endif; ?>
+
+        <?php if (
+            hasAccess('solar_management','invoice_view')
+        ): ?>
+
+        <li>
+            <a href="solar-view-invoice.php">
+                View Invoice
             </a>
         </li>
 

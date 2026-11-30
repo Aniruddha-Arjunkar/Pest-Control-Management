@@ -497,7 +497,7 @@ include('header.php');
                                         <!-- EDIT TRADING -->
                                         <a
                                             class="dropdown-item"
-                                            href="add-trading.php?group_id=<?= (int)$row['group_id']; ?>&client_id=<?= $client_id; ?>"
+                                            href="solar-add-trading.php?group_id=<?= (int)$row['group_id']; ?>&client_id=<?= $client_id; ?>"
                                         >
                                             <i class="bi bi-pencil-square text-primary"></i>
                                             Edit Item
@@ -830,7 +830,7 @@ include('header.php');
 
                                             <!-- DELETE INVOICE -->
                                             <form
-                                                action="save-invoice.php"
+                                                action="solar-save-invoice.php"
                                                 method="POST"
                                                 onsubmit="return confirm('Are you sure you want to delete this invoice?');"
                                             >
