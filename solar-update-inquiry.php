@@ -88,14 +88,13 @@ include 'header.php';
                 <form
                     action="update-solar-inquiry-code.php"
                     method="POST"
-                    class="actual-form"
-                >
+                    class="actual-form">
 
                     <input type="hidden" name="id"
-                           value="<?= (int)$data['id']; ?>">
+                        value="<?= (int)$data['id']; ?>">
 
                     <input type="hidden" name="type"
-                           value="<?= htmlspecialchars($type); ?>">
+                        value="<?= htmlspecialchars($type); ?>">
 
                     <!-- CUSTOMER DETAILS -->
 
@@ -110,8 +109,7 @@ include 'header.php';
                             name="name"
                             value="<?= htmlspecialchars($data['name'] ?? ''); ?>"
                             placeholder="Enter Customer Name"
-                            required
-                        >
+                            required>
 
                     </div>
 
@@ -127,8 +125,7 @@ include 'header.php';
                                 maxlength="15"
                                 value="<?= htmlspecialchars($data['phone'] ?? ''); ?>"
                                 placeholder="Enter Phone Number"
-                                required
-                            >
+                                required>
 
                         </div>
 
@@ -140,8 +137,7 @@ include 'header.php';
                                 type="email"
                                 name="email"
                                 value="<?= htmlspecialchars($data['email'] ?? ''); ?>"
-                                placeholder="Enter Email Address"
-                            >
+                                placeholder="Enter Email Address">
 
                         </div>
 
@@ -155,8 +151,7 @@ include 'header.php';
                             type="text"
                             name="address"
                             value="<?= htmlspecialchars($data['address'] ?? ''); ?>"
-                            placeholder="Enter Customer Address"
-                        >
+                            placeholder="Enter Customer Address">
 
                     </div>
 
@@ -174,8 +169,7 @@ include 'header.php';
                                 name="message"
                                 rows="4"
                                 placeholder="Enter Re-Followup Remark"
-                                required
-                            ><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
+                                required><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
 
                         </div>
 
@@ -203,8 +197,7 @@ include 'header.php';
                                 name="message"
                                 rows="4"
                                 placeholder="Enter Visit Remark"
-                                required
-                            ><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
+                                required><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
 
                         </div>
 
@@ -232,8 +225,7 @@ include 'header.php';
                                 name="message"
                                 rows="4"
                                 placeholder="Enter Service Remark"
-                                required
-                            ><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
+                                required><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
 
                         </div>
 
@@ -261,8 +253,7 @@ include 'header.php';
                                 name="message"
                                 rows="4"
                                 placeholder="Enter Schedule Remark"
-                                required
-                            ><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
+                                required><?= htmlspecialchars($data['message'] ?? ''); ?></textarea>
 
                         </div>
 
@@ -284,16 +275,15 @@ include 'header.php';
                             type="submit"
                             name="submit"
                             value="Submit"
-                            class="from-submit-btn"
-                        >
+                            class="from-submit-btn">
                             ☀️ Update Inquiry
                         </button>
 
-                        <button href="solar-view-inquiry.php"
-                           class="form-cancel-btn"
-                           style="text-decoration:none; text-align:center;">
+                        <a href="solar-view-inquiry.php"
+                            class="form-cancel-btn"
+                            style="text-decoration:none; text-align:center;">
                             Cancel
-                        </button>
+                        </a>
 
                     </div>
 
@@ -317,6 +307,7 @@ include 'header.php';
 <script src="js/jquery.scrollTo.js"></script>
 
 </body>
+
 </html>
 
 <?php

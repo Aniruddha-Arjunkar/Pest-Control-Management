@@ -48,7 +48,6 @@ if (isset($_POST['submit'])) {
         echo "<script>
             alert('Please fill all required fields');
         </script>";
-
     } elseif (
         !preg_match('/^\d{4}-\d{2}-\d{2}$/', $inq_date) ||
         !checkdate(
@@ -61,7 +60,6 @@ if (isset($_POST['submit'])) {
         echo "<script>
             alert('Please enter a valid inquiry date');
         </script>";
-
     } else {
 
         /* =========================
@@ -148,9 +146,7 @@ include 'header.php';
                 <form
                     action="solar-add-inquiry.php"
                     method="POST"
-                    class="actual-form"
-                >
-
+                    class="actual-form">
                     <!-- CUSTOMER NAME -->
                     <div class="actual-form-group">
 
@@ -161,8 +157,7 @@ include 'header.php';
                             type="text"
                             name="name"
                             placeholder="Enter Customer Name"
-                            required
-                        >
+                            required>
                     </div>
 
                     <!-- PHONE + EMAIL -->
@@ -177,8 +172,7 @@ include 'header.php';
                                 name="phone"
                                 maxlength="15"
                                 placeholder="Enter Phone Number"
-                                required
-                            >
+                                required>
                         </div>
 
                         <!-- EMAIL -->
@@ -189,8 +183,7 @@ include 'header.php';
                             <input
                                 type="email"
                                 name="email"
-                                placeholder="Enter Email Address"
-                            >
+                                placeholder="Enter Email Address">
                         </div>
                     </div>
 
@@ -203,8 +196,7 @@ include 'header.php';
                             type="date"
                             name="inq_date"
                             value="<?= date('Y-m-d') ?>"
-                            required
-                        >
+                            required>
                     </div>
 
                     <!-- ADDRESS -->
@@ -215,8 +207,7 @@ include 'header.php';
                         <input
                             type="text"
                             name="address"
-                            placeholder="Enter Customer Address"
-                        >
+                            placeholder="Enter Customer Address">
                     </div>
 
                     <!-- MESSAGE -->
@@ -227,8 +218,7 @@ include 'header.php';
                         <textarea
                             name="message"
                             placeholder="Enter Solar Inquiry Details"
-                            rows="4"
-                        ></textarea>
+                            rows="4"></textarea>
                     </div>
 
                     <!-- SUBMIT BUTTON -->
@@ -236,8 +226,7 @@ include 'header.php';
                         name="submit"
                         type="submit"
                         class="from-submit-btn"
-                        value="Submit"
-                    >
+                        value="Submit">
                         <span>☀️</span>
                         Submit Inquiry
                     </button>
@@ -255,6 +244,7 @@ include 'header.php';
 <script src="js/jquery.nicescroll.js"></script>
 <script src="js/jquery.scrollTo.js"></script>
 </body>
+
 </html>
 <?php
 mysqli_close($conn);
