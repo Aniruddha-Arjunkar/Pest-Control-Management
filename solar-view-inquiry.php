@@ -271,9 +271,9 @@ function e($value)
                                     // CHECK SOLAR QUOTATION
                                     // =================================
 
-                                    $qStmt = mysqli_prepare(
-                                        $conn,
-                                        "SELECT id
+                                $qStmt = mysqli_prepare(
+                                    $conn,
+                                    "SELECT id
                                      FROM tbl_solar_quotation
                                      WHERE inquiry_id = ?
                                      LIMIT 1"
