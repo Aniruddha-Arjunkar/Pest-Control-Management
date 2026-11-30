@@ -1561,7 +1561,7 @@ class="shul-sidebar-scroll"
     hasAccess('solar_management','quotation_view')
 ): ?>
 
-<li class="sub-menu">
+<li class="sub-menu solar-module-class">
 
     <a href="javascript:void(0);">
 

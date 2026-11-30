@@ -373,20 +373,20 @@ include('header.php');
 
 </style>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="inquiry-page">
+<div class="solar-view-table-page">
 
     <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+    <div class="solar-table-header">
 
         <h1>☀️ <?= e($heading); ?></h1>
 
         <p>
             <?= e($description); ?>
-            <span class="inquiry-count">
+            <span class="record-count">
                 <?= $totalRecords; ?> Records
             </span>
         </p>
@@ -395,22 +395,22 @@ include('header.php');
 
     <!-- CLIENT CARD -->
 
-    <div class="inquiry-card">
+    <div class="solar-table-card">
 
         <!-- SEARCH + FILTER BUTTONS -->
 
        
-<div class="followup-top-area solar-client-toolbar">
+<div class="solar-table-top-section solar-client-toolbar">
 
     <!-- LEFT SIDE SEARCH -->
 
-    <form method="GET" class="inquiry-search-wrapper">
+    <form method="GET" class="table-search-wrapper">
 
         <input
             type="text"
             name="search"
             id="txt_searchall"
-            class="inquiry-search"
+            class="table-record-search"
             placeholder="🔍 Search Solar Client..."
             value="<?= e($search); ?>"
         >
@@ -442,9 +442,9 @@ include('header.php');
 
         <!-- TABLE -->
 
-        <div class="inquiry-table-wrapper" id="scrollable-content">
+        <div class="actual-table-wrapper" id="scrollable-content">
 
-            <table class="inquiry-table" id="payments-table">
+            <table class="solar-actual-table" id="payments-table">
 
                 <thead>
                     <tr>
@@ -548,38 +548,23 @@ include('header.php');
 
                         <td class="inquiry-action-cell">
 
-                            <button
-                                type="button"
-                                class="action-btn"
-                                onclick="toggleActions(this)"
-                            >
-                                Action
-                            </button>
-
-                            <div
-                                class="action-buttons"
-                                style="display:none;"
-                            >
-
                                 <?php if ($row['added_by'] === 'trader') { ?>
 
-                                    <button type="button" class="primary2">
-                                        <a href="solar-view-trader-details.php?client_id=<?= (int)$row['id']; ?>">
+                                    
+                                        <a  class="record-action-btn" href="solar-view-trader-details.php?client_id=<?= (int)$row['id']; ?>">
                                             View Details
                                         </a>
-                                    </button>
+                                    
 
                                 <?php } else { ?>
 
-                                    <button type="button" class="primary2">
-                                        <a href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
+                                    
+                                        <a  class="record-action-btn" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
                                             View Details
                                         </a>
-                                    </button>
+                                    
 
                                 <?php } ?>
-
-                            </div>
 
                         </td>
 
