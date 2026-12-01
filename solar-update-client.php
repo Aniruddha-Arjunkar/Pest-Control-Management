@@ -441,12 +441,13 @@ include 'header.php';
     padding: 20px;
     border-radius: 9px;
     margin: 20px 0;
-    background: #fafbff;
+    background: #fafffb;
 }
 
 .gst-section h3 {
     margin-top: 0;
     color: #5142a5;
+    font-size: 18px;
 }
 
 .gst-checkbox {
@@ -457,6 +458,12 @@ include 'header.php';
 
 .gst-checkbox input {
     width: auto;
+}
+
+.gst-checkbox label {
+    font-weight: 500;
+    color: #333;
+    font-size: 15px;
 }
 
 .submit-btn {
@@ -493,16 +500,16 @@ include 'header.php';
 }
 </style>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="reg-w3">
+<div class="solar-reg-w3">
 
-    <div class="refollowup-card">
+    <div class="solar-form-card">
 
-        <div class="refollowup-header">
-            <div class="refollowup-title">
-                <span class="phone-icon">☀️</span>
+        <div class="form-header">
+            <div class="form-card-title">
+                <span class="form-header-icon">☀️</span>
                 <div>
                     <h2>Update Solar Client Details</h2>
                     <p>Update solar customer, service and GST details</p>
@@ -514,85 +521,80 @@ include 'header.php';
             <div class="error-message"><?= e($error) ?></div>
         <?php endif; ?>
 
-        <form method="POST" class="refollowup-form">
+        <form method="POST" class="actual-form">
 
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Customer Name <span>*</span></label>
                 <input type="text" name="cust_name"
                        value="<?= e($client['cust_name']) ?>" required>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
+            <div class="actual-form-row">
+                <div class="actual-form-group">
                     <label>Phone Number <span>*</span></label>
                     <input type="text" name="cust_phone"
                            value="<?= e($client['cust_phone']) ?>" required>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Email Address</label>
                     <input type="email" name="cust_email"
                            value="<?= e($client['cust_email']) ?>">
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Customer Address</label>
                 <textarea name="cust_address"><?= e($client['cust_address']) ?></textarea>
             </div>
 
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Service <span>*</span></label>
                 <input type="text" name="service"
                        value="<?= e($client['service']) ?>" required>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
+            <div class="actual-form-row">
+                <div class="actual-form-group">
                     <label>Service Date <span>*</span></label>
                     <input type="date" name="service_date"
                            value="<?= e($client['service_date']) ?>" required>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Warranty</label>
                     <input type="text" name="warranty"
                            value="<?= e($client['warranty']) ?>">
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Service Covered</label>
                 <textarea name="service_covered"><?= e($client['service_covered']) ?></textarea>
             </div>
 
-            <div class="form-group">
-                <label>Terms & Conditions</label>
-                <textarea name="service_term_condition"><?= e($client['service_term_condition']) ?></textarea>
-            </div>
-
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Total Amount <span>*</span></label>
                 <input type="number" step="0.01" min="0"
                        name="total_amount"
                        value="<?= e($client['total_amount']) ?>" required>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
+            <div class="actual-form-row">
+                <div class="actual-form-group">
                     <label>Consumer Number</label>
                     <input type="text" name="consumer_no"
                            value="<?= e($client['consumer_no']) ?>">
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Subdivision</label>
                     <input type="text" name="subdivision"
                            value="<?= e($client['subdivision']) ?>">
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="actual-form-group">
                 <label>Technical Name</label>
                 <input type="text" name="technical_name"
                        value="<?= e($client['technical_name']) ?>">
@@ -616,9 +618,9 @@ include 'header.php';
                 <div id="gst_fields"
                      style="display:<?= !empty($client['apply_gst']) ? 'block' : 'none' ?>;">
 
-                    <div class="form-row">
+                    <div class="actual-form-row" style="margin-top: 15px;">
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
                             <label>GST Rate</label>
                             <select name="gst_rate">
                                 <option value="5" <?= (float)($client['gst_rate'] ?? 18) == 5 ? 'selected' : '' ?>>5%</option>
@@ -626,7 +628,7 @@ include 'header.php';
                             </select>
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group">
                             <label>GST Type</label>
                             <select name="gst_type">
                                 <option value="exclusive" <?= ($client['gst_type'] ?? '') == 'exclusive' ? 'selected' : '' ?>>Exclusive GST</option>
@@ -636,17 +638,17 @@ include 'header.php';
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
                         <label>Billing Address</label>
                         <textarea name="billing_address"><?= e($client['billing_address']) ?></textarea>
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
                         <label>Shipping Address</label>
                         <textarea name="shipping_address"><?= e($client['shipping_address']) ?></textarea>
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
                         <label>GST Number (GSTIN)</label>
                         <input type="text" name="gst_number"
                                maxlength="15"
@@ -654,7 +656,7 @@ include 'header.php';
                                value="<?= e($client['gst_number']) ?>">
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
                         <label>GST Invoice Number</label>
                         <input type="text" value="<?= e($client['gst_invoice_no']) ?>" readonly>
                     </div>
@@ -662,7 +664,7 @@ include 'header.php';
                 </div>
             </div>
 
-            <button type="submit" name="update" value="1" class="submit-btn">
+            <button type="submit" name="update" value="1" class="from-submit-btn">
                 ☀️ Update Solar Client
             </button>
 

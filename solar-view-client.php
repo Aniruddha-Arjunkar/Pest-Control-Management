@@ -554,7 +554,7 @@ include('header.php');
                                 <?php } else { ?>
 
                                     
-                                        <a  class="record-action-btn" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
+                                        <a  class="record-action-btn" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>&return_to=solar-view-client.php">
                                             View Details
                                         </a>
                                     

@@ -87,20 +87,36 @@ $status = $work['status'] ?? 'Pending';
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<style>
 
-<div class="reg-w3">
+.client-name-display{
+font-size: 15px;
+margin-block: 10px;
+margin-left: 13px;
+font-weight: 500;
+}
 
-    <div class="refollowup-card">
+.client-name-display strong{
+    color: #000;
+    font-size: 14px;
+}
 
-        <div class="refollowup-header">
-            <h2 class="refollowup-title">
+</style>    
+
+<section id="solar-main-content">
+<section class="outer-wrapper">
+
+<div class="solar-reg-w3">
+
+    <div class="solar-form-card">
+
+        <div class="form-header">
+            <h2 class="form-card-title">
                 Update Solar Pending Work
             </h2>
         </div>
 
-        <p>
+        <p class="client-name-display">
             Client Name:
             <strong>
                 <?= htmlspecialchars($client['cust_name'], ENT_QUOTES, 'UTF-8'); ?>
@@ -109,15 +125,15 @@ include('header.php');
 
         <form action="solar-update-pending-code-work.php"
               method="POST"
-              class="refollowup-form">
+              class="actual-form">
 
             <input type="hidden"
                    name="client_id"
                    value="<?= $client_id; ?>">
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Work Description</label>
 
                     <input type="text"
@@ -126,7 +142,7 @@ include('header.php');
                            readonly>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Assigned To</label>
 
                     <input type="text"
@@ -137,9 +153,9 @@ include('header.php');
 
             </div>
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Service Date</label>
 
                     <input type="date"
@@ -147,7 +163,7 @@ include('header.php');
                            value="<?= htmlspecialchars($due_date, ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Status</label>
 
                     <select name="status" required>
@@ -167,13 +183,13 @@ include('header.php');
 
             </div>
 
-            <div class="form-group">
+            
                 <button type="submit"
                         name="update_pending_work"
-                        class="submit-btn">
+                        class="from-submit-btn">
                     Update Pending Work
                 </button>
-            </div>
+            
 
         </form>
 

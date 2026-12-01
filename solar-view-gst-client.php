@@ -282,7 +282,7 @@ include('header.php');
                             >
 
                                 
-                                    <a class="action-item primary2" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
+                                    <a class="action-item primary2" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>&return_to=solar-view-gst-client.php">
                                         View Details
                                     </a>
                                 
