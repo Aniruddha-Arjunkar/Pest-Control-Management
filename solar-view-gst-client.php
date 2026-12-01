@@ -143,21 +143,21 @@ $query_run = mysqli_stmt_get_result($stmt);
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="inquiry-page">
+<div class="solar-view-table-page">
 
     <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+    <div class="solar-table-header">
 
         <h1>☀️ Solar GST Clients</h1>
 
         <p>
             View and manage all Solar GST clients
 
-            <span class="inquiry-count">
+            <span class="record-count">
                 <?= $totalRecords; ?> Records
             </span>
         </p>
@@ -166,21 +166,21 @@ include('header.php');
 
     <!-- CLIENT CARD -->
 
-    <div class="inquiry-card">
+    <div class="solar-table-card">
 
         <!-- SEARCH -->
 
-        <div class="followup-top-area">
+        <div class="solar-table-top-section">
 
-            <form method="GET" class="inquiry-search-wrapper">
+            <form method="GET" class="table-search-wrapper">
 
-                <span class="inquiry-search-icon">🔍</span>
+                <span class="table-search-icon">🔍</span>
 
                 <input
                     type="text"
                     name="search"
                     id="txt_searchall"
-                    class="inquiry-search"
+                    class="table-record-search"
                     placeholder="Search Solar GST Client..."
                     value="<?= e($search); ?>"
                 >
@@ -191,9 +191,9 @@ include('header.php');
 
         <!-- TABLE -->
 
-        <div class="inquiry-table-wrapper" id="scrollable-content">
+        <div class="actual-table-wrapper" id="scrollable-content">
 
-            <table class="inquiry-table" id="payments-table">
+            <table class="solar-actual-table" id="payments-table">
 
                 <thead>
                     <tr>
@@ -227,7 +227,7 @@ include('header.php');
                             <?= $serial++; ?>
                         </td>
 
-                        <td class="inquiry-name">
+                        <td class="table-name-column">
                             <?= e($row['cust_name']); ?>
                         </td>
 
@@ -266,33 +266,33 @@ include('header.php');
 
                         <!-- ACTION -->
 
-                        <td class="inquiry-action-cell">
+                        <td class="table-action-cell">
 
                             <button
                                 type="button"
-                                class="action-btn"
+                                class="record-action-btn"
                                 onclick="toggleActions(this)"
                             >
                                 Action
                             </button>
 
                             <div
-                                class="action-buttons"
+                                class="action-sub-buttons"
                                 style="display:none;"
                             >
 
-                                <button type="button" class="primary2">
-                                    <a href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
+                                
+                                    <a class="action-item primary2" href="solar-view-client-detail.php?client_id=<?= (int)$row['id']; ?>">
                                         View Details
                                     </a>
-                                </button>
+                                
 
-                                <button type="button" class="primary1">
-                                    <a href="solar-add-invoice.php?client_id=<?= (int)$row['id']; ?>">
+                                
+                                    <a class="action-item primary1" href="solar-add-invoice.php?client_id=<?= (int)$row['id']; ?>">
                                         <i class="bi bi-printer"></i>
                                         Generate Invoice
                                     </a>
-                                </button>
+                                
 
                             </div>
 
@@ -333,38 +333,81 @@ include('header.php');
 
 <script>
 
-function toggleActions(button) {
+let activeActionMenu = null;
 
-    const currentCell = button.closest('.inquiry-action-cell');
-    const currentMenu = currentCell.querySelector('.action-buttons');
 
-    document.querySelectorAll('.action-buttons').forEach(function(menu) {
+    function toggleActions(button) {
 
-        if (menu !== currentMenu) {
+        const menu = button.parentElement.querySelector(
+            '.action-sub-buttons'
+        );
 
-            menu.style.display = 'none';
+        // Close previously opened dropdown
+        if (activeActionMenu) {
 
-            const otherButton = menu.parentElement.querySelector('.action-btn');
+            closeActionMenu();
 
-            if (otherButton) {
-                otherButton.innerText = 'Action';
+            // Clicking the same button again closes it
+            if (activeActionMenu === menu) {
+                return;
             }
         }
 
-    });
+        // Remember the original parent
+        menu._originalParent = menu.parentElement;
 
-    if (currentMenu.style.display === 'flex') {
+        // Move dropdown outside the table
+        document.body.appendChild(menu);
 
-        currentMenu.style.display = 'none';
-        button.innerText = 'Action';
+        menu.style.display = 'flex';
+        menu.style.visibility = 'hidden';
 
-    } else {
+        activeActionMenu = menu;
 
-        currentMenu.style.display = 'flex';
-        button.innerText = 'Actions';
+        // Get button position
+        const rect = button.getBoundingClientRect();
 
+        // Calculate dropdown dimensions
+        const menuWidth = menu.offsetWidth;
+        const menuHeight = menu.offsetHeight;
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Horizontal positioning
+        let left = rect.right - menuWidth;
+
+        if (left < 10) {
+            left = 10;
+        }
+
+        if (left + menuWidth > viewportWidth - 10) {
+            left = viewportWidth - menuWidth - 10;
+        }
+
+        // Vertical positioning - ALWAYS BELOW BUTTON
+
+        const availableHeight = viewportHeight - rect.bottom - 17;
+
+        // Set maximum dropdown height dynamically
+        menu.style.maxHeight = Math.max(100, availableHeight) + 'px';
+
+        // Always position below the button
+        let top = rect.bottom + 7;
+
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
     }
-}
 
 /* CLOSE MENU ON OUTSIDE CLICK */
 
@@ -410,6 +453,67 @@ document.addEventListener('keydown', function(event) {
 
 });
 
+
+// =========================================
+    // CLOSE DROPDOWN  (Implemented Later)
+    // =========================================
+
+    function closeActionMenu() {
+
+        if (!activeActionMenu) return;
+
+        const menu = activeActionMenu;
+
+        // Restore dropdown to original table cell
+        menu._originalParent.appendChild(menu);
+
+        menu.style.display = 'none';
+        menu.style.visibility = '';
+
+        menu.style.left = '';
+        menu.style.top = '';
+
+        activeActionMenu = null;
+    }
+
+
+    // =========================================
+    // CLOSE ON OUTSIDE CLICK
+    // =========================================
+
+    document.addEventListener('click', function(event) {
+
+        if (!activeActionMenu) return;
+
+        if (
+            !activeActionMenu.contains(event.target) &&
+            !event.target.closest('.record-action-btn')
+        ) {
+            closeActionMenu();
+        }
+
+    });
+
+    // =========================================
+    // CLOSE DROPDOWN WHEN PAGE/TABLE SCROLLS
+    // BUT ALLOW INTERNAL DROPDOWN SCROLLING
+    // =========================================
+
+    window.addEventListener('scroll', function(event) {
+
+        if (!activeActionMenu) return;
+
+        // Don't close when scrolling inside dropdown
+        if (activeActionMenu.contains(event.target)) {
+            return;
+        }
+
+        // Close when scrolling the page or table
+        closeActionMenu();
+
+    }, true);
+
+    window.addEventListener('resize', closeActionMenu);
 </script>
 
 <!-- PAGE SCRIPTS -->

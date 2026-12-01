@@ -281,12 +281,12 @@ include('header.php');
 
 /* ALL CLIENTS */
 .solar-client-filters a:nth-child(2) {
-    background: #343a40;
+    background: #e70c0c;
 }
 
 /* ME NON GST */
 .solar-client-filters a:nth-child(3) {
-    background: #198754;
+    background: #12ca9f;
 }
 
 /* VENDOR */
@@ -424,15 +424,10 @@ include('header.php');
     <!-- RIGHT SIDE BUTTONS -->
 
     <div class="solar-client-filters">
-
-        <a href="solar-view-gst-client.php?type=gst">ME GST</a>
-
         <a href="solar-view-client.php">All Clients</a>
-
-        <a href="solar-view-client.php?type=me">ME Non-GST</a>
-
+        <a href="solar-view-gst-client.php?type=gst">GST Clients</a>
+        <a href="solar-view-client.php?type=me">Non-GST Clients</a>
         <a href="solar-view-client.php?type=vendor">Vendor</a>
-
         <a href="solar-view-client.php?type=trader">Trader</a>
 
     </div>

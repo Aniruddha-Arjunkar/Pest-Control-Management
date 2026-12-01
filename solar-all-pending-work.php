@@ -235,25 +235,25 @@ include('header.php');
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="inquiry-page">
+<div class="solar-view-table-page">
 
     <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+    <div class="solar-table-header">
 
         <h1>☀️ All Pending Work</h1>
 
         <p>
             View and manage all pending Solar client work
 
-            <span class="inquiry-count">
+            <span class="record-count">
                 <?= $totalClients; ?> Clients
             </span>
 
-            <span class="inquiry-count">
+            <span class="record-count">
                 <?= $totalPendingWorks; ?> Pending Works
             </span>
         </p>
@@ -264,15 +264,15 @@ include('header.php');
 
         <!-- SEARCH -->
 
-        <div class="followup-top-area">
+        <div class="solar-table-top-section">
 
-            <form method="GET" class="inquiry-search-wrapper">
+            <form method="GET" class="table-search-wrapper">
 
                 <input
                     type="text"
                     name="search"
                     id="txt_searchall"
-                    class="inquiry-search"
+                    class="table-record-search"
                     placeholder="🔍 Search Solar Client..."
                     value="<?= e($search); ?>"
                 >
@@ -283,9 +283,9 @@ include('header.php');
 
         <!-- MAIN CLIENT TABLE -->
 
-        <div class="inquiry-table-wrapper">
+        <div class="actual-table-wrapper">
 
-            <table class="inquiry-table">
+            <table class="solar-actual-table">
 
                 <thead>
                     <tr>
@@ -316,7 +316,7 @@ include('header.php');
                                 <?= $index + 1; ?>
                             </td>
 
-                            <td class="inquiry-name">
+                            <td class="table-name-column">
                                 <?= e($client['name']); ?>
                             </td>
 
@@ -336,8 +336,8 @@ include('header.php');
 
                             <td>
 
-                                <button
-                                    class="action-btn"
+                                <!-- <button
+                                    class="record-action-btn"
                                     type="button"
                                     data-toggle="collapse"
                                     data-target="#<?= e($collapse_id); ?>"
@@ -346,30 +346,42 @@ include('header.php');
                                 >
                                     <i class="bi bi-eye"></i>
                                     View Pending Work
-                                </button>
+                                </button> -->
+
+                                <button
+    class="record-action-btn"
+    type="button"
+    data-work-target="#<?= e($collapse_id); ?>"
+    aria-expanded="false"
+>
+    <i class="bi bi-eye"></i>
+    <span>View Pending Work</span>
+</button>
 
                             </td>
 
                         </tr>
 
-                        <!-- CLIENT WORK DETAILS -->
+                        <!-- CLIENT WORK DETAILS TABLE -->
 
-                        <tr class="collapse pending-work-row"
-                            id="<?= e($collapse_id); ?>">
+                       <tr class="pending-work-row"
+    id="<?= e($collapse_id); ?>"
+    style="display: none;">
 
                             <td colspan="6">
 
                                 <div class="pending-work-inner">
 
                                     <div class="pending-work-heading">
-                                        <i class="bi bi-list-check"></i>
+                                        <span><i class="bi bi-list-check"></i>
                                         Pending Work Details -
                                         <?= e($client['name']); ?>
+                                        </span>
                                     </div>
 
-                                    <div class="inquiry-table-wrapper">
+                                    <div class="solar-pending-work-table-wrapper">
 
-                                        <table class="pending-work-table">
+                                        <table class="solar-pending-work-table">
 
                                             <thead>
                                                 <tr>
@@ -426,12 +438,12 @@ include('header.php');
 
                                                             <a
                                                                 href="solar-update-pending-work.php?work_id=<?= (int)$work['id']; ?>"
-                                                                class="primary2"
+                                                                class="update-pending-btn"
                                                             >
                                                                 <i class="bi bi-pencil-square"></i>
                                                                 Update
                                                             </a>
-
+                                     
                                                         <?php endif; ?>
 
                                                     </td>
@@ -488,7 +500,52 @@ include('header.php');
 <script src="js/jquery.nicescroll.js"></script>
 <script src="js/jquery.scrollTo.js"></script>
 <script src="js/search.js"></script>
+<script>
+/* ==========================================
+   TOGGLE CLIENT PENDING WORK DETAILS
+========================================== */
 
+document.addEventListener('click', function (e) {
+
+    const button = e.target.closest('.record-action-btn');
+
+    if (!button) return;
+
+    const targetSelector = button.getAttribute('data-work-target');
+
+    const workRow = document.querySelector(targetSelector);
+
+    if (!workRow) return;
+
+    // Check current visibility
+    const isOpen = workRow.style.display === 'table-row';
+
+    // Toggle table row
+    workRow.style.display = isOpen ? 'none' : 'table-row';
+
+    // Update button state
+    button.setAttribute('aria-expanded', !isOpen);
+
+    // Update button text
+    const buttonText = button.querySelector('span');
+
+    if (buttonText) {
+        buttonText.textContent = isOpen
+            ? 'View Pending Work'
+            : 'Hide Pending Work';
+    }
+
+    // Update eye icon
+    const icon = button.querySelector('i');
+
+    if (icon) {
+        icon.className = isOpen
+            ? 'bi bi-eye'
+            : 'bi bi-eye-slash';
+    }
+
+});
+</script>
 </body>
 </html>
 
