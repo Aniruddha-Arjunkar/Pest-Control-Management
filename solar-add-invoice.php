@@ -169,7 +169,10 @@ include 'header.php';
 
 <div class="form-header">
     <div class="form-card-title">
-        ☀️ <?= $edit_mode ? 'Update' : 'Add' ?> Solar Invoice
+     <span class="form-header-icon">☀️</span>
+        <div>
+            <h2><?= $edit_mode ? 'Update' : 'Add' ?> Solar Invoice</h2>
+        </div> 
     </div>
 </div>
 
@@ -186,9 +189,9 @@ include 'header.php';
 <input type="hidden" name="is_trader" value="<?= $is_trader ? 1 : 0 ?>">
 
 <!-- CLIENT DETAILS -->
-
-<h4 class="solar-section-title">Client Details</h4>
-
+<div class="text-heading">
+<h3>Client Details</h3>
+</div>
 <div class="actual-form-row">
 
     <div class="actual-form-group">
@@ -201,32 +204,39 @@ include 'header.php';
         <input type="text" value="<?= e($client['cust_phone'] ?? '') ?>" readonly>
     </div>
 
-    <div class="actual-form-group">
-        <label>Email</label>
-        <input type="text" value="<?= e($client['cust_email'] ?? '') ?>" readonly>
-    </div>
+    
 
 </div>
 
 <div class="actual-form-row">
+
+<div class="actual-form-group">
+        <label>Email</label>
+        <input type="text" value="<?= e($client['cust_email'] ?? '') ?>" readonly>
+    </div>
 
     <div class="actual-form-group">
         <label>Billing Address</label>
         <textarea name="billing_address" rows="3"><?= e($client['billing_address'] ?? $client['cust_address'] ?? '') ?></textarea>
     </div>
 
+    
+
+</div>
+
+
     <div class="actual-form-group">
         <label>Shipping Address</label>
         <textarea name="shipping_address" rows="3"><?= e($client['shipping_address'] ?? $client['cust_address'] ?? '') ?></textarea>
     </div>
 
-</div>
-
 <!-- VENDOR DETAILS -->
 
 <?php if (!empty($client['vendor_name'])): ?>
 
-<h4 class="solar-section-title">Vendor Details</h4>
+    <div class="text-heading">
+<h3 class="solar-section-title">Vendor Details</h3>
+    </div>
 
 <div class="actual-form-row">
 
@@ -251,7 +261,9 @@ include 'header.php';
 
 <!-- INVOICE DETAILS -->
 
-<h4 class="solar-section-title">Invoice Information</h4>
+<div class="text-heading">
+    <h3>Invoice Information</h3>
+</div>
 
 <div class="actual-form-row">
 
@@ -278,7 +290,9 @@ include 'header.php';
 
 <!-- ITEM DETAILS -->
 
-<h4 class="solar-section-title">Invoice Items</h4>
+<div class="text-heading">
+    <h3>Invoice Items</h3>
+</div>
 
 <div id="invoiceItems">
 
@@ -304,6 +318,14 @@ include 'header.php';
             <label>Quantity</label>
             <input type="number" name="qty[]" class="qty"
                    value="<?= e($item['qty']) ?>" min="1" step="1"
+                   oninput="calculateInvoice(this)" required>
+        </div>
+
+        <div class="actual-form-group">
+            <label>Item Amount</label>
+            <input type="number" name="item_total[]" class="item-total"
+                   value="<?= e($item['item_total']) ?>"
+                   min="0" step="0.01"
                    oninput="calculateInvoice(this)" required>
         </div>
 
@@ -336,13 +358,7 @@ include 'header.php';
 
     <div class="actual-form-row">
 
-        <div class="actual-form-group">
-            <label>Item Amount</label>
-            <input type="number" name="item_total[]" class="item-total"
-                   value="<?= e($item['item_total']) ?>"
-                   min="0" step="0.01"
-                   oninput="calculateInvoice(this)" required>
-        </div>
+        
 
         <div class="actual-form-group">
             <label>GST Mode</label>
@@ -353,12 +369,6 @@ include 'header.php';
             </select>
         </div>
 
-    </div>
-
-    <?php endif; ?>
-
-    <div class="actual-form-row">
-
         <div class="actual-form-group">
             <label>GST Rate</label>
             <select name="rate[]" class="gst-rate"
@@ -367,6 +377,14 @@ include 'header.php';
                 <option value="18" <?= (float)$item['rate'] == 18 ? 'selected' : '' ?>>18%</option>
             </select>
         </div>
+
+    </div>
+
+    <?php endif; ?>
+
+    <div class="actual-form-row">
+
+        
 
         <div class="actual-form-group">
             <label>Taxable Amount</label>
@@ -378,16 +396,17 @@ include 'header.php';
             <input type="text" class="gst-amount" readonly>
         </div>
 
-        <div class="actual-form-group">
+       
+
+    </div>
+
+     <div class="actual-form-group">
             <label>Total Amount</label>
             <input type="text" class="final-amount" readonly>
         </div>
 
-    </div>
-
-    <button type="button" class="remove-item"
-            onclick="removeItem(this)"
-            style="background:#dc3545;color:white;border:0;padding:8px 15px;border-radius:5px;">
+    <button type="button" class="remove-item fabrication-quotaion-remove-row-btn"
+            onclick="removeItem(this)">
         Remove Item
     </button>
 
@@ -398,24 +417,26 @@ include 'header.php';
 </div>
 
 <button type="button" onclick="addItem()"
-        style="background:#198754;color:white;border:0;padding:10px 18px;border-radius:5px;margin-bottom:20px;">
+        class="add-iten-button">
     + Add More Item
 </button>
 
-<div class="actual-form-row">
+
     <div class="actual-form-group">
         <label>Grand Total</label>
         <input type="text" id="grandTotal" value="0.00" readonly>
     </div>
-</div>
 
-<div class="from-submit-btn">
-    <button type="submit" name="save_invoice">
+
+<div class="actual-form-row" style="display:flex; gap:15px; margin-top:20px;">
+    <button type="submit" 
+    name="save_invoice" 
+    class="from-submit-btn">
         <?= $edit_mode ? 'Update Invoice' : 'Generate Invoice' ?>
     </button>
 
     <a href="solar-view-client-detail.php?client_id=<?= $client_id ?>"
-       style="margin-left:10px;">
+       class="form-cancel-btn">
         Cancel
     </a>
 </div>
@@ -429,49 +450,7 @@ include 'header.php';
 </section>
 
 <style>
-.solar-section-title {
-    font-size:18px;
-    font-weight:600;
-    color:#245b46;
-    border-bottom:1px solid #ddd;
-    padding-bottom:10px;
-    margin:25px 0 18px;
-}
-.actual-form-group {
-    flex:1;
-    min-width:180px;
-    margin-bottom:15px;
-}
-.actual-form-group label {
-    display:block;
-    margin-bottom:7px;
-    font-weight:600;
-}
-.actual-form-group input,
-.actual-form-group select,
-.actual-form-group textarea {
-    width:100%;
-    padding:10px;
-    border:1px solid #ccc;
-    border-radius:5px;
-    box-sizing:border-box;
-}
-.actual-form-row {
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-}
-.from-submit-btn button {
-    background:#198754;
-    color:white;
-    padding:11px 25px;
-    border:0;
-    border-radius:5px;
-    cursor:pointer;
-}
-@media(max-width:768px) {
-    .actual-form-row {display:block;}
-}
+
 </style>
 
 <script>

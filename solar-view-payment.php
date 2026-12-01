@@ -200,7 +200,7 @@ include('header.php');
                         </td>
 
                         <td class="inquiry-name">
-                            <a href="solar-view-client-detail.php?client_id=<?= (int)$row['client_id']; ?>">
+                            <a href="solar-view-client-detail.php?client_id=<?= (int)$row['client_id']; ?>&return_to=solar-view-payment.php">
                                 <?= e($row['cust_name']); ?>
                             </a>
                         </td>

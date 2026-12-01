@@ -271,7 +271,7 @@ include('header.php');
                         </td>
 
                         <td class="inquiry-name">
-                            <a href="solar-view-client-detail.php?client_id=<?= $client_id; ?>">
+                            <a href="solar-view-client-detail.php?client_id=<?= $client_id; ?>&return_to=solar-view-vendor-client.php">
                                 <?= e($client['cust_name']); ?>
                             </a>
                         </td>

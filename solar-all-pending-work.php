@@ -162,7 +162,6 @@ while ($client = mysqli_fetch_assoc($clients)) {
                 'status' => $found['status'],
                 'fixed' => true
             ];
-
         } else {
 
             // Virtual pending work (not saved in database)
@@ -236,107 +235,106 @@ include('header.php');
 
 
 <section id="solar-main-content">
-<section class="outer-wrapper">
+    <section class="outer-wrapper">
 
-<div class="solar-view-table-page">
+        <div class="solar-view-table-page">
 
-    <!-- PAGE HEADER -->
+            <!-- PAGE HEADER -->
 
-    <div class="solar-table-header">
+            <div class="solar-table-header">
 
-        <h1>☀️ All Pending Work</h1>
+                <h1>☀️ All Pending Work</h1>
 
-        <p>
-            View and manage all pending Solar client work
+                <p>
+                    View and manage all pending Solar client work
 
-            <span class="record-count">
-                <?= $totalClients; ?> Clients
-            </span>
+                    <span class="record-count">
+                        <?= $totalClients; ?> Clients
+                    </span>
 
-            <span class="record-count">
-                <?= $totalPendingWorks; ?> Pending Works
-            </span>
-        </p>
+                    <span class="record-count">
+                        <?= $totalPendingWorks; ?> Pending Works
+                    </span>
+                </p>
 
-    </div>
+            </div>
 
-  
 
-        <!-- SEARCH -->
 
-        <div class="solar-table-top-section">
+            <!-- SEARCH -->
 
-            <form method="GET" class="table-search-wrapper">
+            <div class="solar-table-top-section">
 
-                <input
-                    type="text"
-                    name="search"
-                    id="txt_searchall"
-                    class="table-record-search"
-                    placeholder="🔍 Search Solar Client..."
-                    value="<?= e($search); ?>"
-                >
+                <form method="GET" class="table-search-wrapper">
 
-            </form>
+                    <input
+                        type="text"
+                        name="search"
+                        id="txt_searchall"
+                        class="table-record-search"
+                        placeholder="🔍 Search Solar Client..."
+                        value="<?= e($search); ?>">
 
-        </div>
+                </form>
 
-        <!-- MAIN CLIENT TABLE -->
+            </div>
 
-        <div class="actual-table-wrapper">
+            <!-- MAIN CLIENT TABLE -->
 
-            <table class="solar-actual-table">
+            <div class="actual-table-wrapper">
 
-                <thead>
-                    <tr>
-                        <th>Sr. No.</th>
-                        <th>Client Name</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Pending Work</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+                <table class="solar-actual-table">
 
-                <tbody>
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Client Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Pending Work</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                <?php if (!empty($client_pending)): ?>
+                    <tbody>
 
-                    <?php foreach ($client_pending as $index => $client): ?>
+                        <?php if (!empty($client_pending)): ?>
 
-                        <?php
-                        $collapse_id = "clientWork" . $client['id'];
-                        ?>
+                            <?php foreach ($client_pending as $index => $client): ?>
 
-                        <!-- CLIENT ROW -->
+                                <?php
+                                $collapse_id = "clientWork" . $client['id'];
+                                ?>
 
-                        <tr class="data-row">
+                                <!-- CLIENT ROW -->
 
-                            <td class="inquiry-sr">
-                                <?= $index + 1; ?>
-                            </td>
+                                <tr class="data-row">
 
-                            <td class="table-name-column">
-                                <?= e($client['name']); ?>
-                            </td>
+                                    <td class="inquiry-sr">
+                                        <?= $index + 1; ?>
+                                    </td>
 
-                            <td class="inquiry-phone">
-                                <?= e($client['phone']); ?>
-                            </td>
+                                    <td class="table-name-column">
+                                        <?= e($client['name']); ?>
+                                    </td>
 
-                            <td>
-                                <?= e($client['email'] ?: '-'); ?>
-                            </td>
+                                    <td class="inquiry-phone">
+                                        <?= e($client['phone']); ?>
+                                    </td>
 
-                            <td>
-                                <span class="pending-badge">
-                                    <?= count($client['works']); ?> Pending
-                                </span>
-                            </td>
+                                    <td>
+                                        <?= e($client['email'] ?: '-'); ?>
+                                    </td>
 
-                            <td>
+                                    <td>
+                                        <span class="pending-badge">
+                                            <?= count($client['works']); ?> Pending
+                                        </span>
+                                    </td>
 
-                                <!-- <button
+                                    <td>
+
+                                        <!-- <button
                                     class="record-action-btn"
                                     type="button"
                                     data-toggle="collapse"
@@ -348,147 +346,144 @@ include('header.php');
                                     View Pending Work
                                 </button> -->
 
-                                <button
-    class="record-action-btn"
-    type="button"
-    data-work-target="#<?= e($collapse_id); ?>"
-    aria-expanded="false"
->
-    <i class="bi bi-eye"></i>
-    <span>View Pending Work</span>
-</button>
+                                        <button
+                                            class="record-action-btn"
+                                            type="button"
+                                            data-work-target="#<?= e($collapse_id); ?>"
+                                            aria-expanded="false">
+                                            <i class="bi bi-eye"></i>
+                                            <span>View Pending Work</span>
+                                        </button>
 
-                            </td>
+                                    </td>
 
-                        </tr>
+                                </tr>
 
-                        <!-- CLIENT WORK DETAILS TABLE -->
+                                <!-- CLIENT WORK DETAILS TABLE -->
 
-                       <tr class="pending-work-row"
-    id="<?= e($collapse_id); ?>"
-    style="display: none;">
+                                <tr class="pending-work-row"
+                                    id="<?= e($collapse_id); ?>"
+                                    style="display: none;">
 
-                            <td colspan="6">
+                                    <td colspan="6">
 
-                                <div class="pending-work-inner">
+                                        <div class="pending-work-inner">
 
-                                    <div class="pending-work-heading">
-                                        <span><i class="bi bi-list-check"></i>
-                                        Pending Work Details -
-                                        <?= e($client['name']); ?>
-                                        </span>
-                                    </div>
+                                            <div class="pending-work-heading">
+                                                <span><i class="bi bi-list-check"></i>
+                                                    Pending Work Details -
+                                                    <?= e($client['name']); ?>
+                                                </span>
+                                            </div>
 
-                                    <div class="solar-pending-work-table-wrapper">
+                                            <div class="solar-pending-work-table-wrapper">
 
-                                        <table class="solar-pending-work-table">
+                                                <table class="solar-pending-work-table">
 
-                                            <thead>
-                                                <tr>
-                                                    <th>Sr. No.</th>
-                                                    <th>Work Description</th>
-                                                    <th>Assigned To</th>
-                                                    <th>Service Date</th>
-                                                    <th>Status</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Sr. No.</th>
+                                                            <th>Work Description</th>
+                                                            <th>Assigned To</th>
+                                                            <th>Service Date</th>
+                                                            <th>Status</th>
+                                                            <th>Action</th>
+                                                        </tr>
+                                                    </thead>
 
-                                            <tbody>
+                                                    <tbody>
 
-                                            <?php foreach ($client['works'] as $i => $work): ?>
+                                                        <?php foreach ($client['works'] as $i => $work): ?>
 
-                                                <tr>
+                                                            <tr>
 
-                                                    <td>
-                                                        <?= $i + 1; ?>
-                                                    </td>
+                                                                <td>
+                                                                    <?= $i + 1; ?>
+                                                                </td>
 
-                                                    <td class="pending-work-description">
-                                                        <?= e($work['work_description']); ?>
-                                                    </td>
+                                                                <td class="pending-work-description">
+                                                                    <?= e($work['work_description']); ?>
+                                                                </td>
 
-                                                    <td>
-                                                        <?= e($work['assigned_to'] ?: '-'); ?>
-                                                    </td>
+                                                                <td>
+                                                                    <?= e($work['assigned_to'] ?: '-'); ?>
+                                                                </td>
 
-                                                    <td>
-                                                        <?= e($work['due_date'] ?: '-'); ?>
-                                                    </td>
+                                                                <td>
+                                                                    <?= e($work['due_date'] ?: '-'); ?>
+                                                                </td>
 
-                                                    <td>
-                                                        <span class="status-badge">
-                                                            <?= e($work['status']); ?>
-                                                        </span>
-                                                    </td>
+                                                                <td>
+                                                                    <span class="status-badge">
+                                                                        <?= e($work['status']); ?>
+                                                                    </span>
+                                                                </td>
 
-                                                    <td>
+                                                                <td>
 
-                                                        <?php if ($work['fixed']): ?>
+                                                                    <?php if ($work['fixed']): ?>
 
-                                                            <a
-                                                                href="solar-update-pending-work.php?client_id=<?= (int)$client['id']; ?>&work=<?= urlencode($work['work_description']); ?>"
-                                                                class="primary2"
-                                                            >
-                                                                <i class="bi bi-pencil-square"></i>
-                                                                Update
-                                                            </a>
+                                                                        <a
+                                                                            href="solar-update-pending-work.php?client_id=<?= (int)$client['id']; ?>&work=<?= urlencode($work['work_description']); ?>"
+                                                                            class="primary2">
+                                                                            <i class="bi bi-pencil-square"></i>
+                                                                            Update
+                                                                        </a>
 
-                                                        <?php else: ?>
+                                                                    <?php else: ?>
 
-                                                            <a
-                                                                href="solar-update-pending-work.php?work_id=<?= (int)$work['id']; ?>"
-                                                                class="update-pending-btn"
-                                                            >
-                                                                <i class="bi bi-pencil-square"></i>
-                                                                Update
-                                                            </a>
-                                     
-                                                        <?php endif; ?>
+                                                                        <a
+                                                                            href="solar-update-pending-work.php?work_id=<?= (int)$work['id']; ?>"
+                                                                            class="update-pending-btn">
+                                                                            <i class="bi bi-pencil-square"></i>
+                                                                            Update
+                                                                        </a>
 
-                                                    </td>
+                                                                    <?php endif; ?>
 
-                                                </tr>
+                                                                </td>
 
-                                            <?php endforeach; ?>
+                                                            </tr>
 
-                                            </tbody>
+                                                        <?php endforeach; ?>
 
-                                        </table>
+                                                    </tbody>
 
-                                    </div>
+                                                </table>
 
-                                </div>
+                                            </div>
 
-                            </td>
+                                        </div>
 
-                        </tr>
+                                    </td>
 
-                    <?php endforeach; ?>
+                                </tr>
 
-                <?php else: ?>
+                            <?php endforeach; ?>
 
-                    <tr>
-                        <td colspan="6" class="pending-empty">
-                            <i class="bi bi-inbox" style="font-size:25px;"></i>
-                            <br>
-                            No Pending Work Found
-                        </td>
-                    </tr>
+                        <?php else: ?>
 
-                <?php endif; ?>
+                            <tr>
+                                <td colspan="6" class="pending-empty">
+                                    <i class="bi bi-inbox" style="font-size:25px;"></i>
+                                    <br>
+                                    No Pending Work Found
+                                </td>
+                            </tr>
 
-                </tbody>
+                        <?php endif; ?>
 
-            </table>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
-    </div>
+        </div>
 
-</div>
-
-</section>
+    </section>
 </section>
 
 <!-- FOOTER SCRIPTS -->
@@ -501,52 +496,53 @@ include('header.php');
 <script src="js/jquery.scrollTo.js"></script>
 <script src="js/search.js"></script>
 <script>
-/* ==========================================
+    /* ==========================================
    TOGGLE CLIENT PENDING WORK DETAILS
 ========================================== */
 
-document.addEventListener('click', function (e) {
+    document.addEventListener('click', function(e) {
 
-    const button = e.target.closest('.record-action-btn');
+        const button = e.target.closest('.record-action-btn');
 
-    if (!button) return;
+        if (!button) return;
 
-    const targetSelector = button.getAttribute('data-work-target');
+        const targetSelector = button.getAttribute('data-work-target');
 
-    const workRow = document.querySelector(targetSelector);
+        const workRow = document.querySelector(targetSelector);
 
-    if (!workRow) return;
+        if (!workRow) return;
 
-    // Check current visibility
-    const isOpen = workRow.style.display === 'table-row';
+        // Check current visibility
+        const isOpen = workRow.style.display === 'table-row';
 
-    // Toggle table row
-    workRow.style.display = isOpen ? 'none' : 'table-row';
+        // Toggle table row
+        workRow.style.display = isOpen ? 'none' : 'table-row';
 
-    // Update button state
-    button.setAttribute('aria-expanded', !isOpen);
+        // Update button state
+        button.setAttribute('aria-expanded', !isOpen);
 
-    // Update button text
-    const buttonText = button.querySelector('span');
+        // Update button text
+        const buttonText = button.querySelector('span');
 
-    if (buttonText) {
-        buttonText.textContent = isOpen
-            ? 'View Pending Work'
-            : 'Hide Pending Work';
-    }
+        if (buttonText) {
+            buttonText.textContent = isOpen ?
+                'View Pending Work' :
+                'Hide Pending Work';
+        }
 
-    // Update eye icon
-    const icon = button.querySelector('i');
+        // Update eye icon
+        const icon = button.querySelector('i');
 
-    if (icon) {
-        icon.className = isOpen
-            ? 'bi bi-eye'
-            : 'bi bi-eye-slash';
-    }
+        if (icon) {
+            icon.className = isOpen ?
+                'bi bi-eye' :
+                'bi bi-eye-slash';
+        }
 
-});
+    });
 </script>
 </body>
+
 </html>
 
 <?php

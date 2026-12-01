@@ -999,3 +999,13 @@
         box-shadow 0.2s ease;
     cursor: pointer;
 }
+
+
+/* ============================= DETAIL PAGE CSS ======================== */
+
+.details-card-body{
+ margin-bottom: 20px;
+}
+
+
+
