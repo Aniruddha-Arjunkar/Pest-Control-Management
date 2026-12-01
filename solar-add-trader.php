@@ -96,14 +96,14 @@ if (isset($_POST['add_trader'])) {
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="reg-w3">
-    <div class="refollowup-card">
+<div class="solar-reg-w3">
+    <div class="solar-form-card">
 
-        <div class="refollowup-header">
-            <h2 class="refollowup-title">Add New Solar Trader</h2>
+        <div class="form-header">
+            <h2 class="form-card-title">Add New Solar Trader</h2>
         </div>
 
         <?php if ($message != '') { ?>
@@ -112,14 +112,14 @@ include('header.php');
             </div>
         <?php } ?>
 
-        <form method="POST" action="" class="refollowup-form">
+        <form method="POST" action="" class="actual-form">
+            <!-- <div class="text-heading">
+            <h3>Enter Trader Details</h3>
+</div> -->
 
-            <h5 class="text-primary">Trader Details</h5>
-            <hr>
+            <div class="actual-form-row">
 
-            <div class="form-row">
-
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Trader Name <span style="color:red;">*</span></label>
                     <input type="text"
                            name="cust_name"
@@ -128,7 +128,7 @@ include('header.php');
                            required>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Mobile Number <span style="color:red;">*</span></label>
                     <input type="text"
                            name="cust_phone"
@@ -139,9 +139,9 @@ include('header.php');
 
             </div>
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Email</label>
                     <input type="email"
                            name="cust_email"
@@ -149,7 +149,7 @@ include('header.php');
                            value="<?= htmlspecialchars($_POST['cust_email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>GST Number</label>
                     <input type="text"
                            name="gst_number"
@@ -160,15 +160,15 @@ include('header.php');
 
             </div>
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Address</label>
                     <textarea name="cust_address"
                               placeholder="Enter Address"><?= htmlspecialchars($_POST['cust_address'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Shipping Address</label>
                     <textarea name="shipping_address"
                               placeholder="Enter Shipping Address"><?= htmlspecialchars($_POST['shipping_address'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
@@ -176,9 +176,9 @@ include('header.php');
 
             </div>
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Date <span style="color:red;">*</span></label>
                     <input type="date"
                            name="service_date"
@@ -188,13 +188,13 @@ include('header.php');
 
             </div>
 
-            <div class="form-group">
+            
                 <button type="submit"
                         name="add_trader"
-                        class="submit-btn">
+                        class="from-submit-btn">
                     Save Trader
                 </button>
-            </div>
+            
 
         </form>
 

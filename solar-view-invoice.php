@@ -270,6 +270,7 @@ if (isset($_GET['action'])) {
 
 include 'header.php';
 
+
 // =========================================================
 // FETCH INVOICES
 // =========================================================
@@ -285,6 +286,38 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
 
 ?>
 
+
+<style>
+.print-record-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #d71111c4;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.print-record-btn:hover {
+    opacity: 0.85;
+}
+
+.download-record-btn{
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #0c2db0;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.download-record-btn:hover {
+    opacity: 0.85;
+}
+</style>
 <!-- =====================================================
      MAIN CONTENT
 ===================================================== -->
@@ -341,29 +374,31 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
                         <input
                             type="date"
                             name="start_date"
+                            id="start_date"
                             value="<?= e($start_date); ?>"
-                            class="table-record-search"
+                            class="date-filter-input"
                             title="Start Date"
                         >
 
                         <input
                             type="date"
                             name="end_date"
+                            id="end_date"
                             value="<?= e($end_date); ?>"
-                            class="table-record-search"
+                            class="date-filter-input"
                             title="End Date"
                         >
 
-                        <button type="submit" class="primary1">
+                        <button type="submit" class="record-action-btn primary1">
                             Search
                         </button>
 
-                        <a
-                            href="<?= e($_SERVER['PHP_SELF']); ?>"
-                            class="primary2"
-                        >
+                        <button
+                            type="button"
+                            class="record-action-btn"
+                            onclick="resetDateFilters()">
                             Reset
-                        </a>
+                        </button>
 
                     </form>
 
@@ -376,7 +411,7 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
 
                             <a
                                 href="?<?= e(http_build_query(array_merge($_GET, ['action' => 'print']))); ?>"
-                                class="primary1"
+                                class="print-record-btn primary1"
                                 target="_blank"
                             >
                                 🖨️ Print All
@@ -384,7 +419,7 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
 
                             <a
                                 href="?<?= e(http_build_query(array_merge($_GET, ['action' => 'download']))); ?>"
-                                class="primary2"
+                                class="download-record-btn primary2"
                             >
                                 ⬇️ Download All PDFs
                             </a>
@@ -722,7 +757,7 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    margin-top: 15px;
+    margin-top: 0px;
 }
 
 .invoice-type {
@@ -956,6 +991,18 @@ window.addEventListener('resize', function() {
     closeActionMenu();
 
 });
+
+
+// Reset date filters
+    function resetDateFilters() {
+
+        document.getElementById('start_date').value = '';
+        document.getElementById('end_date').value = '';
+
+        // Submit the form with cleared date filters
+        document.querySelector('.table-search-wrapper').requestSubmit();
+
+    }
 
 </script>
 

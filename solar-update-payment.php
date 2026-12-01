@@ -211,27 +211,31 @@ if (isset($_POST['submit'])) {
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="reg-w3">
+<div class="solar-reg-w3">
 
-    <div class="refollowup-card">
+    <div class="solar-form-card">
 
-        <div class="refollowup-header">
-
-            <h2 class="refollowup-title">
+        <div class="form-header">
+            <div>
+            <h2>
                 Add Solar Payment
             </h2>
-
-        </div>
-
-        <div class="card-body">
-
             <p>
                 <strong>Client Name:</strong>
                 <?= htmlspecialchars($client['cust_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
             </p>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <!-- <p>
+                <strong>Client Name:</strong>
+                <?= htmlspecialchars($client['cust_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
+            </p> -->
 
             <?php if ($message !== '') { ?>
 
@@ -241,7 +245,7 @@ include('header.php');
 
             <?php } ?>
 
-            <form method="POST" action="" class="refollowup-form">
+            <form method="POST" action="" class="actual-form">
 
                 <input
                     type="hidden"
@@ -260,9 +264,9 @@ include('header.php');
                 <?php } ?>
 
                 <!-- TOTAL AMOUNT -->
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Total Amount</label>
 
@@ -270,12 +274,13 @@ include('header.php');
                             type="text"
                             value="<?= number_format($total_amount, 2); ?>"
                             readonly
+                            class="readonly-input"
                         >
 
                     </div>
 
                     <!-- TOTAL PAID -->
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Total Paid So Far</label>
 
@@ -283,6 +288,7 @@ include('header.php');
                             type="text"
                             value="<?= number_format($total_paid, 2); ?>"
                             readonly
+                            class="readonly-input"
                         >
 
                     </div>
@@ -290,9 +296,9 @@ include('header.php');
                 </div>
 
                 <!-- DUE AMOUNT AND NEW PAYMENT -->
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Due Amount</label>
 
@@ -300,11 +306,12 @@ include('header.php');
                             type="text"
                             value="<?= number_format($due_amount, 2); ?>"
                             readonly
+                            class="readonly-input"
                         >
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>New Payment <span style="color:red;">*</span></label>
 
@@ -323,9 +330,9 @@ include('header.php');
                 </div>
 
                 <!-- PAYMENT DATE AND DUE DATE -->
-                <div class="form-row">
+                <div class="actual-form-row">
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Payment Date <span style="color:red;">*</span></label>
 
@@ -337,7 +344,7 @@ include('header.php');
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="actual-form-group">
 
                         <label>Due Date</label>
 
@@ -351,7 +358,7 @@ include('header.php');
                 </div>
 
                 <!-- PAYMENT METHOD -->
-                <div class="form-group">
+                <div class="actual-form-group">
 
                     <label>
                         Payment Method <span style="color:red;">*</span>
@@ -388,12 +395,11 @@ include('header.php');
                 </div>
 
                 <!-- SUBMIT BUTTON -->
-                <div class="form-group">
 
                     <button
                         type="submit"
                         name="submit"
-                        class="submit-btn"
+                        class="from-submit-btn"
                         <?= ($due_amount <= 0) ? 'disabled' : ''; ?>
                     >
 
@@ -401,7 +407,7 @@ include('header.php');
 
                     </button>
 
-                </div>
+                
 
             </form>
 
