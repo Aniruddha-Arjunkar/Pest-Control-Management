@@ -675,7 +675,7 @@ $total_records = $result ? mysqli_num_rows($result) : 0;
 
                                             <form
                                                 method="POST"
-                                                action="save-invoice.php"
+                                                action="solar-save-invoice.php"
                                                 onsubmit="return confirm('Are you sure you want to delete this invoice?');"
                                             >
 

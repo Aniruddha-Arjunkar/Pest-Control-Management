@@ -1,4 +1,3 @@
-
 <?php
 
 error_reporting(E_ALL);
@@ -85,6 +84,8 @@ if (($_POST['action'] ?? '') === 'delete') {
     }
 }
 
+
+
 /* ================= INPUTS ================= */
 
 $client_id = (int)($_POST['client_id'] ?? 0);
@@ -110,7 +111,7 @@ $gst_mode = $_POST['gst_mode'] ?? [];
 $service_charge = $_POST['service_charge'] ?? [];
 
 // Add Invoice form sends GST percentage in rate[]
-$posted_rate = $_POST['rate'] ?? [];
+$posted_rate = $_POST['gst_rate'] ?? $_POST['rate'] ?? [];
 
 if ($client_id <= 0 || $invoice_date === '' || $due_date === '') {
     die('Required invoice details missing');

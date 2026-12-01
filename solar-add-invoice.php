@@ -108,7 +108,7 @@ if (!empty($invoice_items)) {
             'item_name'      => $item['item_name'] ?? '',
             'hsn'            => $item['hsn'] ?? '',
             'qty'            => $item['qty'] ?? 1,
-            'item_total'     => $item['rate'] ?? '',
+            'item_total'     => $item['item_total'] ?? '',
             'service_charge' => $item['service_charge'] ?? '',
             'gst_mode'       => $item['gst_mode'] ?? 'inclusive',
             'rate'           => $item['cgst_per'] + $item['sgst_per']
@@ -319,13 +319,17 @@ include 'header.php';
                    oninput="calculateInvoice(this)" required>
         </div>
 
-        <div class="actual-form-group">
-            <label>Item Amount</label>
-            <input type="number" name="item_total[]" class="item-total"
-                   value="<?= e($item['item_total']) ?>"
-                   min="0" step="0.01"
-                   oninput="calculateInvoice(this)" required>
-        </div>
+       <?php if (!$is_trader): ?>
+
+<div class="actual-form-group">
+    <label>Item Amount</label>
+    <input type="text" name="item_total[]" class="item-total"
+           value="<?= e($item['item_total']) ?>"
+           min="0" step="0.01"
+           oninput="calculateInvoice(this)" required>
+</div>
+
+<?php endif; ?>
 
     </div>
 
@@ -340,6 +344,24 @@ include 'header.php';
                    min="0" step="0.01"
                    oninput="calculateInvoice(this)" required>
         </div>
+
+        <div class="actual-form-group">
+    <label>GST Rate</label>
+    <select name="gst_rate[]" class="gst-rate"
+            onchange="calculateInvoice(this)">
+
+        <option value="5"
+            <?= (float)$item['rate'] == 5 ? 'selected' : '' ?>>
+            5%
+        </option>
+
+        <option value="18"
+            <?= (float)$item['rate'] == 18 ? 'selected' : '' ?>>
+            18%
+        </option>
+
+    </select>
+</div>
 
         <div class="actual-form-group">
             <label>GST Mode</label>
@@ -369,7 +391,7 @@ include 'header.php';
 
         <div class="actual-form-group">
             <label>GST Rate</label>
-            <select name="rate[]" class="gst-rate"
+            <select name="gst_rate[]" class="gst-rate"
                     onchange="calculateInvoice(this)">
                 <option value="5" <?= (float)$item['rate'] == 5 ? 'selected' : '' ?>>5%</option>
                 <option value="18" <?= (float)$item['rate'] == 18 ? 'selected' : '' ?>>18%</option>
@@ -452,7 +474,9 @@ include 'header.php';
 </style>
 
 <script>
+
 function calculateInvoice(element) {
+
     const row = element.closest('.invoice-item-row');
     if (!row) return;
 
@@ -462,12 +486,16 @@ function calculateInvoice(element) {
 
     let enteredAmount = 0;
 
+    // Trader: quantity × service charge per unit
     const serviceInput = row.querySelector('.service-charge');
 
     if (serviceInput) {
         enteredAmount = qty * (parseFloat(serviceInput.value) || 0);
     } else {
-        enteredAmount = parseFloat(row.querySelector('.item-total')?.value) || 0;
+        // Normal client: entered item amount
+        enteredAmount = parseFloat(
+            row.querySelector('.item-total')?.value
+        ) || 0;
     }
 
     let taxable = enteredAmount;
@@ -487,6 +515,7 @@ function calculateInvoice(element) {
 }
 
 function calculateGrandTotal() {
+
     let total = 0;
 
     document.querySelectorAll('.final-amount').forEach(input => {
@@ -497,11 +526,16 @@ function calculateGrandTotal() {
 }
 
 function addItem() {
+
     const container = document.getElementById('invoiceItems');
     const firstRow = container.querySelector('.invoice-item-row');
+
+    if (!firstRow) return;
+
     const newRow = firstRow.cloneNode(true);
 
     newRow.querySelectorAll('input').forEach(input => {
+
         if (input.classList.contains('qty')) {
             input.value = 1;
         } else {
@@ -510,18 +544,23 @@ function addItem() {
     });
 
     newRow.querySelectorAll('select').forEach(select => {
+
         if (select.classList.contains('gst-mode')) {
             select.value = 'inclusive';
-        } else if (select.classList.contains('gst-rate')) {
+        }
+
+        if (select.classList.contains('gst-rate')) {
             select.value = '18';
         }
     });
 
     container.appendChild(newRow);
+
     calculateInvoice(newRow.querySelector('.qty'));
 }
 
 function removeItem(button) {
+
     const rows = document.querySelectorAll('.invoice-item-row');
 
     if (rows.length <= 1) {
@@ -530,12 +569,14 @@ function removeItem(button) {
     }
 
     button.closest('.invoice-item-row').remove();
+
     calculateGrandTotal();
 }
 
 document.querySelectorAll('.invoice-item-row').forEach(row => {
     calculateInvoice(row.querySelector('.qty'));
 });
+
 </script>
 </body>
 </html>
