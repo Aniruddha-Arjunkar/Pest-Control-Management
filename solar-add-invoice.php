@@ -220,8 +220,6 @@ include 'header.php';
         <textarea name="billing_address" rows="3"><?= e($client['billing_address'] ?? $client['cust_address'] ?? '') ?></textarea>
     </div>
 
-    
-
 </div>
 
 
@@ -539,6 +537,5 @@ document.querySelectorAll('.invoice-item-row').forEach(row => {
     calculateInvoice(row.querySelector('.qty'));
 });
 </script>
-
 </body>
 </html>

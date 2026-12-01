@@ -62,14 +62,14 @@ if (isset($_POST['save_vendor'])) {
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="reg-w3">
-    <div class="refollowup-card">
+<div class="solar-reg-w3">
+    <div class="solar-form-card">
 
-        <div class="refollowup-header">
-            <h2 class="refollowup-title">Add Solar Vendor</h2>
+        <div class="form-header">
+            <h2 class="form-card-title">Add Solar Vendor</h2>
         </div>
 
         <?php if ($message != '') { ?>
@@ -78,11 +78,11 @@ include('header.php');
             </div>
         <?php } ?>
 
-        <form method="POST" action="" class="refollowup-form">
+        <form method="POST" action="" class="actual-form">
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Vendor Name <span style="color:red;">*</span></label>
                     <input type="text"
                            name="vendor_name"
@@ -91,7 +91,7 @@ include('header.php');
                            required>
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Phone Number <span style="color:red;">*</span></label>
                     <input type="text"
                            name="phone"
@@ -102,9 +102,9 @@ include('header.php');
 
             </div>
 
-            <div class="form-row">
+            <div class="actual-form-row">
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Email Address</label>
                     <input type="email"
                            name="email"
@@ -112,7 +112,7 @@ include('header.php');
                            value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
-                <div class="form-group">
+                <div class="actual-form-group">
                     <label>Address <span style="color:red;">*</span></label>
                     <textarea name="address"
                               placeholder="Enter Address"
@@ -121,11 +121,11 @@ include('header.php');
 
             </div>
 
-            <div class="form-group">
-                <button type="submit" name="save_vendor" class="submit-btn">
+            <!-- <div class="actual-form-group"> -->
+                <button type="submit" name="save_vendor" class="from-submit-btn">
                     Submit Vendor
                 </button>
-            </div>
+            <!-- </div> -->
 
         </form>
 

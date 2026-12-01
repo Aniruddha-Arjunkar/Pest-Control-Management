@@ -333,19 +333,6 @@ include('header.php');
                                     </td>
 
                                     <td>
-
-                                        <!-- <button
-                                    class="record-action-btn"
-                                    type="button"
-                                    data-toggle="collapse"
-                                    data-target="#<?= e($collapse_id); ?>"
-                                    aria-expanded="false"
-                                    aria-controls="<?= e($collapse_id); ?>"
-                                >
-                                    <i class="bi bi-eye"></i>
-                                    View Pending Work
-                                </button> -->
-
                                         <button
                                             class="record-action-btn"
                                             type="button"
@@ -354,7 +341,6 @@ include('header.php');
                                             <i class="bi bi-eye"></i>
                                             <span>View Pending Work</span>
                                         </button>
-
                                     </td>
 
                                 </tr>
@@ -444,21 +430,13 @@ include('header.php');
                                                                 </td>
 
                                                             </tr>
-
                                                         <?php endforeach; ?>
-
                                                     </tbody>
-
                                                 </table>
-
                                             </div>
-
                                         </div>
-
                                     </td>
-
                                 </tr>
-
                             <?php endforeach; ?>
 
                         <?php else: ?>
@@ -496,50 +474,54 @@ include('header.php');
 <script src="js/jquery.scrollTo.js"></script>
 <script src="js/search.js"></script>
 <script>
-    /* ==========================================
-   TOGGLE CLIENT PENDING WORK DETAILS
-========================================== */
+document.addEventListener('click', function (e) {
+    const button = e.target.closest(
+        '.record-action-btn[data-work-target]'
+    );
 
-    document.addEventListener('click', function(e) {
+    if (!button) return;
 
-        const button = e.target.closest('.record-action-btn');
+    const targetSelector = button.getAttribute('data-work-target');
+    const workRow = document.querySelector(targetSelector);
 
-        if (!button) return;
+    if (!workRow) return;
 
-        const targetSelector = button.getAttribute('data-work-target');
+    // Remember whether the clicked record was already open.
+    const isOpen = workRow.style.display === 'table-row';
 
-        const workRow = document.querySelector(targetSelector);
+    // Close every pending-work table and reset each button.
+    document
+        .querySelectorAll('.record-action-btn[data-work-target]')
+        .forEach(function (otherButton) {
+            const otherRow = document.querySelector(
+                otherButton.getAttribute('data-work-target')
+            );
 
-        if (!workRow) return;
+            if (otherRow) {
+                otherRow.style.display = 'none';
+            }
 
-        // Check current visibility
-        const isOpen = workRow.style.display === 'table-row';
+            otherButton.setAttribute('aria-expanded', 'false');
 
-        // Toggle table row
-        workRow.style.display = isOpen ? 'none' : 'table-row';
+            const text = otherButton.querySelector('span');
+            if (text) text.textContent = 'View Pending Work';
 
-        // Update button state
-        button.setAttribute('aria-expanded', !isOpen);
+            const icon = otherButton.querySelector('i');
+            if (icon) icon.className = 'bi bi-eye';
+        });
 
-        // Update button text
-        const buttonText = button.querySelector('span');
+    // Open the clicked record unless it was already open.
+    if (!isOpen) {
+        workRow.style.display = 'table-row';
+        button.setAttribute('aria-expanded', 'true');
 
-        if (buttonText) {
-            buttonText.textContent = isOpen ?
-                'View Pending Work' :
-                'Hide Pending Work';
-        }
+        const text = button.querySelector('span');
+        if (text) text.textContent = 'Hide Pending Work';
 
-        // Update eye icon
         const icon = button.querySelector('i');
-
-        if (icon) {
-            icon.className = isOpen ?
-                'bi bi-eye' :
-                'bi bi-eye-slash';
-        }
-
-    });
+        if (icon) icon.className = 'bi bi-eye-slash';
+    }
+});
 </script>
 </body>
 

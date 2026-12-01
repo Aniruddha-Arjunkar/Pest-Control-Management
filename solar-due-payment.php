@@ -270,163 +270,159 @@ if ($query_run) {
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+    <section class="outer-wrapper">
 
-<div class="inquiry-page">
+        <div class="solar-view-table-page">
 
-    <!-- PAGE HEADER -->
+            <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+            <div class="solar-table-header">
 
-        <h1>☀️ Solar Due Payments</h1>
+                <h1>☀️ Solar Due Payments</h1>
 
-        <p>
-            View and manage all pending Solar payments
+                <p>
+                    View and manage all pending Solar payments
 
-            <span class="inquiry-count">
-                <?= $totalRecords; ?> Records
-            </span>
-        </p>
+                    <span class="record-count">
+                        <?= $totalRecords; ?> Records
+                    </span>
+                </p>
 
-    </div>
+            </div>
 
-    <!-- DUE PAYMENT CARD -->
+            <!-- DUE PAYMENT CARD -->
 
-    <div class="inquiry-card">
+            <div class="solar-table-card">
 
-        <!-- SEARCH AND DATE FILTER -->
+                <!-- SEARCH AND DATE FILTER -->
 
-        <div class="followup-top-area">
+                <div class="solar-table-top-section">
 
-            <form method="GET" class="inquiry-search-wrapper">
+                    <form method="GET" class="table-search-wrapper">
 
-                <span class="inquiry-search-icon">🔍</span>
+                        <span class="table-search-icon">🔍</span>
 
-                <input
-                    type="text"
-                    name="search"
-                    id="txt_searchall"
-                    class="inquiry-search"
-                    placeholder="Search Client Name, Phone, Email..."
-                    value="<?= e($search); ?>"
-                >
+                        <input
+                            type="text"
+                            name="search"
+                            id="txt_searchall"
+                            class="table-record-search"
+                            placeholder="Search Client Name, Phone, Email..."
+                            value="<?= e($search); ?>">
 
-                <input
-                    type="date"
-                    name="start_date"
-                    value="<?= e($start_date); ?>"
-                    class="form-control"
-                    style="max-width:170px;"
-                >
+                        <input
+                            type="date"
+                            name="start_date"
+                            id="start_date"
+                            value="<?= e($start_date); ?>"
+                            class="form-control date-filter-input">
 
-                <input
-                    type="date"
-                    name="end_date"
-                    value="<?= e($end_date); ?>"
-                    class="form-control"
-                    style="max-width:170px;"
-                >
+                        <input
+                            type="date"
+                            name="end_date"
+                            id="end_date"
+                            value="<?= e($end_date); ?>"
+                            class="form-control date-filter-input">
 
-                <button type="submit" class="action-btn">
-                    Search
-                </button>
+                        <button type="submit" class="record-action-btn">
+                            Search
+                        </button>
 
-                <a
-                    href="view-due-payments.php"
-                    class="action-btn"
-                    style="text-decoration:none;"
-                >
-                    Reset
-                </a>
+                        <button
+                            type="button"
+                            class="record-action-btn"
+                            onclick="resetDateFilters()">
+                            Reset
+                        </button>
 
-            </form>
+                    </form>
 
-        </div>
+                </div>
 
-        <!-- TABLE -->
+                <!-- TABLE -->
 
-        <div class="inquiry-table-wrapper" id="scrollable-content">
+                <div class="actual-table-wrapper" id="scrollable-content">
 
-            <table class="inquiry-table" id="payments-table">
+                    <table class="solar-actual-table" id="payments-table">
 
-                <thead>
-                    <tr>
-                        <th>Sr.No.</th>
-                        <th>Client Name</th>
-                        <th>Phone</th>
-                        <th>Total Paid</th>
-                        <th>Due Amount</th>
-                        <th>Due Date</th>
-                        <th>Payment Type</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+                        <thead>
+                            <tr>
+                                <th>Sr.No.</th>
+                                <th>Client Name</th>
+                                <th>Phone</th>
+                                <th>Total Paid</th>
+                                <th>Due Amount</th>
+                                <th>Due Date</th>
+                                <th>Payment Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-                <tbody>
+                        <tbody>
 
-                <?php
+                            <?php
 
-                $serial = 1;
+                            $serial = 1;
 
-                if (!empty($dueRows)) {
+                            if (!empty($dueRows)) {
 
-                    foreach ($dueRows as $row) {
+                                foreach ($dueRows as $row) {
 
-                        $client_id = (int)$row['client_id'];
-                        $group_id = (int)($row['group_id'] ?? 0);
+                                    $client_id = (int)$row['client_id'];
+                                    $group_id = (int)($row['group_id'] ?? 0);
 
-                ?>
+                            ?>
 
-                    <tr class="data-row">
+                                    <tr class="data-row">
 
-                        <td class="inquiry-sr">
-                            <?= $serial++; ?>
-                        </td>
+                                        <td class="inquiry-sr">
+                                            <?= $serial++; ?>
+                                        </td>
 
-                        <td class="inquiry-name">
+                                        <td class="inquiry-name">
 
-                            <?php if (!empty($row['vendor_name'])) { ?>
+                                            <?php if (!empty($row['vendor_name'])) { ?>
 
-                                <span class="badge bg-warning text-dark">
-                                    <?= e($row['vendor_name']); ?>
-                                </span>
+                                                <span class="badge bg-warning text-dark">
+                                                    <?= e($row['vendor_name']); ?>
+                                                </span>
 
-                            <?php } ?>
+                                            <?php } ?>
 
-                            <a href="solar-view-client-detail.php?client_id=<?= $client_id; ?>">
-                                <?= e($row['cust_name']); ?>
-                            </a>
+                                            <a href="solar-view-client-detail.php?client_id=<?= $client_id; ?>">
+                                                <?= e($row['cust_name']); ?>
+                                            </a>
 
-                        </td>
+                                        </td>
 
-                        <td class="inquiry-phone">
-                            <?= e($row['cust_phone']); ?>
-                        </td>
+                                        <td class="inquiry-phone">
+                                            <?= e($row['cust_phone']); ?>
+                                        </td>
 
-                        <td>
-                            ₹ <?= number_format((float)$row['total_paid'], 2); ?>
-                        </td>
+                                        <td>
+                                            ₹ <?= number_format((float)$row['total_paid'], 2); ?>
+                                        </td>
 
-                        <td>
-                            <strong>
-                                ₹ <?= number_format((float)$row['due_amount'], 2); ?>
-                            </strong>
-                        </td>
+                                        <td>
+                                            <strong>
+                                                ₹ <?= number_format((float)$row['due_amount'], 2); ?>
+                                            </strong>
+                                        </td>
 
-                        <td>
-                            <?= e($row['due_date']); ?>
-                        </td>
+                                        <td>
+                                            <?= e($row['due_date']); ?>
+                                        </td>
 
-                        <td>
-                            <?= $row['payment_type'] === 'trader' ? 'Trader' : 'Normal'; ?>
-                        </td>
+                                        <td>
+                                            <?= $row['payment_type'] === 'trader' ? 'Trader' : 'Normal'; ?>
+                                        </td>
 
-                        <!-- ACTION -->
+                                        <!-- ACTION -->
 
-                        <td class="inquiry-action-cell">
+                                        <td class="table-action-cell">
 
-                            <button
+                                            <!-- <button
                                 type="button"
                                 class="action-btn"
                                 onclick="toggleActions(this)"
@@ -435,168 +431,168 @@ include('header.php');
                             </button>
 
                             <div
-                                class="action-buttons"
+                                class="record-action-btn"
                                 style="display:none;"
-                            >
+                            > -->
 
-                                <?php if ($row['payment_type'] === 'trader') { ?>
+                                            <?php if ($row['payment_type'] === 'trader') { ?>
 
-                                    <button
-                                        type="button"
-                                        class="primary1"
-                                        onclick="window.location.href='update-payment.php?id=<?= $client_id; ?>&group_id=<?= $group_id; ?>'"
-                                    >
-                                        Update Payment
-                                    </button>
+                                                <button
+                                                    type="button"
+                                                    class=" record-action-btn primary1"
+                                                    onclick="window.location.href='update-payment.php?id=<?= $client_id; ?>&group_id=<?= $group_id; ?>'">
+                                                    Update Payment
+                                                </button>
 
-                                <?php } else { ?>
+                                            <?php } else { ?>
 
-                                    <button
-                                        type="button"
-                                        class="primary1"
-                                        onclick="window.location.href='solar-update-payment.php?id=<?= $client_id; ?>'"
-                                    >
-                                        Update Payment
-                                    </button>
+                                                <button
+                                                    type="button"
+                                                    class="record-action-btn primary1"
+                                                    onclick="window.location.href='solar-update-payment.php?id=<?= $client_id; ?>'">
+                                                    Update Payment
+                                                </button>
 
-                                <?php } ?>
+                                            <?php } ?>
+                                            <!-- 
+                            </div> -->
 
-                            </div>
+                                        </td>
 
-                        </td>
+                                    </tr>
 
-                    </tr>
+                            <?php
 
-                <?php
+                                }
+                            } else {
 
-                    }
-
-                } else {
-
-                    echo '<tr>
+                                echo '<tr>
                         <td colspan="8" style="text-align:center;">
                             No Due Payments Found
                         </td>
                     </tr>';
+                            }
 
-                }
+                            ?>
 
-                ?>
+                        </tbody>
 
-                </tbody>
+                    </table>
+
+
+
+                </div>
 
                 <!-- TOTAL DUE -->
 
-                <tfoot>
+                <div class="view-total-footer">
+                    <p class="total-label">
+                        Total Due Amount
+                    </p>
 
-                    <tr>
+                    <span class="total-amount">
+                        ₹ <?= number_format($total_due_amount, 2); ?>
+                    </span>
+                </div>
 
-                        <th colspan="4" style="text-align:right;">
-                            Total Due Amount
-                        </th>
-
-                        <th>
-                            ₹ <?= number_format($total_due_amount, 2); ?>
-                        </th>
-
-                        <th colspan="3"></th>
-
-                    </tr>
-
-                </tfoot>
-
-            </table>
+            </div>
 
         </div>
 
-    </div>
-
-</div>
-
-</section>
+    </section>
 </section>
 
 <!-- ACTION MENU SCRIPT -->
 
 <script>
+    function toggleActions(button) {
 
-function toggleActions(button) {
+        const currentCell = button.closest('.inquiry-action-cell');
+        const currentMenu = currentCell.querySelector('.action-buttons');
 
-    const currentCell = button.closest('.inquiry-action-cell');
-    const currentMenu = currentCell.querySelector('.action-buttons');
+        document.querySelectorAll('.action-buttons').forEach(function(menu) {
 
-    document.querySelectorAll('.action-buttons').forEach(function(menu) {
+            if (menu !== currentMenu) {
 
-        if (menu !== currentMenu) {
+                menu.style.display = 'none';
 
-            menu.style.display = 'none';
+                const otherButton = menu.parentElement.querySelector('.action-btn');
 
-            const otherButton = menu.parentElement.querySelector('.action-btn');
-
-            if (otherButton) {
-                otherButton.innerText = 'Action';
+                if (otherButton) {
+                    otherButton.innerText = 'Action';
+                }
             }
+
+        });
+
+        if (currentMenu.style.display === 'flex') {
+
+            currentMenu.style.display = 'none';
+            button.innerText = 'Action';
+
+        } else {
+
+            currentMenu.style.display = 'flex';
+            button.innerText = 'Actions';
+
+        }
+    }
+
+    /* CLOSE MENU ON OUTSIDE CLICK */
+
+    document.addEventListener('click', function(event) {
+
+        if (!event.target.closest('.inquiry-action-cell')) {
+
+            document.querySelectorAll('.action-buttons').forEach(function(menu) {
+
+                menu.style.display = 'none';
+
+                const button = menu.parentElement.querySelector('.action-btn');
+
+                if (button) {
+                    button.innerText = 'Action';
+                }
+
+            });
+
         }
 
     });
 
-    if (currentMenu.style.display === 'flex') {
+    /* CLOSE MENU ON ESCAPE */
 
-        currentMenu.style.display = 'none';
-        button.innerText = 'Action';
+    document.addEventListener('keydown', function(event) {
 
-    } else {
+        if (event.key === 'Escape') {
 
-        currentMenu.style.display = 'flex';
-        button.innerText = 'Actions';
+            document.querySelectorAll('.action-buttons').forEach(function(menu) {
 
-    }
-}
+                menu.style.display = 'none';
 
-/* CLOSE MENU ON OUTSIDE CLICK */
+                const button = menu.parentElement.querySelector('.action-btn');
 
-document.addEventListener('click', function(event) {
+                if (button) {
+                    button.innerText = 'Action';
+                }
 
-    if (!event.target.closest('.inquiry-action-cell')) {
+            });
 
-        document.querySelectorAll('.action-buttons').forEach(function(menu) {
+        }
 
-            menu.style.display = 'none';
+    });
 
-            const button = menu.parentElement.querySelector('.action-btn');
+    // Reset date filters
 
-            if (button) {
-                button.innerText = 'Action';
-            }
+    function resetDateFilters() {
 
-        });
+        document.getElementById('start_date').value = '';
+        document.getElementById('end_date').value = '';
 
-    }
-
-});
-
-/* CLOSE MENU ON ESCAPE */
-
-document.addEventListener('keydown', function(event) {
-
-    if (event.key === 'Escape') {
-
-        document.querySelectorAll('.action-buttons').forEach(function(menu) {
-
-            menu.style.display = 'none';
-
-            const button = menu.parentElement.querySelector('.action-btn');
-
-            if (button) {
-                button.innerText = 'Action';
-            }
-
-        });
+        // Submit the form with cleared date filters
+        document.querySelector('.table-search-wrapper').requestSubmit();
 
     }
-
-});
-
 </script>
 
 <!-- PAGE SCRIPTS -->
@@ -610,6 +606,7 @@ document.addEventListener('keydown', function(event) {
 <script src="js/search.js"></script>
 
 </body>
+
 </html>
 
 <?php

@@ -90,355 +90,448 @@ $totalRecords = mysqli_num_rows($query_run);
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+    <section class="outer-wrapper">
 
-<div class="inquiry-page">
+        <div class="solar-view-table-page">
 
-    <!-- PAGE HEADER -->
+            <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+            <div class="solar-table-header">
 
-        <h1>☀️ Solar Vendors</h1>
+                <h1>☀️ Solar Vendors</h1>
 
-        <p>
-            View and manage all Solar Vendors
+                <p>
+                    View and manage all Solar Vendors
 
-            <span class="inquiry-count">
-                <?= $totalRecords; ?> Records
-            </span>
-        </p>
+                    <span class="record-count">
+                        <?= $totalRecords; ?> Records
+                    </span>
+                </p>
 
-    </div>
+            </div>
 
-    <!-- VENDOR CARD -->
+            <!-- VENDOR CARD -->
 
-    <div class="inquiry-card">
+            <div class="solar-table-card">
 
-        <!-- SEARCH -->
+                <!-- SEARCH -->
 
-        <div class="followup-top-area">
+                <div class="solar-table-top-section">
 
-            <form method="GET" class="inquiry-search-wrapper">
+                    <form method="GET" class="table-search-wrapper">
 
-                <span class="inquiry-search-icon">🔍</span>
+                        <span class="table-search-icon">🔍</span>
 
-                <input
-                    type="text"
-                    name="search"
-                    id="txt_searchall"
-                    class="inquiry-search"
-                    placeholder="Search Solar Vendor..."
-                    value="<?= e($search); ?>"
-                >
+                        <input
+                            type="text"
+                            name="search"
+                            id="txt_searchall"
+                            class="table-record-search"
+                            placeholder="Search Solar Vendor..."
+                            value="<?= e($search); ?>">
 
-            </form>
+                    </form>
 
-        </div>
+                </div>
 
-        <!-- TABLE -->
+                <!-- TABLE -->
 
-        <div class="inquiry-table-wrapper" id="scrollable-content">
+                <div class="actual-table-wrapper" id="scrollable-content">
 
-            <table class="inquiry-table" id="vendorTable">
+                    <table class="solar-actual-table" id="vendorTable">
 
-                <thead>
-                    <tr>
-                        <th>Sr.No.</th>
-                        <th>Vendor Name</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Address</th>
-                        <th>Balance</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+                        <thead>
+                            <tr>
+                                <th>Sr.No.</th>
+                                <th>Vendor Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Balance</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-                <tbody>
+                        <tbody>
 
-                <?php
+                            <?php
 
-                $serial_no = 1;
-                $total_balance = 0;
+                            $serial_no = 1;
+                            $total_balance = 0;
 
-                if ($query_run && mysqli_num_rows($query_run) > 0) {
+                            if ($query_run && mysqli_num_rows($query_run) > 0) {
 
-                    while ($row = mysqli_fetch_assoc($query_run)) {
+                                while ($row = mysqli_fetch_assoc($query_run)) {
 
-                        $vendor_id = (int)$row['id'];
-                        $vendor_balance = 0;
+                                    $vendor_id = (int)$row['id'];
+                                    $vendor_balance = 0;
 
-                        /* =====================================
+                                    /* =====================================
                            FETCH VENDOR CLIENTS
                         ===================================== */
 
-                        $clientStmt = mysqli_prepare($conn, "
+                                    $clientStmt = mysqli_prepare($conn, "
                             SELECT *
                             FROM tbl_solar_client
                             WHERE vendor_id = ?
                             AND added_by = 'vendor'
                         ");
 
-                        mysqli_stmt_bind_param(
-                            $clientStmt,
-                            "i",
-                            $vendor_id
-                        );
+                                    mysqli_stmt_bind_param(
+                                        $clientStmt,
+                                        "i",
+                                        $vendor_id
+                                    );
 
-                        mysqli_stmt_execute($clientStmt);
+                                    mysqli_stmt_execute($clientStmt);
 
-                        $client_query = mysqli_stmt_get_result($clientStmt);
+                                    $client_query = mysqli_stmt_get_result($clientStmt);
 
-                        while ($client = mysqli_fetch_assoc($client_query)) {
+                                    while ($client = mysqli_fetch_assoc($client_query)) {
 
-                            $amount = (float)($client['total_amount'] ?? 0);
-                            $gst_amount = (float)($client['gst_amount'] ?? 0);
+                                        $amount = (float)($client['total_amount'] ?? 0);
+                                        $gst_amount = (float)($client['gst_amount'] ?? 0);
 
-                            /* =================================
+                                        /* =================================
                                GST CALCULATION
                             ================================= */
 
-                            if ((int)$client['apply_gst'] === 1) {
+                                        if ((int)$client['apply_gst'] === 1) {
 
-                                if ($client['gst_type'] === 'inclusive') {
-                                    $grand_total = $amount;
-                                } else {
-                                    $grand_total = $amount + $gst_amount;
-                                }
+                                            if ($client['gst_type'] === 'inclusive') {
+                                                $grand_total = $amount;
+                                            } else {
+                                                $grand_total = $amount + $gst_amount;
+                                            }
+                                        } else {
 
-                            } else {
+                                            $grand_total = $amount;
+                                        }
 
-                                $grand_total = $amount;
-                            }
-
-                            /* =================================
+                                        /* =================================
                                FETCH PAID AMOUNT
                             ================================= */
 
-                            $paymentStmt = mysqli_prepare($conn, "
+                                        $paymentStmt = mysqli_prepare($conn, "
                                 SELECT IFNULL(SUM(paid_amount), 0) AS paid
                                 FROM tbl_solar_payment
                                 WHERE client_id = ?
                             ");
 
-                            mysqli_stmt_bind_param(
-                                $paymentStmt,
-                                "i",
-                                $client['id']
-                            );
+                                        mysqli_stmt_bind_param(
+                                            $paymentStmt,
+                                            "i",
+                                            $client['id']
+                                        );
 
-                            mysqli_stmt_execute($paymentStmt);
+                                        mysqli_stmt_execute($paymentStmt);
 
-                            $paymentResult = mysqli_stmt_get_result($paymentStmt);
-                            $payment = mysqli_fetch_assoc($paymentResult);
+                                        $paymentResult = mysqli_stmt_get_result($paymentStmt);
+                                        $payment = mysqli_fetch_assoc($paymentResult);
 
-                            $paid = (float)($payment['paid'] ?? 0);
+                                        $paid = (float)($payment['paid'] ?? 0);
 
-                            mysqli_stmt_close($paymentStmt);
+                                        mysqli_stmt_close($paymentStmt);
 
-                            /* =================================
+                                        /* =================================
                                VENDOR BALANCE
                             ================================= */
 
-                            $vendor_balance += ($grand_total - $paid);
-                        }
+                                        $vendor_balance += ($grand_total - $paid);
+                                    }
 
-                        mysqli_stmt_close($clientStmt);
+                                    mysqli_stmt_close($clientStmt);
 
-                        $total_balance += $vendor_balance;
+                                    $total_balance += $vendor_balance;
 
-                ?>
+                            ?>
 
-                    <tr class="data-row">
+                                    <tr class="data-row">
 
-                        <td class="inquiry-sr">
-                            <?= $serial_no++; ?>
-                        </td>
+                                        <td class="inquiry-sr">
+                                            <?= $serial_no++; ?>
+                                        </td>
 
-                        <td class="inquiry-name">
-                            <?= e($row['vendor_name']); ?>
-                        </td>
+                                        <td class="table-name-column">
+                                            <?= e($row['vendor_name']); ?>
+                                        </td>
 
-                        <td class="inquiry-phone">
-                            <?= e($row['phone']); ?>
-                        </td>
+                                        <td class="inquiry-phone">
+                                            <?= e($row['phone']); ?>
+                                        </td>
 
-                        <td>
-                            <?= e($row['email']); ?>
-                        </td>
+                                        <td>
+                                            <?= e($row['email']); ?>
+                                        </td>
 
-                        <td>
-                            <?= e($row['address']); ?>
-                        </td>
+                                        <td>
+                                            <?= e($row['address']); ?>
+                                        </td>
 
-                        <td>
-                            ₹ <?= number_format($vendor_balance, 2); ?>
-                        </td>
+                                        <td>
+                                            ₹ <?= number_format($vendor_balance, 2); ?>
+                                        </td>
 
-                        <!-- ACTION -->
+                                        <!-- ACTION -->
 
-                        <td class="inquiry-action-cell">
+                                        <td class="table-action-cell">
 
-                            <button
-                                type="button"
-                                class="action-btn"
-                                onclick="toggleActions(this)"
-                            >
-                                Action
-                            </button>
+                                            <button
+                                                type="button"
+                                                class="record-action-btn"
+                                                onclick="toggleActions(this)">
+                                                Action
+                                            </button>
 
-                            <div
-                                class="action-buttons"
-                                style="display:none;"
-                            >
+                                            <div
+                                                class="action-sub-buttons"
+                                                style="display:none;">
 
-                                <button
-                                    type="button"
-                                    class="primary1"
-                                    onclick="window.location.href='solar-add-vendor-client.php?vendor_id=<?= $vendor_id; ?>'"
-                                >
-                                    Add Client
-                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="action-item primary1"
+                                                    onclick="window.location.href='solar-add-vendor-client.php?vendor_id=<?= $vendor_id; ?>'">
+                                                    Add Client
+                                                </button>
 
-                                <button
-    type="button"
-    class="primary2"
-    onclick="window.location.href='solar-view-vendor-client.php?id=<?= (int)$vendor_id; ?>'"
->
-    <i class="fa fa-eye"></i> View Details
-</button>
+                                                <button
+                                                    type="button"
+                                                    class="action-item primary2"
+                                                    onclick="window.location.href='solar-view-vendor-client.php?id=<?= (int)$vendor_id; ?>'">
+                                                    <i class="fa fa-eye"></i> View Details
+                                                </button>
 
-                            </div>
+                                            </div>
 
-                        </td>
+                                        </td>
 
-                    </tr>
+                                    </tr>
 
-                <?php
+                            <?php
 
-                    }
+                                }
+                            } else {
 
-                } else {
-
-                    echo '<tr>
+                                echo '<tr>
                         <td colspan="7" style="text-align:center;">
                             No Solar Vendors Found
                         </td>
                     </tr>';
+                            }
 
-                }
+                            ?>
 
-                ?>
+                        </tbody>
 
-                </tbody>
+                    </table>
 
-                <!-- TOTAL BALANCE -->
+                    
 
-                <tfoot>
-                    <tr>
-                        <th colspan="5" style="text-align:right;">
-                            Total Balance
-                        </th>
+                </div>
+<!-- TOTAL BALANCE -->
 
-                        <th>
-                            ₹ <?= number_format($total_balance, 2); ?>
-                        </th>
+                        <tfoot>
+                            <tr>
+                                <th colspan="5" style="text-align:right;">
+                                    Total Balance
+                                </th>
 
-                        <th></th>
-                    </tr>
-                </tfoot>
+                                <th>
+                                    ₹ <?= number_format($total_balance, 2); ?>
+                                </th>
 
-            </table>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+            </div>
 
         </div>
 
-    </div>
-
-</div>
-
-</section>
+    </section>
 </section>
 
 <!-- ACTION MENU SCRIPT -->
 
 <script>
+   let activeActionMenu = null;
 
-function toggleActions(button) {
 
-    const currentCell = button.closest('.inquiry-action-cell');
-    const currentMenu = currentCell.querySelector('.action-buttons');
+    function toggleActions(button) {
 
-    document.querySelectorAll('.action-buttons').forEach(function(menu) {
+        const menu = button.parentElement.querySelector(
+            '.action-sub-buttons'
+        );
 
-        if (menu !== currentMenu) {
-            menu.style.display = 'none';
+        // Close previously opened dropdown
+        if (activeActionMenu) {
 
-            const otherButton = menu.parentElement.querySelector('.action-btn');
+            closeActionMenu();
 
-            if (otherButton) {
-                otherButton.innerText = 'Action';
+            // Clicking the same button again closes it
+            if (activeActionMenu === menu) {
+                return;
             }
+        }
+
+        // Remember the original parent
+        menu._originalParent = menu.parentElement;
+
+        // Move dropdown outside the table
+        document.body.appendChild(menu);
+
+        menu.style.display = 'flex';
+        menu.style.visibility = 'hidden';
+
+        activeActionMenu = menu;
+
+        // Get button position
+        const rect = button.getBoundingClientRect();
+
+        // Calculate dropdown dimensions
+        const menuWidth = menu.offsetWidth;
+        const menuHeight = menu.offsetHeight;
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Horizontal positioning
+        let left = rect.right - menuWidth;
+
+        if (left < 10) {
+            left = 10;
+        }
+
+        if (left + menuWidth > viewportWidth - 10) {
+            left = viewportWidth - menuWidth - 10;
+        }
+
+        // Vertical positioning - ALWAYS BELOW BUTTON
+
+        const availableHeight = viewportHeight - rect.bottom - 17;
+
+        // Set maximum dropdown height dynamically
+        menu.style.maxHeight = Math.max(100, availableHeight) + 'px';
+
+        // Always position below the button
+        let top = rect.bottom + 7;
+
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
+
+        // Apply position
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+
+        menu.style.visibility = 'visible';
+    }
+
+    /* CLOSE MENU ON OUTSIDE CLICK */
+
+    document.addEventListener('click', function(event) {
+
+        if (!event.target.closest('.inquiry-action-cell')) {
+
+            document.querySelectorAll('.action-buttons').forEach(function(menu) {
+
+                menu.style.display = 'none';
+
+                const button = menu.parentElement.querySelector('.action-btn');
+
+                if (button) {
+                    button.innerText = 'Action';
+                }
+
+            });
+
         }
 
     });
 
-    if (currentMenu.style.display === 'flex') {
+    /* CLOSE MENU ON ESCAPE */
 
-        currentMenu.style.display = 'none';
-        button.innerText = 'Action';
+    document.addEventListener('keydown', function(event) {
 
-    } else {
+        if (event.key === 'Escape') {
 
-        currentMenu.style.display = 'flex';
-        button.innerText = 'Actions';
+            document.querySelectorAll('.action-buttons').forEach(function(menu) {
 
-    }
-}
+                menu.style.display = 'none';
 
-/* CLOSE MENU ON OUTSIDE CLICK */
+                const button = menu.parentElement.querySelector('.action-btn');
 
-document.addEventListener('click', function(event) {
+                if (button) {
+                    button.innerText = 'Action';
+                }
+            });
+        }
+    });
 
-    if (!event.target.closest('.inquiry-action-cell')) {
 
-        document.querySelectorAll('.action-buttons').forEach(function(menu) {
+    // =========================================
+    // CLOSE DROPDOWN  (Implemented Later)
+    // =========================================
 
-            menu.style.display = 'none';
+    function closeActionMenu() {
 
-            const button = menu.parentElement.querySelector('.action-btn');
+        if (!activeActionMenu) return;
 
-            if (button) {
-                button.innerText = 'Action';
-            }
+        const menu = activeActionMenu;
 
-        });
+        // Restore dropdown to original table cell
+        menu._originalParent.appendChild(menu);
 
-    }
+        menu.style.display = 'none';
+        menu.style.visibility = '';
 
-});
+        menu.style.left = '';
+        menu.style.top = '';
 
-/* CLOSE MENU ON ESCAPE */
-
-document.addEventListener('keydown', function(event) {
-
-    if (event.key === 'Escape') {
-
-        document.querySelectorAll('.action-buttons').forEach(function(menu) {
-
-            menu.style.display = 'none';
-
-            const button = menu.parentElement.querySelector('.action-btn');
-
-            if (button) {
-                button.innerText = 'Action';
-            }
-
-        });
-
+        activeActionMenu = null;
     }
 
-});
 
+    // =========================================
+    // CLOSE ON OUTSIDE CLICK
+    // =========================================
+
+    document.addEventListener('click', function(event) {
+
+        if (!activeActionMenu) return;
+
+        if (
+            !activeActionMenu.contains(event.target) &&
+            !event.target.closest('.record-action-btn')
+        ) {
+            closeActionMenu();
+        }
+
+    });
+
+    // =========================================
+    // CLOSE DROPDOWN WHEN PAGE/TABLE SCROLLS
+    // BUT ALLOW INTERNAL DROPDOWN SCROLLING
+    // =========================================
+
+    window.addEventListener('scroll', function(event) {
+
+        if (!activeActionMenu) return;
+
+        // Don't close when scrolling inside dropdown
+        if (activeActionMenu.contains(event.target)) {
+            return;
+        }
+
+        // Close when scrolling the page or table
+        closeActionMenu();
+
+    }, true);
+
+    window.addEventListener('resize', closeActionMenu);
 </script>
 
 <!-- PAGE SCRIPTS -->
@@ -452,6 +545,7 @@ document.addEventListener('keydown', function(event) {
 <script src="js/search.js"></script>
 
 </body>
+
 </html>
 
 <?php
