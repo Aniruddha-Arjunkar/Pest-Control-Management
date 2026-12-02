@@ -418,8 +418,8 @@ include('header.php');
 /* Let address fields use the full row */
 .solar-view-table-page .client-info-body > p:last-of-type,
 .solar-view-table-page .gst-info-body > p:nth-last-of-type(-n + 2),
-.solar-view-table-page .service-info-body > p:nth-of-type(4),
-.solar-view-table-page .service-info-body > p:nth-of-type(5) {
+.solar-view-table-page .service-info-body > p:nth-of-type(5),
+.solar-view-table-page .service-info-body > p:nth-of-type(6) {
     width: calc(100% - 8px);
 }
 
@@ -470,8 +470,8 @@ include('header.php');
 
     .solar-view-table-page .client-info-body > p:last-of-type,
     .solar-view-table-page .gst-info-body > p:nth-last-of-type(-n + 2),
-    .solar-view-table-page .service-info-body > p:nth-of-type(4),
-    .solar-view-table-page .service-info-body > p:nth-of-type(5) {
+    .solar-view-table-page .service-info-body > p:nth-of-type(5),
+    .solar-view-table-page .service-info-body > p:nth-of-type(6) {
         width: 100%;
     }
 
@@ -625,10 +625,8 @@ include('header.php');
                         type="button"
                         class="record-action-btn primary2"
                         onclick="openUploadPopup()">
-
                         <i class="fa-solid fa-file-upload"></i>
                         Upload Docs
-
                     </button>
 
                     <button
@@ -797,6 +795,11 @@ include('header.php');
                         </p>
 
                         <p>
+                            <strong>Technician Name:</strong>
+                            <?= e($client['technical_name'] ?? ''); ?>
+                        </p>
+
+                        <p>
                             <strong>Service Covered:</strong><br>
                             <?= nl2br(e($client['service_covered'] ?? '')); ?>
                         </p>
@@ -816,10 +819,7 @@ include('header.php');
                             <?= e($client['subdivision'] ?? ''); ?>
                         </p>
 
-                        <p>
-                            <strong>Technician Name:</strong>
-                            <?= e($client['technical_name'] ?? ''); ?>
-                        </p>
+                        
 
                     <?php } ?>
 

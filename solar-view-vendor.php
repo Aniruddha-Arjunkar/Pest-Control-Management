@@ -333,7 +333,7 @@ include('header.php');
 
                         <tfoot>
                             <tr>
-                                <th colspan="5" style="text-align:right;">
+                                <th colspan="5"class="total-balance-label">
                                     Total Balance
                                 </th>
 

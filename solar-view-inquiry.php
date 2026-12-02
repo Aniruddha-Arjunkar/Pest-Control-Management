@@ -637,8 +637,8 @@ function e($value)
 ===================================================== -->
 
 <script>
-    /* =========================================================
-   ACTION MENU (Updated to open drop menu to above the table layout)
+/* =========================================================
+ ACTION MENU (Updated to open drop menu to above the table layout)
 ========================================================= */
 
     let activeActionMenu = null;

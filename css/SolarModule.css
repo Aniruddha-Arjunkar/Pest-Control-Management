@@ -625,7 +625,7 @@
 
 
 .date-filter-input{
-    width: 170px;
+    width: 160px;
     height: 40px;
     border: 1px solid #dfefe2;
     border-radius: 9px;
@@ -1043,6 +1043,725 @@
 
 .details-card-body{
  margin-bottom: 20px;
+}
+
+
+/* ========================== SOLAR TRADING FORM ========================== */
+
+.solar-trading-form-page {
+    min-height: calc(100vh - 62px);
+    padding: 30px clamp(14px, 3vw, 38px) 52px;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(187, 247, 208, 0.35), transparent 28%),
+        #f3faf5;
+}
+
+.solar-trading-form-card {
+    width: 80%;
+    max-width: 1180px;
+    overflow: hidden;
+    border: 1px solid #dceee1;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(20, 83, 45, 0.10);
+}
+
+.solar-trading-form-card .trading-form-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: auto;
+    min-height: 112px;
+    padding: 20px clamp(20px, 3vw, 34px);
+    background:
+        radial-gradient(circle at 88% 0%, rgba(134, 239, 172, 0.3), transparent 30%),
+        linear-gradient(115deg, #14532d, #15803d 58%, #22a34a);
+    text-align: left;
+}
+
+.solar-trading-form-card .trading-form-header .form-card-title {
+    justify-content:center;
+    color: #fff;
+    font-size: clamp(22px, 2.8vw, 29px);
+    line-height: 1.2;
+    text-align: left;
+}
+
+.solar-trading-form-card .trading-form-header p {
+    margin: 0;
+    color: rgba(240, 253, 244, 0.88);
+    font-size: 13px;
+}
+
+.solar-trading-form-card .trading-form-body {
+    padding: clamp(18px, 3vw, 34px);
+    background: #fff;
+}
+
+.solar-trading-form-card .trading-meta-grid,
+.solar-trading-form-card .trading-date-row {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.solar-trading-form-card .trading-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.solar-trading-form-card .trading-date-row {
+    grid-template-columns: minmax(0, 360px);
+}
+
+.solar-trading-form-card .actual-form-group {
+    min-width: 0;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid #e3eee6;
+    border-radius: 12px;
+    background: #f8fcf9;
+}
+
+.solar-trading-form-card .actual-form-group label {
+    margin-bottom: 7px;
+    color: #3f5f48;
+    font-size: 11px;
+    letter-spacing: 0.045em;
+}
+
+.solar-trading-form-card .actual-form-group .form-control {
+    height: 42px;
+    border-color: #d6e5da;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.solar-trading-form-card .actual-form-group textarea.form-control {
+    height: auto;
+    min-height: 82px;
+    padding: 10px 12px;
+    line-height: 1.45;
+}
+
+.solar-trading-form-card .actual-form-group .form-control:focus {
+    border-color: #22a34a;
+    box-shadow: 0 0 0 3px rgba(34, 163, 74, 0.12);
+}
+
+.solar-trading-form-card .trading-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 28px 0 14px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    color: #14532d;
+    text-align: left;
+}
+
+.solar-trading-form-card .trading-section-heading h3 {
+    margin: 0;
+    color: #14532d;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.solar-trading-form-card .trading-section-heading p {
+    margin: 0;
+    color: #718279;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.solar-trading-form-card .trading-item-card {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 16px;
+    padding: 22px;
+    border: 1px solid #dcebe0;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fbfefb, #fff 65%);
+    box-shadow: 0 7px 20px rgba(20, 83, 45, 0.055);
+}
+
+.solar-trading-form-card .trading-row-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px 14px;
+}
+
+.solar-trading-form-card .trading-item-name {
+    grid-column: span 2;
+}
+
+.solar-trading-form-card .trading-description {
+    grid-column: 1 / -1;
+}
+
+.solar-trading-form-card .trading-item-totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.solar-trading-form-card .trading-item-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e1eee4;
+    border-radius: 11px;
+    background: #f7fcf8;
+}
+
+.solar-trading-form-card .trading-item-total > span {
+    color: #647568;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.solar-trading-form-card .trading-item-total strong {
+    color: #244f31;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.solar-trading-form-card .trading-item-grand-total {
+    border-color: #c5e8ce;
+    background: #effaf1;
+}
+
+.solar-trading-form-card .trading-item-grand-total strong {
+    color: #15803d;
+}
+
+.solar-trading-form-card .trading-item-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.solar-trading-form-card .trading-item-footer .fabrication-quotaion-remove-row-btn {
+    padding: 9px 13px !important;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fff5f5;
+    color: #b42323;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.solar-trading-form-card .trading-item-footer .fabrication-quotaion-remove-row-btn:hover {
+    background: #fee2e2 !important;
+}
+
+.solar-trading-form-card .add-iten-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    height: 42px !important;
+    margin: 2px 0 8px !important;
+    padding: 0 17px !important;
+    border: 1px solid #bbebc6 !important;
+    border-radius: 10px !important;
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+    box-shadow: none;
+}
+
+.solar-trading-form-card .add-iten-button:hover {
+    background: #dcfce7 !important;
+    transform: translateY(-1px);
+}
+
+.solar-trading-form-card .trading-summary-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid #dcebe0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(20, 83, 45, 0.06);
+}
+
+.solar-trading-form-card .trading-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.solar-trading-form-card .trading-summary-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 104px;
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid #e0eee4;
+    border-left: 4px solid #86c99a;
+    border-radius: 13px;
+    background: #f7fcf8;
+}
+
+.solar-trading-form-card .trading-summary-tile label {
+    margin: 0 0 10px;
+    color: #647568;
+    font-size: 11px;
+}
+
+.solar-trading-form-card .trading-summary-tile h4 {
+    margin: 0;
+    color: #244f31;
+    font-size: clamp(20px, 2.3vw, 25px);
+    font-weight: 800;
+}
+
+.solar-trading-form-card .trading-summary-grand-total {
+    border-color: #15803d;
+    background: linear-gradient(125deg, #14532d, #15803d 60%, #22a34a);
+}
+
+.solar-trading-form-card .trading-summary-grand-total label,
+.solar-trading-form-card .trading-summary-grand-total h4 {
+    color: #fff;
+}
+
+.solar-trading-form-card .trading-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px 0 0 !important;
+}
+
+/* .solar-trading-form-card .trading-form-actions .from-submit-btn,
+.solar-trading-form-card .trading-form-actions .form-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    min-width: 170px;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 18px !important;
+    border-radius: 10px !important;
+    text-decoration: none;
+} */
+
+
+.total-summary-values{
+    font-size: 20px;
+    font-weight: 700;
+}
+@media (max-width: 900px) {
+    .solar-trading-form-card .trading-row-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .solar-trading-form-card .trading-description {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 620px) {
+    .solar-trading-form-page {
+        min-height: auto;
+        padding: 16px 10px 32px;
+    }
+
+    .solar-trading-form-card {
+        border-radius: 16px;
+    }
+
+    .solar-trading-form-card .trading-form-header {
+        min-height: 96px;
+        padding: 20px 17px;
+    }
+
+    .solar-trading-form-card .trading-form-body {
+        padding: 16px 13px 20px;
+    }
+
+    .solar-trading-form-card .trading-meta-grid,
+    .solar-trading-form-card .trading-date-row,
+    .solar-trading-form-card .trading-row-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .solar-trading-form-card .trading-item-name,
+    .solar-trading-form-card .trading-description {
+        grid-column: 1 / -1;
+    }
+
+    .solar-trading-form-card .trading-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 23px;
+    }
+
+    .solar-trading-form-card .trading-item-card {
+        padding: 14px 12px;
+    }
+
+    .solar-trading-form-card .trading-item-totals {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .solar-trading-form-card .trading-summary-card {
+        padding: 12px;
+    }
+
+    .solar-trading-form-card .trading-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .solar-trading-form-card .trading-summary-tile {
+        min-height: 82px;
+        padding: 13px 15px;
+    }
+
+    .solar-trading-form-card .trading-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .solar-trading-form-card .trading-form-actions .from-submit-btn,
+    .solar-trading-form-card .trading-form-actions .form-cancel-btn {
+        width: 100% !important;
+    }
+}
+
+
+/* ========================= SOLAR VENDOR CLIENT DETAILS ========================= */
+
+.solar-vendor-detail-page {
+    width: min(100% - 28px, 1320px);
+    margin: 18px auto;
+    padding: clamp(16px, 2.4vw, 30px);
+    border: 1px solid #e1efe5;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #e5f2e7, #dff0e3 52%, #e7f4eb);
+}
+
+.solar-vendor-detail-page .solar-detail-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.solar-vendor-detail-page .solar-detail-page-head .solar-table-header {
+    margin: 0;
+}
+
+.solar-vendor-detail-page .solar-detail-page-head .solar-table-header h1 {
+    color: #162d4f;
+    font-size: clamp(23px, 2.5vw, 29px);
+    font-weight: 800;
+}
+
+.solar-vendor-detail-page .solar-detail-page-head .solar-table-header p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+.solar-vendor-detail-page .solar-detail-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background: #fff;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(22, 101, 52, 0.08);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.solar-vendor-detail-page .solar-detail-back:hover {
+    transform: translateY(-1px);
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+.solar-vendor-detail-page .solar-detail-back:focus-visible {
+    outline: 3px solid rgba(22, 163, 74, 0.35);
+    outline-offset: 2px;
+}
+
+.solar-vendor-detail-page .solar-table-card {
+    border: 1px solid #e0eee4;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 7px 24px rgba(15, 42, 25, 0.06);
+}
+
+.solar-vendor-detail-page .solar-vendor-info-card,
+.solar-vendor-detail-page .solar-vendor-payment-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.solar-vendor-detail-page .solar-vendor-info-card > .solar-table-header {
+    margin: 0;
+    padding: 17px 22px;
+    border-bottom: 1px solid #e3f1e6;
+    background: linear-gradient(110deg, #f0fdf4, #fff);
+}
+
+.solar-vendor-detail-page .solar-vendor-info-card > .solar-table-header h2,
+.solar-vendor-detail-page .solar-vendor-payment-card > .solar-table-header h2 {
+    margin: 0;
+    color: #14532d;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.solar-vendor-detail-page .details-card-body {
+    padding: 20px 22px;
+    margin: 0;
+}
+
+.solar-vendor-detail-page .solar-vendor-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.solar-vendor-detail-page .solar-vendor-info-item {
+    min-width: 0;
+    min-height: 92px;
+    padding: 14px 16px;
+    border: 1px solid #e0eee4;
+    border-left: 4px solid #86c99a;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f7fcf8, #fff);
+}
+
+.solar-vendor-detail-page .solar-vendor-info-item strong,
+.solar-vendor-detail-page .solar-vendor-summary-item strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #647568;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.solar-vendor-detail-page .solar-vendor-info-item p,
+.solar-vendor-detail-page .solar-vendor-summary-item p {
+    margin: 0;
+    color: #243b2c;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.solar-vendor-detail-page .solar-vendor-address {
+    grid-column: span 2;
+}
+
+.solar-vendor-detail-page .solar-vendor-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 26px 2px 14px;
+}
+
+.solar-vendor-detail-page .solar-vendor-section-head h2 {
+    margin: 0;
+    color: #14532d;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.solar-vendor-detail-page .solar-vendor-section-head p {
+    margin: 5px 0 0;
+    color: #718279;
+    font-size: 13px;
+}
+
+.solar-vendor-detail-page .solar-vendor-section-head .record-count {
+    margin: 0;
+    padding: 8px 13px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 12px;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card {
+    padding: 16px;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card .actual-table-wrapper {
+    border-color: #deeee2;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card .solar-actual-table {
+    min-width: 900px;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card .table-name-column a {
+    color: #166534;
+    font-weight: 750;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card .table-name-column a:hover {
+    color: #14532d;
+    text-decoration: underline;
+}
+
+.solar-vendor-detail-page .solar-vendor-phone {
+    color: #475569;
+    white-space: nowrap;
+}
+
+.solar-vendor-detail-page .solar-vendor-balance strong {
+    color: #14532d;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.solar-vendor-detail-page .record-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+.solar-vendor-detail-page .solar-vendor-payment-card {
+    margin: 12px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(15, 42, 25, 0.05);
+}
+
+.solar-vendor-detail-page .solar-vendor-payment-card > .solar-table-header {
+    margin: 0;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e3f1e6;
+    background: linear-gradient(110deg, #f0fdf4, #fff);
+}
+
+.solar-vendor-detail-page .solar-vendor-payment-card > .solar-table-header h2 {
+    font-size: 16px;
+}
+
+.solar-vendor-detail-page .solar-vendor-payment-card .details-card-body {
+    padding: 16px;
+}
+
+.solar-vendor-detail-page .solar-vendor-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.solar-vendor-detail-page .solar-vendor-summary-item {
+    min-width: 0;
+    min-height: 82px;
+    padding: 13px 15px;
+    border: 1px solid #e0eee4;
+    border-left: 4px solid #86c99a;
+    border-radius: 11px;
+    background: #f7fcf8;
+}
+
+.solar-vendor-detail-page .solar-vendor-summary-item p {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.solar-vendor-detail-page .solar-vendor-clients-card .solar-vendor-payment-card .solar-actual-table {
+    min-width: 620px;
+}
+
+@media (max-width: 760px) {
+    .solar-vendor-detail-page {
+        width: calc(100% - 18px);
+        margin: 10px auto;
+        padding: 14px;
+    }
+
+    .solar-vendor-detail-page .solar-detail-page-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .solar-vendor-detail-page .solar-vendor-address {
+        grid-column: 1 / -1;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-section-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .solar-vendor-detail-page {
+        width: calc(100% - 12px);
+        padding: 10px;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-address {
+        grid-column: auto;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-info-card .details-card-body {
+        padding: 14px;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-clients-card {
+        padding: 10px;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-payment-card {
+        margin: 7px;
+    }
+
+    .solar-vendor-detail-page .solar-vendor-payment-card .details-card-body {
+        padding: 12px;
+    }
 }
 
 

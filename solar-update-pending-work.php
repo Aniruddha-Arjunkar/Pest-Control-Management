@@ -111,17 +111,19 @@ font-weight: 500;
     <div class="solar-form-card">
 
         <div class="form-header">
-            <h2 class="form-card-title">
+           <div class="form-card-title">
+            <div>
+            <h2>
                 Update Solar Pending Work
             </h2>
+            <p>
+            Client Name:<strong><?= htmlspecialchars($client['cust_name'], ENT_QUOTES, 'UTF-8'); ?></strong>
+        </p>
+            </div>
+           </div>
         </div>
 
-        <p class="client-name-display">
-            Client Name:
-            <strong>
-                <?= htmlspecialchars($client['cust_name'], ENT_QUOTES, 'UTF-8'); ?>
-            </strong>
-        </p>
+        
 
         <form action="solar-update-pending-code-work.php"
               method="POST"

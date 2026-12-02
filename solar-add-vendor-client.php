@@ -1,4 +1,3 @@
-
 <?php
 ob_start();
 session_start();
@@ -99,7 +98,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_client'])) {
     ) {
 
         $message = "Please fill all required fields correctly.";
-
     } else {
 
         /* =========================================
@@ -197,7 +195,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_client'])) {
 
             header("Location: solar-view-vendor-client.php?id=" . $vendor_id);
             exit();
-
         } catch (Exception $e) {
 
             $conn->rollback();
@@ -214,158 +211,150 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_client'])) {
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+    <section class="outer-wrapper">
 
-<div class="reg-w3">
-    <div class="refollowup-card">
+        <div class="solar-reg-w3">
+            <div class="solar-form-card">
 
-        <div class="refollowup-header">
+                <div class="form-header">
+                    <div class="form-card-title">
+                        <div>
+                            <h2>
+                                Add Client for Vendor
+                            </h2>
 
-            <h2 class="refollowup-title">
-                Add Client for Vendor
-            </h2>
-            
-            <p>
-                Vendor Name:
-                <strong><?= e($vendor['vendor_name']); ?></strong>
-            </p>
+                            <p>
+                                Vendor Name:<strong><?= e($vendor['vendor_name']); ?></strong>
+                            </p>
 
+                        </div>
+                    </div>
+                </div>
+
+                <?php if ($message !== '') { ?>
+                    <div class="alert alert-danger">
+                        <?= e($message); ?>
+                    </div>
+                <?php } ?>
+
+                <form
+                    method="POST"
+                    action="solar-add-vendor-client.php?vendor_id=<?= $vendor_id; ?>"
+                    class="actual-form">
+
+                    <input
+                        type="hidden"
+                        name="vendor_id"
+                        value="<?= $vendor_id; ?>">
+
+                    <!-- <h5 class="text-primary">Client Details</h5>
+            <hr> -->
+
+                    <div class="actual-form-row">
+
+                        <div class="actual-form-group">
+                            <label>Client Name <span style="color:red;">*</span></label>
+
+                            <input
+                                type="text"
+                                name="client_name"
+                                placeholder="Enter Client Name"
+                                value="<?= e($_POST['client_name'] ?? ''); ?>"
+                                required>
+                        </div>
+
+                        <div class="actual-form-group">
+                            <label>Mobile Number <span style="color:red;">*</span></label>
+
+                            <input
+                                type="text"
+                                name="mobile"
+                                placeholder="Enter Mobile Number"
+                                value="<?= e($_POST['mobile'] ?? ''); ?>"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="actual-form-row">
+
+                        <div class="actual-form-group">
+                            <label>Email</label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter Email"
+                                value="<?= e($_POST['email'] ?? ''); ?>">
+                        </div>
+
+                        <div class="actual-form-group">
+                            <label>Service Date <span style="color:red;">*</span></label>
+
+                            <input
+                                type="date"
+                                name="service_date"
+                                value="<?= e($_POST['service_date'] ?? date('Y-m-d')); ?>"
+                                required>
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="actual-form-row">
+
+                        <div class="actual-form-group">
+                            <label>Total Amount <span style="color:red;">*</span></label>
+
+                            <input
+                                type="number"
+                                name="total_amount"
+                                placeholder="Enter Total Amount"
+                                min="0.01"
+                                step="0.01"
+                                value="<?= e($_POST['total_amount'] ?? ''); ?>"
+                                required>
+                        </div>
+
+                        <div class="actual-form-group">
+                            <label>Address</label>
+
+                            <textarea
+                                name="address"
+                                placeholder="Enter Client Address"><?= e($_POST['address'] ?? ''); ?></textarea>
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="actual-form-group">
+                        <label>Work to Do</label>
+
+                        <textarea
+                            name="work"
+                            placeholder="Enter Work Details"><?= e($_POST['work'] ?? ''); ?></textarea>
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        name="save_client"
+                        class="from-submit-btn">
+                        Submit Client
+                    </button>
+
+
+
+                </form>
+
+            </div>
         </div>
 
-        <?php if ($message !== '') { ?>
-            <div class="alert alert-danger">
-                <?= e($message); ?>
-            </div>
-        <?php } ?>
-
-        <form
-            method="POST"
-            action="solar-add-vendor-client.php?vendor_id=<?= $vendor_id; ?>"
-            class="refollowup-form"
-        >
-
-            <input
-                type="hidden"
-                name="vendor_id"
-                value="<?= $vendor_id; ?>"
-            >
-
-            <h5 class="text-primary">Client Details</h5>
-            <hr>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label>Client Name <span style="color:red;">*</span></label>
-
-                    <input
-                        type="text"
-                        name="client_name"
-                        placeholder="Enter Client Name"
-                        value="<?= e($_POST['client_name'] ?? ''); ?>"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label>Mobile Number <span style="color:red;">*</span></label>
-
-                    <input
-                        type="text"
-                        name="mobile"
-                        placeholder="Enter Mobile Number"
-                        value="<?= e($_POST['mobile'] ?? ''); ?>"
-                        required
-                    >
-                </div>
-
-            </div>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label>Email</label>
-
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter Email"
-                        value="<?= e($_POST['email'] ?? ''); ?>"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label>Total Amount <span style="color:red;">*</span></label>
-
-                    <input
-                        type="number"
-                        name="total_amount"
-                        placeholder="Enter Total Amount"
-                        min="0.01"
-                        step="0.01"
-                        value="<?= e($_POST['total_amount'] ?? ''); ?>"
-                        required
-                    >
-                </div>
-
-            </div>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label>Address</label>
-
-                    <textarea
-                        name="address"
-                        placeholder="Enter Client Address"
-                    ><?= e($_POST['address'] ?? ''); ?></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Work to Do</label>
-
-                    <textarea
-                        name="work"
-                        placeholder="Enter Work Details"
-                    ><?= e($_POST['work'] ?? ''); ?></textarea>
-                </div>
-
-            </div>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label>Service Date <span style="color:red;">*</span></label>
-
-                    <input
-                        type="date"
-                        name="service_date"
-                        value="<?= e($_POST['service_date'] ?? date('Y-m-d')); ?>"
-                        required
-                    >
-                </div>
-
-            </div>
-
-            <div class="form-group">
-
-                <button
-                    type="submit"
-                    name="save_client"
-                    class="submit-btn"
-                >
-                    Submit Client
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-</div>
-
-</section>
+    </section>
 </section>
 
 <!-- PAGE SCRIPTS -->
@@ -379,6 +368,7 @@ include('header.php');
 <script src="js/search.js"></script>
 
 </body>
+
 </html>
 
 <?php
