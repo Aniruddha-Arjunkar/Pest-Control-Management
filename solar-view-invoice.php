@@ -975,11 +975,11 @@ document.addEventListener('keydown', function(event) {
 // CLOSE ON SCROLL
 // =========================================
 
-window.addEventListener('scroll', function() {
+// window.addEventListener('scroll', function() {
 
-    closeActionMenu();
+//     closeActionMenu();
 
-}, true);
+// }, true);
 
 
 // =========================================
@@ -1003,6 +1003,67 @@ window.addEventListener('resize', function() {
         document.querySelector('.table-search-wrapper').requestSubmit();
 
     }
+
+// =========================================
+    // CLOSE DROPDOWN  (Implemented Later)
+    // =========================================
+
+    function closeActionMenu() {
+
+        if (!activeActionMenu) return;
+
+        const menu = activeActionMenu;
+
+        // Restore dropdown to original table cell
+        menu._originalParent.appendChild(menu);
+
+        menu.style.display = 'none';
+        menu.style.visibility = '';
+
+        menu.style.left = '';
+        menu.style.top = '';
+
+        activeActionMenu = null;
+    }
+
+
+    // =========================================
+    // CLOSE ON OUTSIDE CLICK
+    // =========================================
+
+    document.addEventListener('click', function(event) {
+
+        if (!activeActionMenu) return;
+
+        if (
+            !activeActionMenu.contains(event.target) &&
+            !event.target.closest('.record-action-btn')
+        ) {
+            closeActionMenu();
+        }
+
+    });
+
+    // =========================================
+    // CLOSE DROPDOWN WHEN PAGE/TABLE SCROLLS
+    // BUT ALLOW INTERNAL DROPDOWN SCROLLING
+    // =========================================
+
+    window.addEventListener('scroll', function(event) {
+
+        if (!activeActionMenu) return;
+
+        // Don't close when scrolling inside dropdown
+        if (activeActionMenu.contains(event.target)) {
+            return;
+        }
+
+        // Close when scrolling the page or table
+        closeActionMenu();
+
+    }, true);
+
+    window.addEventListener('resize', closeActionMenu);
 
 </script>
 

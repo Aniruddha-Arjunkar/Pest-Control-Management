@@ -94,21 +94,21 @@ $totalRecords = mysqli_num_rows($query_run);
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="inquiry-page">
+<div class="solar-view-table-page">
 
     <!-- PAGE HEADER -->
 
-    <div class="inquiry-page-header">
+    <div class="solar-table-header">
 
         <h1>☀️ Solar Traders</h1>
 
         <p>
             View and manage all Solar Traders
 
-            <span class="inquiry-count">
+            <span class="record-count">
                 <?= $totalRecords; ?> Records
             </span>
         </p>
@@ -117,21 +117,21 @@ include('header.php');
 
     <!-- TRADER CARD -->
 
-    <div class="inquiry-card">
+    <div class="solar-table-card">
 
         <!-- SEARCH -->
 
-        <div class="followup-top-area">
+        <div class="solar-table-top-section">
 
-            <form method="GET" class="inquiry-search-wrapper">
+            <form method="GET" class="table-search-wrapper">
 
-                <span class="inquiry-search-icon">🔍</span>
+                <span class="table-search-icon">🔍</span>
 
                 <input
                     type="text"
                     name="search"
                     id="txt_searchall"
-                    class="inquiry-search"
+                    class="table-record-search"
                     placeholder="Search Solar Trader..."
                     value="<?= e($search); ?>"
                 >
@@ -142,9 +142,9 @@ include('header.php');
 
         <!-- TABLE -->
 
-        <div class="inquiry-table-wrapper" id="scrollable-content">
+        <div class="actual-table-wrapper" id="scrollable-content">
 
-            <table class="inquiry-table" id="traderTable">
+            <table class="solar-actual-table" id="traderTable">
 
                 <thead>
                     <tr>
@@ -176,7 +176,7 @@ include('header.php');
                             <?= $serial_no++; ?>
                         </td>
 
-                        <td class="inquiry-name">
+                        <td class="table-name-column">
                             <?= e($row['cust_name']); ?>
                         </td>
 
@@ -198,31 +198,14 @@ include('header.php');
 
                         <!-- ACTION -->
 
-                        <td class="inquiry-action-cell">
-
-                            <button
-                                type="button"
-                                class="action-btn"
-                                onclick="toggleActions(this)"
-                            >
-                                Action
-                            </button>
-
-                            <div
-                                class="action-buttons"
-                                style="display:none;"
-                            >
-
+                        <td class="table-action-cell">
                                 <button
                                     type="button"
-                                    class="primary2"
+                                    class="record-action-btn primary2"
                                     onclick="window.location.href='solar-view-trader-details.php?client_id=<?= (int)$row['id']; ?>'"
                                 >
                                     View Details
                                 </button>
-
-                            </div>
-
                         </td>
 
                     </tr>

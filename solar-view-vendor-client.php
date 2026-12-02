@@ -26,7 +26,7 @@ function e($value) {
 $vendor_id = (int)($_GET['id'] ?? 0);
 
 if ($vendor_id <= 0) {
-    echo "<script>alert('Invalid Vendor ID'); window.location.href='view-vendor.php';</script>";
+    echo "<script>alert('Invalid Vendor ID'); window.location.href='solar-view-vendor.php';</script>";
     exit();
 }
 
@@ -47,7 +47,7 @@ $vendor = mysqli_fetch_assoc($vendor_result);
 mysqli_stmt_close($stmt);
 
 if (!$vendor) {
-    echo "<script>alert('Vendor not found!'); window.location.href='view-vendor.php';</script>";
+    echo "<script>alert('Vendor not found!'); window.location.href='solar-view-vendor.php';</script>";
     exit();
 }
 
@@ -71,23 +71,26 @@ $total_clients = mysqli_num_rows($clients_query);
 include('header.php');
 ?>
 
-<section id="main-content">
-<section class="wrapper">
+<section id="solar-main-content">
+<section class="outer-wrapper">
 
-<div class="inquiry-page">
+<div class="solar-view-table-page solar-vendor-detail-page">
 
     <!-- =================================================
          PAGE HEADER
     ================================================== -->
-    <div class="inquiry-page-header">
+    <div class="solar-detail-page-head">
 
-        <div>
-            <h2>Vendor Details</h2>
-            <p>Vendor information and clients added by this vendor</p>
+        <div class="solar-table-header">
+            <h1>Vendor Details</h1>
+            <p>
+                Vendor information and clients added by this vendor
+                <span class="record-count">Vendor ID: <?= (int)$vendor_id; ?></span>
+            </p>
         </div>
 
-        <a href="view-vendor.php" class="action-btn primary2">
-            <i class="fa fa-arrow-left"></i> Back to Vendors
+        <a href="solar-view-vendor.php" class="solar-detail-back">
+            <span aria-hidden="true">←</span> Back to Vendors
         </a>
 
     </div>
@@ -95,34 +98,32 @@ include('header.php');
     <!-- =================================================
          VENDOR INFORMATION
     ================================================== -->
-    <div class="inquiry-card mb-4">
+    <div class="solar-table-card solar-vendor-info-card">
 
-        <div class="refollowup-header">
-            <h3 class="refollowup-title">
-                <i class="fa fa-user"></i> Vendor Information
-            </h3>
+        <div class="solar-table-header">
+            <h2>Vendor Information</h2>
         </div>
 
-        <div class="p-3">
+        <div class="details-card-body">
 
-            <div class="row">
+            <div class="solar-vendor-info-grid">
 
-                <div class="col-md-3 mb-3">
+                <div class="solar-vendor-info-item">
                     <strong>Vendor Name</strong>
                     <p><?= e($vendor['vendor_name']); ?></p>
                 </div>
 
-                <div class="col-md-3 mb-3">
+                <div class="solar-vendor-info-item">
                     <strong>Phone</strong>
                     <p><?= e($vendor['phone']); ?></p>
                 </div>
 
-                <div class="col-md-3 mb-3">
+                <div class="solar-vendor-info-item">
                     <strong>Email</strong>
                     <p><?= e($vendor['email'] ?: '-'); ?></p>
                 </div>
 
-                <div class="col-md-3 mb-3">
+                <div class="solar-vendor-info-item solar-vendor-address">
                     <strong>Address</strong>
                     <p><?= nl2br(e($vendor['address'])); ?></p>
                 </div>
@@ -136,14 +137,14 @@ include('header.php');
     <!-- =================================================
          CLIENTS HEADER
     ================================================== -->
-    <div class="inquiry-page-header">
+    <div class="solar-vendor-section-head">
 
         <div>
-            <h3>Clients Added by This Vendor</h3>
+            <h2>Clients Added by This Vendor</h2>
             <p>All clients registered under this vendor</p>
         </div>
 
-        <div class="inquiry-count">
+        <div class="record-count">
             Total Clients: <?= $total_clients; ?>
         </div>
 
@@ -152,11 +153,11 @@ include('header.php');
     <!-- =================================================
          CLIENT TABLE
     ================================================== -->
-    <div class="inquiry-card">
+    <div class="solar-table-card solar-vendor-clients-card">
 
-        <div class="inquiry-table-wrapper">
+        <div class="actual-table-wrapper">
 
-            <table class="inquiry-table">
+            <table class="solar-actual-table">
 
                 <thead>
                     <tr>
@@ -270,17 +271,17 @@ include('header.php');
                             <?= $serial++; ?>
                         </td>
 
-                        <td class="inquiry-name">
+                        <td class="table-name-column">
                             <a href="solar-view-client-detail.php?client_id=<?= $client_id; ?>&return_to=solar-view-vendor-client.php">
                                 <?= e($client['cust_name']); ?>
                             </a>
                         </td>
 
-                        <td class="inquiry-phone">
+                        <td class="solar-vendor-phone">
                             <?= e($client['cust_phone']); ?>
                         </td>
 
-                        <td>
+                        <td class="solar-vendor-balance">
                             <strong>
                                 ₹<?= number_format($balance, 2); ?>
                             </strong>
@@ -289,7 +290,7 @@ include('header.php');
                         <td>
                             <button
                                 type="button"
-                                class="action-btn primary1"
+                                class="record-action-btn primary1"
                                 onclick="togglePayment(<?= $client_id; ?>)"
                             >
                                 <i class="fa fa-money"></i>
@@ -301,7 +302,7 @@ include('header.php');
 
                             <a
                                 href="solar-add-invoice.php?client_id=<?= $client_id; ?>"
-                                class="action-btn primary2"
+                                class="record-action-btn primary2"
                             >
                                 <i class="fa fa-file-text"></i>
                                 Add GST Invoice
@@ -321,21 +322,21 @@ include('header.php');
 
                         <td colspan="6">
 
-                            <div class="inquiry-card mt-3 mb-3">
+                            <div class="solar-table-card solar-vendor-payment-card">
 
-                                <div class="refollowup-header">
-                                    <h4 class="refollowup-title">
+                                <div class="solar-table-header">
+                                    <h2>
                                         Payment Details -
                                         <?= e($client['cust_name']); ?>
-                                    </h4>
+                                    </h2>
                                 </div>
 
-                                <div class="p-3">
+                                <div class="details-card-body">
 
                                     <!-- AMOUNT SUMMARY -->
-                                    <div class="row mb-3">
+                                    <div class="solar-vendor-payment-summary">
 
-                                        <div class="col-md-3 mb-3">
+                                        <div class="solar-vendor-summary-item">
                                             <strong>Base Amount:</strong>
                                             <p>
                                                 ₹<?= number_format($base_amount, 2); ?>
@@ -344,14 +345,14 @@ include('header.php');
 
                                         <?php if ((int)$client['apply_gst'] === 1) { ?>
 
-                                            <div class="col-md-3 mb-3">
+                                            <div class="solar-vendor-summary-item">
                                                 <strong>GST (18%):</strong>
                                                 <p>
                                                     ₹<?= number_format($gst_amount, 2); ?>
                                                 </p>
                                             </div>
 
-                                            <div class="col-md-3 mb-3">
+                                            <div class="solar-vendor-summary-item">
                                                 <strong>Grand Total:</strong>
                                                 <p>
                                                     ₹<?= number_format($grand_total, 2); ?>
@@ -360,7 +361,7 @@ include('header.php');
 
                                         <?php } else { ?>
 
-                                            <div class="col-md-3 mb-3">
+                                            <div class="solar-vendor-summary-item">
                                                 <strong>Total Amount:</strong>
                                                 <p>
                                                     ₹<?= number_format($grand_total, 2); ?>
@@ -369,14 +370,14 @@ include('header.php');
 
                                         <?php } ?>
 
-                                        <div class="col-md-3 mb-3">
+                                        <div class="solar-vendor-summary-item">
                                             <strong>Total Paid:</strong>
                                             <p>
                                                 ₹<?= number_format($total_paid, 2); ?>
                                             </p>
                                         </div>
 
-                                        <div class="col-md-3 mb-3">
+                                        <div class="solar-vendor-summary-item">
                                             <strong>Balance:</strong>
                                             <p>
                                                 ₹<?= number_format($balance, 2); ?>
@@ -386,9 +387,9 @@ include('header.php');
                                     </div>
 
                                     <!-- PAYMENT HISTORY TABLE -->
-                                    <div class="inquiry-table-wrapper">
+                                    <div class="actual-table-wrapper">
 
-                                        <table class="inquiry-table">
+                                        <table class="solar-actual-table">
 
                                             <thead>
                                                 <tr>
@@ -476,12 +477,6 @@ include('header.php');
 
         </div>
 
-    </div>
-
-    <div class="mt-3">
-        <a href="view-vendor.php" class="action-btn primary2">
-            <i class="fa fa-arrow-left"></i> Back to Vendors
-        </a>
     </div>
 
 </div>

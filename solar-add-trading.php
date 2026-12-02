@@ -113,25 +113,26 @@ if ($is_edit) {
 include('header.php');
 ?>
 
-<div class="reg-w3">
+<div class="solar-reg-w3 solar-trading-form-page">
 
-    <div class="refollowup-card">
+    <div class="solar-form-card solar-trading-form-card">
 
         <!-- HEADER -->
-        <div class="refollowup-header">
+        <div class="form-header trading-form-header">
 
-            <h2 class="refollowup-title">
+            <h2 class="form-card-title">
                 <?= $is_edit ? 'Edit Complete Trading Group' : 'Add Trading Details'; ?>
             </h2>
+            <p>Enter trading items and review the tax breakdown before saving.</p>
 
         </div>
 
-        <div class="card-body">
+        <div class="card-body actual-form trading-form-body">
 
             <!-- CLIENT DETAILS -->
-            <div class="form-row">
+            <div class="actual-form-row trading-meta-grid">
 
-                <div class="form-group">
+                <div class="actual-form-group">
 
                     <label>Client Name</label>
 
@@ -141,10 +142,29 @@ include('header.php');
                            readonly>
 
                 </div>
+                   
+                <div class="actual-form-group">
 
-                <?php if ($is_edit): ?>
+                        <label>Trading Date <span class="text-danger">*</span></label>
 
-                    <div class="form-group">
+                        <input type="date"
+                               name="trading_date"
+                               class="form-control"
+                               value="<?= e($trading_date); ?>"
+                               required>
+
+                    </div>
+                
+
+            </div>
+
+            <!-- TRADING DATE -->
+                <div class="actual-form-row trading-date-row">
+
+                    
+                    <?php if ($is_edit): ?>
+
+                    <div class="actual-form-group">
 
                         <label>Trading Group ID</label>
 
@@ -157,12 +177,12 @@ include('header.php');
 
                 <?php endif; ?>
 
-            </div>
+                </div>
 
-            <hr>
+            
 
             <form action="solar-add-trading-code.php" method="POST"
-                  class="refollowup-form">
+                  class="actual-form solar-trading-form">
 
                 <input type="hidden"
                        name="client_id"
@@ -186,37 +206,25 @@ include('header.php');
 
                 <?php endif; ?>
 
-                <!-- TRADING DATE -->
-                <div class="form-row">
+                
 
-                    <div class="form-group">
-
-                        <label>Trading Date <span class="text-danger">*</span></label>
-
-                        <input type="date"
-                               name="trading_date"
-                               class="form-control"
-                               value="<?= e($trading_date); ?>"
-                               required>
-
-                    </div>
-
-                </div>
-
-                <hr>
+                
 
                 <!-- ITEMS -->
-                <h4>Trading Items</h4>
+                 <div class="text-heading trading-section-heading">
+                <h3>Trading Items</h3>
+                <p>Add each product or service as a separate line item.</p>
+                 </div>
 
                 <div id="items-container">
 
                     <?php foreach ($items as $item): ?>
 
-                        <div class="item-row refollowup-card mb-3">
+                        <div class="item-row solar-form-card trading-item-card">
 
-                            <div class="form-row">
+                            <div class="actual-form-row trading-row-grid">
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>Item Name <span class="text-danger">*</span></label>
 
@@ -228,7 +236,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>Quantity <span class="text-danger">*</span></label>
 
@@ -242,7 +250,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>HSN Code</label>
 
@@ -253,7 +261,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>Amount Per Item <span class="text-danger">*</span></label>
 
@@ -267,7 +275,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>GST</label>
 
@@ -288,7 +296,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>GST Type</label>
 
@@ -309,7 +317,7 @@ include('header.php');
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="actual-form-group">
 
                                     <label>Description</label>
 
@@ -322,27 +330,25 @@ include('header.php');
                             </div>
 
                             <!-- ITEM CALCULATION -->
-                            <div class="text-right mb-3">
-
-                                <strong>Base:</strong>
-                                ₹<span class="item-base">0.00</span>
-
-                                &nbsp; | &nbsp;
-
-                                <strong>GST:</strong>
-                                ₹<span class="item-gst">0.00</span>
-
-                                &nbsp; | &nbsp;
-
-                                <strong>Total:</strong>
-                                ₹<span class="item-total">0.00</span>
-
+                            <div class="trading-item-totals">
+                                <div class="trading-item-total">
+                                    <span>Base amount</span>
+                                    <strong>₹<span class="item-base">0.00</span></strong>
+                                </div>
+                                <div class="trading-item-total">
+                                    <span>GST amount</span>
+                                    <strong>₹<span class="item-gst">0.00</span></strong>
+                                </div>
+                                <div class="trading-item-total trading-item-grand-total">
+                                    <span>Item total</span>
+                                    <strong>₹<span class="item-total">0.00</span></strong>
+                                </div>
                             </div>
 
-                            <div class="text-right">
+                            <div class="trading-item-footer">
 
                                 <button type="button"
-                                        class="remove-item btn btn-danger btn-sm">
+                                        class="remove-item btn fabrication-quotaion-remove-row-btn">
 
                                     <i class="bi bi-trash"></i>
                                     Remove Item
@@ -360,43 +366,46 @@ include('header.php');
                 <!-- ADD ITEM BUTTON -->
                 <button type="button"
                         id="add-item"
-                        class="btn btn-success">
+                        class="btn btn-success add-iten-button">
 
                     <i class="bi bi-plus-circle"></i>
                     Add More Item
 
                 </button>
 
-                <hr>
+                <div class="text-heading trading-section-heading">
+                    <h3>Amount Summary</h3>
+                    <p>Live totals across all trading items.</p>
+                </div>
 
                 <!-- TOTAL SUMMARY -->
-                <div class="refollowup-card">
+                <div class="solar-form-card trading-summary-card">
 
-                    <h4>Amount Summary</h4>
+                    
 
-                    <div class="form-row">
+                    <div class="actual-form-row trading-summary-grid">
 
-                        <div class="form-group">
+                        <div class="actual-form-group trading-summary-tile">
 
                             <label>Base Amount</label>
 
-                            <h4>₹<span id="base">0.00</span></h4>
+                            <h4>₹<span id="base" class="total-summary-values">0.00</span></h4>
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group trading-summary-tile">
 
                             <label>GST Amount</label>
 
-                            <h4>₹<span id="gst">0.00</span></h4>
+                            <h4>₹<span id="gst" class="total-summary-values ">0.00</span></h4>
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="actual-form-group trading-summary-tile trading-summary-grand-total">
 
                             <label>Grand Total</label>
 
-                            <h4>₹<span id="total">0.00</span></h4>
+                            <h4>₹<span id="total" class="total-summary-values">0.00</span></h4>
 
                         </div>
 
@@ -405,26 +414,21 @@ include('header.php');
                 </div>
 
                 <!-- ACTION BUTTONS -->
-                <div class="form-row mt-3">
+                <div class="form-row mt-3 trading-form-actions">
 
-                    <div class="form-group">
+                    
 
-                        <button type="submit" class="submit-btn">
-
+                        <button type="submit" class="from-submit-btn">
                             <i class="bi bi-save"></i>
-
                             <?= $is_edit ? 'Update Complete Group' : 'Save Trading'; ?>
-
                         </button>
 
-                        <a href="solar-view-trader-details.php?client_id=<?= $client_id; ?>"
-                           class="btn btn-secondary">
+                    
 
+                    <a href="solar-view-trader-details.php?client_id=<?= $client_id; ?>"
+                           class="btn btn-secondary form-cancel-btn">
                             Cancel
-
                         </a>
-
-                    </div>
 
                 </div>
 
