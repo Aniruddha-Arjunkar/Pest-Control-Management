@@ -6975,29 +6975,17 @@ font-size: 14px;
 ========================================================= */
 
 .status-badge {
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     min-height: 21px;
-
     padding: 3px 9px;
-
     border-radius: 20px;
-
     background: #eef2f7;
-
     color: #52627a;
-
     font-size: 9px;
-
     font-weight: 700;
-
     text-transform: uppercase;
-
 }
 
 

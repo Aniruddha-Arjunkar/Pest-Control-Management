@@ -400,12 +400,12 @@ include('header.php');
                                                                 </td>
 
                                                                 <td>
-                                                                    <span class="status-badge">
+                                                                    <span class="pending-status-badge">
                                                                         <?= e($work['status']); ?>
                                                                     </span>
                                                                 </td>
 
-                                                                <td>
+                                                                <!-- <td>
 
                                                                     <?php if ($work['fixed']): ?>
 
@@ -424,6 +424,35 @@ include('header.php');
                                                                             <i class="bi bi-pencil-square"></i>
                                                                             Update
                                                                         </a>
+
+                                                                    <?php endif; ?>
+
+                                                                </td> -->
+
+
+                                                                <td>
+
+                                                                    <?php if ($work['fixed']): ?>
+
+                                                                        <button
+                                                                            type="button"
+                                                                            class="update-pending-btn"
+                                                                            onclick="window.location.href='solar-update-pending-work.php?client_id=<?= (int)$client['id']; ?>&work=<?= urlencode($work['work_description']); ?>'">
+
+                                                                            <i class="bi bi-pencil-square"></i>
+                                                                            Update
+                                                                        </button>
+
+                                                                    <?php else: ?>
+
+                                                                        <button
+                                                                            type="button"
+                                                                            class="update-pending-btn"
+                                                                            onclick="window.location.href='solar-update-pending-work.php?work_id=<?= (int)$work['id']; ?>'">
+
+                                                                            <i class="bi bi-pencil-square"></i>
+                                                                            Update
+                                                                        </button>
 
                                                                     <?php endif; ?>
 
@@ -474,54 +503,54 @@ include('header.php');
 <script src="js/jquery.scrollTo.js"></script>
 <script src="js/search.js"></script>
 <script>
-document.addEventListener('click', function (e) {
-    const button = e.target.closest(
-        '.record-action-btn[data-work-target]'
-    );
+    document.addEventListener('click', function(e) {
+        const button = e.target.closest(
+            '.record-action-btn[data-work-target]'
+        );
 
-    if (!button) return;
+        if (!button) return;
 
-    const targetSelector = button.getAttribute('data-work-target');
-    const workRow = document.querySelector(targetSelector);
+        const targetSelector = button.getAttribute('data-work-target');
+        const workRow = document.querySelector(targetSelector);
 
-    if (!workRow) return;
+        if (!workRow) return;
 
-    // Remember whether the clicked record was already open.
-    const isOpen = workRow.style.display === 'table-row';
+        // Remember whether the clicked record was already open.
+        const isOpen = workRow.style.display === 'table-row';
 
-    // Close every pending-work table and reset each button.
-    document
-        .querySelectorAll('.record-action-btn[data-work-target]')
-        .forEach(function (otherButton) {
-            const otherRow = document.querySelector(
-                otherButton.getAttribute('data-work-target')
-            );
+        // Close every pending-work table and reset each button.
+        document
+            .querySelectorAll('.record-action-btn[data-work-target]')
+            .forEach(function(otherButton) {
+                const otherRow = document.querySelector(
+                    otherButton.getAttribute('data-work-target')
+                );
 
-            if (otherRow) {
-                otherRow.style.display = 'none';
-            }
+                if (otherRow) {
+                    otherRow.style.display = 'none';
+                }
 
-            otherButton.setAttribute('aria-expanded', 'false');
+                otherButton.setAttribute('aria-expanded', 'false');
 
-            const text = otherButton.querySelector('span');
-            if (text) text.textContent = 'View Pending Work';
+                const text = otherButton.querySelector('span');
+                if (text) text.textContent = 'View Pending Work';
 
-            const icon = otherButton.querySelector('i');
-            if (icon) icon.className = 'bi bi-eye';
-        });
+                const icon = otherButton.querySelector('i');
+                if (icon) icon.className = 'bi bi-eye';
+            });
 
-    // Open the clicked record unless it was already open.
-    if (!isOpen) {
-        workRow.style.display = 'table-row';
-        button.setAttribute('aria-expanded', 'true');
+        // Open the clicked record unless it was already open.
+        if (!isOpen) {
+            workRow.style.display = 'table-row';
+            button.setAttribute('aria-expanded', 'true');
 
-        const text = button.querySelector('span');
-        if (text) text.textContent = 'Hide Pending Work';
+            const text = button.querySelector('span');
+            if (text) text.textContent = 'Hide Pending Work';
 
-        const icon = button.querySelector('i');
-        if (icon) icon.className = 'bi bi-eye-slash';
-    }
-});
+            const icon = button.querySelector('i');
+            if (icon) icon.className = 'bi bi-eye-slash';
+        }
+    });
 </script>
 </body>
 

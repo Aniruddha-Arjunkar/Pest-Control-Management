@@ -990,13 +990,10 @@
     color: #af0f0f;
 }
 
-
-
 /* ==================== PENDING WORK CSS =========================== */
 
 .pending-work-heading{
-    margin-block: 10px;
-    
+    margin-block: 10px;   
 }
 
 .pending-work-heading span{
@@ -1021,21 +1018,46 @@
     font-size: 12px;
 }
 
-.update-pending-btn{
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 8px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none !important;
-    border: 1px solid black;
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+.update-pending-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #1fa650, #18af50);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.update-pending-btn:hover {
+    background: linear-gradient(135deg, #1a773e, #189044);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    transform: translateY(-1px);
+}
+
+.update-pending-btn i {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pending-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 21px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #ff8b7c;
+    color: #eb0000;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 
@@ -1765,4 +1787,188 @@
 }
 
 
+/* ====================== SOLAR MODULE RESPONSIVE LAYOUT ====================== */
 
+@media (max-width: 991px) {
+    .solar-view-table-page {
+        width: calc(100% - 24px);
+        max-width: 100%;
+        margin: 12px auto;
+        padding: 16px;
+    }
+
+    .solar-table-card {
+        padding: 16px;
+    }
+
+    .solar-reg-w3 {
+        min-height: auto;
+        padding: 24px 14px 32px;
+    }
+
+    .solar-reg-w3 > .solar-form-card {
+        width: 100%;
+        max-width: 760px;
+    }
+
+    .actual-form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .actual-form-group {
+        min-width: 0;
+    }
+
+    .table-record-search,
+    .date-filter-input {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .actual-table-wrapper,
+    .solar-pending-work-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 767px) {
+    .solar-view-table-page {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .solar-table-card {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .solar-table-header {
+        margin-bottom: 14px;
+    }
+
+    .solar-table-header h1,
+    .solar-table-header h2 {
+        font-size: 22px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .solar-table-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .solar-table-top-section {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .table-record-search,
+    .date-filter-input {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 6px;
+    }
+
+    .record-action-btn,
+    .update-pending-btn {
+        max-width: 100%;
+        min-height: 40px;
+        padding: 9px 12px;
+        white-space: normal;
+        line-height: 1.3;
+    }
+
+    .solar-reg-w3 {
+        align-items: flex-start;
+        padding: 18px 10px 26px;
+    }
+
+    .solar-reg-w3 > .solar-form-card {
+        max-width: 100%;
+        border-radius: 14px;
+    }
+
+    .solar-reg-w3 .form-header {
+        height: auto;
+        min-height: 72px;
+        padding: 14px;
+    }
+
+    .solar-reg-w3 .form-header h2 {
+        font-size: 21px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 520px) {
+    .solar-view-table-page {
+        width: calc(100% - 10px);
+        margin: 5px auto;
+        padding: 10px;
+    }
+
+    .solar-table-card {
+        padding: 10px;
+    }
+
+    .solar-table-header h1,
+    .solar-table-header h2 {
+        font-size: 20px;
+    }
+
+    .record-count {
+        margin: 6px 0 0;
+    }
+
+    .solar-reg-w3 {
+        padding: 12px 7px 20px;
+    }
+
+    .solar-reg-w3 .actual-form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .solar-reg-w3 .actual-form-group {
+        padding: 9px;
+    }
+
+    .solar-reg-w3 .actual-form-group input,
+    .solar-reg-w3 .actual-form-group select,
+    .solar-reg-w3 .actual-form-group textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .solar-reg-w3 .submit-btn,
+    .solar-reg-w3 .from-submit-btn,
+    .solar-reg-w3 .form-cancel-btn {
+        width: 100% !important;
+        max-width: 100%;
+        min-height: 42px;
+    }
+
+    .solar-reg-w3 .add-iten-button {
+        width: auto !important;
+        max-width: 100%;
+    }
+
+    .actual-table-wrapper,
+    .solar-pending-work-table-wrapper {
+        border-radius: 9px;
+    }
+
+    .solar-actual-table,
+    .solar-pending-work-table {
+        -webkit-overflow-scrolling: touch;
+    }
+}
