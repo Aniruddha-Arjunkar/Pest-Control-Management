@@ -133,7 +133,7 @@ font-weight: 500;
                    name="client_id"
                    value="<?= $client_id; ?>">
 
-            <div class="actual-form-row">
+           
 
                 <div class="actual-form-group">
                     <label>Work Description</label>
@@ -153,7 +153,7 @@ font-weight: 500;
                            value="<?= htmlspecialchars($assigned_to, ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
-            </div>
+            
 
             <div class="actual-form-row">
 

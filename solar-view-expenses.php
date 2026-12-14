@@ -111,7 +111,6 @@ include 'header.php';
                         <button type="submit" class="record-action-btn primary1">Search</button>
                         <a href="solar-view-expenses.php" class="record-action-btn">Reset</a>
                     </form>
-                    <a href="solar-add-expenses.php" class="record-action-btn primary1">Add Expense</a>
                 </div>
 
                 <div class="actual-table-wrapper">

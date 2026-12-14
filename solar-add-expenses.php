@@ -72,15 +72,14 @@ include 'header.php';
                 <?php endif; ?>
 
                 <form method="POST" class="actual-form" action="">
-                    <div class="actual-form-row">
-                        <div class="actual-form-group">
-                            <label for="services">Service <span>*</span></label>
-                            <input type="text" id="services" name="services" maxlength="255" placeholder="Enter service" value="<?= solarExpenseEscape($_POST['services'] ?? ''); ?>" required>
-                        </div>
-                        <div class="actual-form-group">
-                            <label for="expenses">Expense <span>*</span></label>
-                            <input type="text" id="expenses" name="expenses" maxlength="255" placeholder="Enter expense" value="<?= solarExpenseEscape($_POST['expenses'] ?? ''); ?>" required>
-                        </div>
+                    <div class="actual-form-group">
+                        <label for="services">Service <span>*</span></label>
+                        <input type="text" id="services" name="services" maxlength="255" placeholder="Enter service" value="<?= solarExpenseEscape($_POST['services'] ?? ''); ?>" required>
+                    </div>
+
+                    <div class="actual-form-group">
+                        <label for="expenses">Expense <span>*</span></label>
+                        <input type="text" id="expenses" name="expenses" maxlength="255" placeholder="Enter expense" value="<?= solarExpenseEscape($_POST['expenses'] ?? ''); ?>" required>
                     </div>
 
                     <div class="actual-form-row">
@@ -102,11 +101,7 @@ include 'header.php';
                                 <option value="<?= solarExpenseEscape($gatewayOption); ?>" <?= (($_POST['payment_gateway_select'] ?? '') === $gatewayOption) ? 'selected' : ''; ?>><?= solarExpenseEscape($gatewayOption); ?></option>
                             <?php endforeach; ?>
                         </select>
-                    </div>
-
-                    <div class="actual-form-group" id="other-gateway-group" hidden>
-                        <label for="payment_gateway_other">Specify Payment Gateway <span>*</span></label>
-                        <input type="text" id="payment_gateway_other" name="payment_gateway_other" maxlength="255" placeholder="Enter payment gateway" value="<?= solarExpenseEscape($_POST['payment_gateway_other'] ?? ''); ?>">
+                        <input type="text" id="payment_gateway_other" name="payment_gateway_other" class="hidden" maxlength="255" placeholder="Enter payment gateway" value="<?= solarExpenseEscape($_POST['payment_gateway_other'] ?? ''); ?>" aria-label="Specify payment gateway">
                     </div>
 
                     <button type="submit" class="from-submit-btn">Save Solar Expense</button>
@@ -119,15 +114,21 @@ include 'header.php';
 <script>
 (() => {
     const gateway = document.getElementById('payment_gateway');
-    const otherGroup = document.getElementById('other-gateway-group');
     const otherInput = document.getElementById('payment_gateway_other');
-    const updateOtherGateway = () => {
-        const show = gateway.value === 'Other';
-        otherGroup.hidden = !show;
-        otherInput.required = show;
-    };
-    gateway.addEventListener('change', updateOtherGateway);
-    updateOtherGateway();
+    gateway.addEventListener('change', function () {
+        if (this.value === 'Other') {
+            this.classList.add('hidden');
+            otherInput.classList.remove('hidden');
+            otherInput.required = true;
+            otherInput.focus();
+        }
+    });
+
+    if (gateway.value === 'Other') {
+        gateway.classList.add('hidden');
+        otherInput.classList.remove('hidden');
+        otherInput.required = true;
+    }
 })();
 </script>
 
