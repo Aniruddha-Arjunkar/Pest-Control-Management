@@ -1195,7 +1195,7 @@ class="shul-sidebar-scroll"
             </a>
         </li>
 
-    </ul>
+    </ul> 
 
 </li>
 
@@ -1539,8 +1539,10 @@ class="shul-sidebar-scroll"
 
 
 <!-- =====================================================
-     SOLAR MANAGEMENT
+     SOLAR MANAGEMENT - SUPER ADMIN
 ===================================================== -->
+
+<?php if ($role === 'super_admin'): ?>
 
 <?php if (
     hasAccess('solar_management','inquiry_add') ||
@@ -1891,6 +1893,231 @@ class="shul-sidebar-scroll"
 
 <?php endif; ?>
 
+<?php endif; ?>
+
+
+<!-- =====================================================
+     SOLAR OPERATOR - SEPARATE MODULES
+===================================================== -->
+
+<?php if ($role === 'solar_operator'): ?>
+
+
+<!-- INQUIRY MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','inquiry_add') ||
+    hasAccess('solar_management','inquiry_view') ||
+    hasAccess('solar_management','inquiry_refollowup') ||
+    hasAccess('solar_management','inquiry_visit') ||
+    hasAccess('solar_management','inquiry_service') ||
+    hasAccess('solar_management','inquiry_schedule') ||
+    hasAccess('solar_management','quotation_view')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-envelope"></i>
+        <span>Inquiry Management</span>
+    </a>
+
+    <ul class="sub solar-subs-sub">
+
+        <?php if (hasAccess('solar_management','inquiry_add')): ?>
+        <li><a href="solar-add-inquiry.php">Add Inquiry</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','inquiry_view')): ?>
+        <li><a href="solar-view-inquiry.php">View Inquiry</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','inquiry_refollowup')): ?>
+        <li><a href="solar-view-refollowup.php">View Re-followup</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','inquiry_visit')): ?>
+        <li><a href="solar-view-visit.php">View Visit</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','inquiry_service')): ?>
+        <li><a href="solar-view-future.php">View Future Services</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','inquiry_schedule')): ?>
+        <li><a href="solar-view-schedule.php">View Schedule</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','quotation_view')): ?>
+        <li><a href="solar-view-quotations.php">View Quotations</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+ 
+<!-- CLIENT MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','client_view') ||
+    hasAccess('solar_management','client_view_gst') ||
+    hasAccess('solar_management','pending_clients')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-users"></i>
+        <span>Client Management</span>
+    </a>
+
+    <ul class="sub solar-subs-sub">
+
+        <?php if (hasAccess('solar_management','client_view')): ?>
+        <li><a href="solar-view-client.php">View Clients</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','client_view_gst')): ?>
+        <li><a href="solar-view-gst-client.php">GST Clients</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','pending_clients')): ?>
+        <li><a href="solar-all-pending-work.php">View Pending Clients</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+
+<!-- VENDOR MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','vendor_add') ||
+    hasAccess('solar_management','vendor_view')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-building"></i>
+        <span>Vendor Management</span>
+    </a>
+
+    <ul class="sub">
+
+        <?php if (hasAccess('solar_management','vendor_add')): ?>
+        <li><a href="solar-add-vendor.php">Add Vendor</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','vendor_view')): ?>
+        <li><a href="solar-view-vendor.php">View Vendor</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+
+<!-- TRADER MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','trader_add') ||
+    hasAccess('solar_management','trader_view')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-exchange"></i>
+        <span>Trader Management</span>
+    </a>
+
+    <ul class="sub solar-subs-sub">
+
+        <?php if (hasAccess('solar_management','trader_add')): ?>
+        <li><a href="solar-add-trader.php">Add Trader</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','trader_view')): ?>
+        <li><a href="solar-view-trader.php">View Trader</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+
+<!-- EXPENSE MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','expense_add') ||
+    hasAccess('solar_management','expense_view')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-credit-card"></i>
+        <span>Expense Management</span>
+    </a>
+
+    <ul class="sub solar-subs-sub">
+
+        <?php if (hasAccess('solar_management','expense_add')): ?>
+        <li><a href="solar-add-expenses.php">Add Expense</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','expense_view')): ?>
+        <li><a href="solar-view-expenses.php">View Expenses</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+
+<!-- PAYMENT MANAGEMENT -->
+
+<?php if (
+    hasAccess('solar_management','payment_due') ||
+    hasAccess('solar_management','payment_view') ||
+    hasAccess('solar_management','invoice_view')
+): ?>
+
+<li class="sub-menu solar-module-class">
+
+    <a href="javascript:void(0);">
+        <i class="fa fa-money"></i>
+        <span>Payment Management</span>
+    </a>
+
+    <ul class="sub solar-subs-sub">
+
+        <?php if (hasAccess('solar_management','payment_due')): ?>
+        <li><a href="solar-due-payment.php">Due Payments</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','payment_view')): ?>
+        <li><a href="solar-view-payment.php">View Payments</a></li>
+        <?php endif; ?>
+
+        <?php if (hasAccess('solar_management','invoice_view')): ?>
+        <li><a href="solar-view-invoice.php">View Invoice</a></li>
+        <?php endif; ?>
+
+    </ul>
+</li>
+
+<?php endif; ?>
+
+<?php endif; ?>
 
 
 
