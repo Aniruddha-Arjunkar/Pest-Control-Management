@@ -80,8 +80,6 @@ include('header.php');
 
         <form method="POST" action="" class="actual-form">
 
-            <div class="actual-form-row">
-
                 <div class="actual-form-group">
                     <label>Vendor Name <span style="color:red;">*</span></label>
                     <input type="text"
@@ -100,10 +98,6 @@ include('header.php');
                            required>
                 </div>
 
-            </div>
-
-            <div class="actual-form-row">
-
                 <div class="actual-form-group">
                     <label>Email Address</label>
                     <input type="email"
@@ -118,8 +112,6 @@ include('header.php');
                               placeholder="Enter Address"
                               required><?= htmlspecialchars($_POST['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                 </div>
-
-            </div>
 
             <!-- <div class="actual-form-group"> -->
                 <button type="submit" name="save_vendor" class="from-submit-btn">

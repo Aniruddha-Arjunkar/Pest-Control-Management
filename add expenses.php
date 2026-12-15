@@ -172,7 +172,6 @@ include 'header.php';
                                 placeholder="Enter amount"
                                 required
                             >
-
                         </div>
 
 
@@ -306,25 +305,17 @@ include 'header.php';
 
 <script>
 
-const paymentGateway =
-    document.getElementById('payment_gateway');
-
-const paymentGatewayOther =
-    document.getElementById('payment_gateway_other');
-
-const finalPaymentGateway =
-    document.getElementById('final_payment_gateway');
+const paymentGateway = document.getElementById('payment_gateway');
+const paymentGatewayOther = document.getElementById('payment_gateway_other');
+const finalPaymentGateway = document.getElementById('final_payment_gateway');
 
 
-paymentGateway.addEventListener(
-    'change',
+paymentGateway.addEventListener('change',
     function() {
 
         if (this.value === 'Other') {
 
-            /*
-             * Same logic as Reference Code
-             */
+            /* Same logic as Reference Code */
 
             // Hide dropdown
             this.classList.add('hidden');
@@ -342,14 +333,8 @@ paymentGateway.addEventListener(
             finalPaymentGateway.value = '';
 
         } else {
-
-            /*
-             * Normal payment gateway
-             */
-
-            finalPaymentGateway.value =
-                this.value;
-
+            /* Normal payment gateway */
+            finalPaymentGateway.value = this.value;
         }
 
     }
