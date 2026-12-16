@@ -16,6 +16,22 @@
     border-radius: 10px;
 }
 
+/* Solar Operator uses the Solar green theme for the shared sidebar. */
+.shul-app-layout.solar-operator-theme .shul-header-left,
+.shul-app-layout.solar-operator-theme .shul-sidebar-scroll {
+    background: linear-gradient(120deg,
+        #15803d 0%,
+        #16a34a 50%,
+        #22c55e 100%) !important;
+        /* background: #0f6b3d; */
+}
+
+.shul-app-layout.solar-operator-theme .sidebar-menu > li > a.active {
+    background: linear-gradient(135deg,
+        #16a34a,
+        #22c55e) !important;
+}
+
 /* MAIN SOLAR SUBMENU */
 .sidebar-menu ul.solar-sub {
     background: linear-gradient(120deg,

@@ -274,7 +274,7 @@ include_once __DIR__ . '/notifications.php';
 
     <div
     id="shul-app"
-    class="shul-app-layout"
+    class="shul-app-layout<?= $role === 'solar_operator' ? ' solar-operator-theme' : ''; ?>"
     >
 
 <!-- =====================================================
