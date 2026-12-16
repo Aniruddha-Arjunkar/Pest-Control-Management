@@ -51,6 +51,11 @@ if ($header_name === '') {
             return true;
         }
 
+        // Solar administrators are limited to the Solar Management module.
+        if (($_SESSION['role'] ?? '') === 'solar_operator') {
+            return $module === 'solar_management';
+        }
+
         $modules = $_SESSION['modules'] ?? [];
 
         if (!isset($modules[$module])) {
@@ -68,7 +73,6 @@ if ($header_name === '') {
         if (!is_array($modules[$module])) {
             return false;
         }
-
         return in_array($sub, $modules[$module], true);
     }
 }
@@ -681,9 +685,7 @@ class="shul-sidebar-scroll"
 <?php endif; ?>
 
 
-<!-- =====================================================
-     PEST CONTROL
-===================================================== -->
+<!-- ========== PEST CONTROL ================ -->
 
 <?php if (
     $role !== 'support_team' &&

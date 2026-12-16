@@ -515,6 +515,116 @@ if ($role === 'super_admin') {
     }
 }
 
+/* =========================================================
+   SOLAR ADMIN DASHBOARD DATA
+========================================================= */
+
+$solar_selected_month = $_GET['month'] ?? date('Y-m');
+$solar_month_date = DateTime::createFromFormat('!Y-m', $solar_selected_month);
+if (!$solar_month_date || $solar_month_date->format('Y-m') !== $solar_selected_month) {
+    $solar_month_date = new DateTime(date('Y-m-01'));
+    $solar_selected_month = $solar_month_date->format('Y-m');
+}
+$solar_month_start = $solar_month_date->format('Y-m-01');
+$solar_month_end = (clone $solar_month_date)->modify('first day of next month')->format('Y-m-d');
+$solar_chart_year = (int)$solar_month_date->format('Y');
+$solar_month_title = $solar_month_date->format('F Y');
+$solar_monthly_inquiries = 0;
+$solar_monthly_clients = 0;
+$solar_monthly_expenses = 0.0;
+$solar_total_due = 0.0;
+$solar_pending_work = 0;
+$solar_inquiry_chart = array_fill(0, 12, 0);
+$solar_client_chart = array_fill(0, 12, 0);
+$solar_expense_chart = array_fill(0, 12, 0);
+$solar_pending_labels = [];
+$solar_pending_chart = [];
+
+if ($role === 'solar_operator') {
+    $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM tbl_solar_inquiry WHERE inq_date >= ? AND inq_date < ?');
+    $stmt->bind_param('ss', $solar_month_start, $solar_month_end);
+    $stmt->execute();
+    $solar_monthly_inquiries = (int)($stmt->get_result()->fetch_assoc()['total'] ?? 0);
+    $stmt->close();
+
+    // Solar client records have no created_at field; service_date is the available monthly date.
+    $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM tbl_solar_client WHERE service_date >= ? AND service_date < ?');
+    $stmt->bind_param('ss', $solar_month_start, $solar_month_end);
+    $stmt->execute();
+    $solar_monthly_clients = (int)($stmt->get_result()->fetch_assoc()['total'] ?? 0);
+    $stmt->close();
+
+    $stmt = $conn->prepare('SELECT COALESCE(SUM(CAST(amount AS DECIMAL(12,2))), 0) AS total FROM tbl_solar_expenses WHERE `date` >= ? AND `date` < ?');
+    $stmt->bind_param('ss', $solar_month_start, $solar_month_end);
+    $stmt->execute();
+    $solar_monthly_expenses = (float)($stmt->get_result()->fetch_assoc()['total'] ?? 0);
+    $stmt->close();
+
+    // Match the Solar Due Payments calculation: client totals minus payments, grouped by trader project where applicable.
+    $dueResult = $conn->query("SELECT COALESCE(SUM(due_amount), 0) AS total_due FROM (
+        SELECT GREATEST(COALESCE(MAX(p.total_amount), 0) - COALESCE(SUM(p.paid_amount), 0), 0) AS due_amount
+        FROM tbl_solar_client c
+        LEFT JOIN tbl_solar_payment p ON p.client_id = c.id
+        WHERE LOWER(TRIM(c.added_by)) != 'trader'
+        GROUP BY c.id
+        UNION ALL
+        SELECT GREATEST(COALESCE(MAX(main_payment.total_amount), 0) - COALESCE(SUM(history.paid_amount), 0), 0) AS due_amount
+        FROM tbl_solar_client c
+        INNER JOIN tbl_solar_payment main_payment ON main_payment.client_id = c.id
+            AND main_payment.group_id IS NOT NULL AND main_payment.payment_date IS NULL
+        LEFT JOIN tbl_solar_payment history ON history.client_id = c.id
+            AND history.group_id = main_payment.group_id AND history.payment_date IS NOT NULL
+        WHERE LOWER(TRIM(c.added_by)) = 'trader'
+        GROUP BY c.id, main_payment.group_id
+    ) AS solar_due_rows");
+    $solar_total_due = (float)($dueResult->fetch_assoc()['total_due'] ?? 0);
+
+    $pendingResult = $conn->query("SELECT COUNT(*) AS total FROM tbl_solar_pending_work WHERE COALESCE(LOWER(TRIM(status)), '') NOT IN ('completed', 'cancelled', 'closed')");
+    $solar_pending_work = (int)($pendingResult->fetch_assoc()['total'] ?? 0);
+
+    $stmt = $conn->prepare('SELECT MONTH(inq_date) AS month_num, COUNT(*) AS total FROM tbl_solar_inquiry WHERE YEAR(inq_date) = ? GROUP BY MONTH(inq_date)');
+    $stmt->bind_param('i', $solar_chart_year);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    while ($chartRow = $result->fetch_assoc()) {
+        $monthIndex = (int)$chartRow['month_num'] - 1;
+        if ($monthIndex >= 0 && $monthIndex < 12) {
+            $solar_inquiry_chart[$monthIndex] = (int)$chartRow['total'];
+        }
+    }
+    $stmt->close();
+
+    $stmt = $conn->prepare('SELECT MONTH(service_date) AS month_num, COUNT(*) AS total FROM tbl_solar_client WHERE YEAR(service_date) = ? GROUP BY MONTH(service_date)');
+    $stmt->bind_param('i', $solar_chart_year);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    while ($chartRow = $result->fetch_assoc()) {
+        $monthIndex = (int)$chartRow['month_num'] - 1;
+        if ($monthIndex >= 0 && $monthIndex < 12) {
+            $solar_client_chart[$monthIndex] = (int)$chartRow['total'];
+        }
+    }
+    $stmt->close();
+
+    $stmt = $conn->prepare('SELECT MONTH(`date`) AS month_num, COALESCE(SUM(CAST(amount AS DECIMAL(12,2))), 0) AS total FROM tbl_solar_expenses WHERE YEAR(`date`) = ? GROUP BY MONTH(`date`)');
+    $stmt->bind_param('i', $solar_chart_year);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    while ($chartRow = $result->fetch_assoc()) {
+        $monthIndex = (int)$chartRow['month_num'] - 1;
+        if ($monthIndex >= 0 && $monthIndex < 12) {
+            $solar_expense_chart[$monthIndex] = (float)$chartRow['total'];
+        }
+    }
+    $stmt->close();
+
+    $pendingResult = $conn->query('SELECT status, COUNT(*) AS total FROM tbl_solar_pending_work GROUP BY status ORDER BY status');
+    while ($statusRow = $pendingResult->fetch_assoc()) {
+        $solar_pending_labels[] = $statusRow['status'] !== '' ? $statusRow['status'] : 'Unspecified';
+        $solar_pending_chart[] = (int)$statusRow['total'];
+    }
+}
+
 
 /* =========================================================
    HEADER
@@ -910,6 +1020,137 @@ include 'header.php';
         </div>
     </div>
 </main>
+<?php elseif ($role === 'solar_operator'): ?>
+
+<!-- =========================================================
+     SOLAR ADMIN DASHBOARD
+========================================================= -->
+<main class="solar-admin-dashboard">
+    <section class="solar-admin-hero">
+        <div class="solar-admin-hero-copy">
+            <span class="solar-admin-eyebrow">SOLAR MANAGEMENT OVERVIEW</span>
+            <h1>Solar Dashboard</h1>
+            <p>Track monthly activity, outstanding payments, and project work.</p>
+        </div>
+        <form method="GET" class="solar-admin-month-filter">
+            <label for="solarDashboardMonth">Dashboard month</label>
+            <input type="month" id="solarDashboardMonth" name="month" value="<?= htmlspecialchars($solar_selected_month, ENT_QUOTES, 'UTF-8'); ?>">
+            <button type="submit">View Month <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+
+    <div class="solar-admin-current-period">
+        <span class="solar-admin-period-dot"></span>
+        Showing activity for <strong><?= htmlspecialchars($solar_month_title, ENT_QUOTES, 'UTF-8'); ?></strong>
+    </div>
+
+    <section class="solar-admin-kpi-grid" aria-label="Solar key figures">
+        <a class="solar-admin-kpi solar-admin-kpi-inquiries" href="solar-view-inquiry.php">
+            <span class="solar-admin-kpi-icon" aria-hidden="true">☀</span>
+            <span class="solar-admin-kpi-label">Monthly Inquiries</span>
+            <strong><?= number_format($solar_monthly_inquiries); ?></strong>
+            <span class="solar-admin-kpi-foot">Inquiries received in <?= htmlspecialchars($solar_month_title, ENT_QUOTES, 'UTF-8'); ?> <span>↗</span></span>
+        </a>
+        <a class="solar-admin-kpi solar-admin-kpi-clients" href="solar-view-client.php">
+            <span class="solar-admin-kpi-icon" aria-hidden="true">⌂</span>
+            <span class="solar-admin-kpi-label">Monthly Solar Clients</span>
+            <strong><?= number_format($solar_monthly_clients); ?></strong>
+            <span class="solar-admin-kpi-foot">Based on scheduled service date <span>↗</span></span>
+        </a>
+        <a class="solar-admin-kpi solar-admin-kpi-expenses" href="solar-view-expenses.php">
+            <span class="solar-admin-kpi-icon" aria-hidden="true">₹</span>
+            <span class="solar-admin-kpi-label">Monthly Expenses</span>
+            <strong>₹<?= number_format($solar_monthly_expenses, 2); ?></strong>
+            <span class="solar-admin-kpi-foot">Solar expenses in <?= htmlspecialchars($solar_month_title, ENT_QUOTES, 'UTF-8'); ?> <span>↗</span></span>
+        </a>
+        <a class="solar-admin-kpi solar-admin-kpi-dues" href="solar-due-payment.php">
+            <span class="solar-admin-kpi-icon" aria-hidden="true">◷</span>
+            <span class="solar-admin-kpi-label">Total Due Payments</span>
+            <strong>₹<?= number_format($solar_total_due, 2); ?></strong>
+            <span class="solar-admin-kpi-foot">Outstanding across Solar projects <span>↗</span></span>
+        </a>
+        <a class="solar-admin-kpi solar-admin-kpi-work" href="solar-all-pending-work.php">
+            <span class="solar-admin-kpi-icon" aria-hidden="true">▣</span>
+            <span class="solar-admin-kpi-label">Pending Solar Work</span>
+            <strong><?= number_format($solar_pending_work); ?></strong>
+            <span class="solar-admin-kpi-foot">Open work items across all projects <span>↗</span></span>
+        </a>
+    </section>
+
+    <section class="solar-admin-chart-grid" aria-label="Solar activity charts">
+        <article class="solar-admin-chart-card solar-admin-chart-wide">
+            <div class="solar-admin-chart-heading">
+                <div><span class="solar-admin-chart-kicker">YEARLY TREND</span><h2>Inquiry &amp; Client Activity</h2><p>Monthly inquiries and client service dates in <?= $solar_chart_year; ?></p></div>
+                <span class="solar-admin-chart-mark" aria-hidden="true">↗</span>
+            </div>
+            <div class="solar-admin-chart-canvas"><canvas id="solarAdminActivityChart" aria-label="Monthly Solar inquiries and clients"></canvas></div>
+        </article>
+
+        <article class="solar-admin-chart-card">
+            <div class="solar-admin-chart-heading">
+                <div><span class="solar-admin-chart-kicker">COST TRACKER</span><h2>Monthly Expenses</h2><p>Solar expenses by month in <?= $solar_chart_year; ?></p></div>
+                <span class="solar-admin-chart-mark" aria-hidden="true">₹</span>
+            </div>
+            <div class="solar-admin-chart-canvas solar-admin-chart-canvas-short"><canvas id="solarAdminExpenseChart" aria-label="Monthly Solar expenses"></canvas></div>
+        </article>
+
+        <article class="solar-admin-chart-card">
+            <div class="solar-admin-chart-heading">
+                <div><span class="solar-admin-chart-kicker">PROJECT TRACKER</span><h2>Pending Work Status</h2><p>Work item distribution across all projects</p></div>
+                <span class="solar-admin-chart-mark" aria-hidden="true">◎</span>
+            </div>
+            <div class="solar-admin-chart-canvas solar-admin-chart-canvas-short"><canvas id="solarAdminPendingChart" aria-label="Solar pending work by status"></canvas></div>
+        </article>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(() => {
+    if (typeof Chart === 'undefined') return;
+    const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const gridColor = 'rgba(148, 163, 184, 0.16)';
+    const tickColor = '#718096';
+    const activityCanvas = document.getElementById('solarAdminActivityChart');
+    if (activityCanvas) {
+        new Chart(activityCanvas, {
+            type: 'bar',
+            data: {
+                labels: monthLabels,
+                datasets: [
+                    { label: 'Inquiries', data: <?= json_encode($solar_inquiry_chart); ?>, backgroundColor: 'rgba(34, 197, 94, .78)', borderRadius: 7, maxBarThickness: 28 },
+                    { label: 'Clients by service date', data: <?= json_encode($solar_client_chart); ?>, backgroundColor: 'rgba(14, 165, 233, .72)', borderRadius: 7, maxBarThickness: 28 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 850, easing: 'easeOutQuart' },
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, color: tickColor, padding: 20 } }, tooltip: { backgroundColor: '#123b2b', padding: 12, cornerRadius: 9 } },
+                scales: { x: { grid: { display: false }, ticks: { color: tickColor } }, y: { beginAtZero: true, ticks: { precision: 0, color: tickColor }, grid: { color: gridColor } } }
+            }
+        });
+    }
+    const expenseCanvas = document.getElementById('solarAdminExpenseChart');
+    if (expenseCanvas) {
+        new Chart(expenseCanvas, {
+            type: 'line',
+            data: { labels: monthLabels, datasets: [{ label: 'Expenses (₹)', data: <?= json_encode($solar_expense_chart); ?>, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, .15)', fill: true, tension: .38, pointRadius: 4, pointHoverRadius: 7, pointBackgroundColor: '#fff', pointBorderWidth: 2 }] },
+            options: { responsive: true, maintainAspectRatio: false, animation: { duration: 950, easing: 'easeOutQuart' }, plugins: { legend: { display: false }, tooltip: { backgroundColor: '#123b2b', padding: 12, cornerRadius: 9, callbacks: { label: (context) => ' ₹' + Number(context.parsed.y).toLocaleString('en-IN', { minimumFractionDigits: 2 }) } } }, scales: { x: { grid: { display: false }, ticks: { color: tickColor } }, y: { beginAtZero: true, ticks: { color: tickColor, callback: (value) => '₹' + Number(value).toLocaleString('en-IN') }, grid: { color: gridColor } } } }
+        });
+    }
+    const pendingCanvas = document.getElementById('solarAdminPendingChart');
+    const pendingLabels = <?= json_encode($solar_pending_labels); ?>;
+    if (pendingCanvas) {
+        new Chart(pendingCanvas, {
+            type: 'doughnut',
+            data: { labels: pendingLabels.length ? pendingLabels : ['No work items'], datasets: [{ data: <?= json_encode($solar_pending_chart ?: [1]); ?>, backgroundColor: pendingLabels.length ? ['#16a34a', '#0ea5e9', '#f59e0b', '#8b5cf6', '#f97316', '#64748b'] : ['#e2e8f0'], borderWidth: 0, hoverOffset: 9 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '68%', animation: { animateRotate: true, duration: 950 }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, color: tickColor, padding: 16 } }, tooltip: { backgroundColor: '#123b2b', padding: 12, cornerRadius: 9 } } }
+        });
+    }
+})();
+</script>
 <?php else: ?>
 
 <!-- =====================================================
